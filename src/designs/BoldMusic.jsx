@@ -8,7 +8,7 @@ import './BoldMusic.css'
 const playerSrc = (work) =>
   `https://player.vimeo.com/video/${work.id}?h=${work.hash}&autoplay=1&title=0&byline=0&portrait=0&dnt=1`
 
-/** B subview: music — custom work to watch first, then everything ready to license. */
+/** Subview: music — custom work to watch first, then everything ready to license. */
 export function BoldMusic() {
   const [active, setActive] = useState(null)
   const dialog = useRef(null)

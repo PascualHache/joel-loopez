@@ -38,7 +38,7 @@
   opacity: 0.85;
 }
 
-/* B's photo slots: deep brand red, so they read on red and on black. */
+/* Photo slots on the red bands: deep brand red, so they read on red and on black. */
 .ph[data-tone='brand'] {
   border-radius: 0;
   background: #740517;

@@ -79,17 +79,6 @@ p {
   padding-inline: var(--space-5);
 }
 
-.section {
-  padding-block: var(--space-9);
-}
-
-.eyebrow {
-  font-size: var(--text-xs);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;

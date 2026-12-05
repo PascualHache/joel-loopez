@@ -4,7 +4,7 @@ import { BoldContact, BoldSubpage, ServicePaths, SubHero } from './Bold'
 import './BoldMusic.css'
 import './BoldStudio.css'
 
-/** B subview: the studio in La Floresta, home to production for artists and mentorship. */
+/** Subview: the studio in La Floresta, home to production for artists and mentorship. */
 export function BoldStudio() {
   const [production, mentorship] = t.offers
 

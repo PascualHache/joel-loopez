@@ -1,7 +1,7 @@
 import { BoldContact, BoldSubpage, SubHero } from './Bold'
 import './BoldLegal.css'
 
-/** B subview for a legal text: the shared hero, then the document as plain prose. */
+/** Subview for a legal text: the shared hero, then the document as plain prose. */
 export function BoldLegal({ doc }) {
   const hero = (
     <SubHero
