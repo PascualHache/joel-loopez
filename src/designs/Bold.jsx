@@ -20,7 +20,7 @@ const NAV = [
   { label: 'Ecstatic Dance', to: '/ecstatic-dance' },
 ]
 
-/** Shared by the home and every B subview. */
+/** Shared by the home and every subview. */
 export function BoldHeader() {
   return (
     <header className="bo__header">
@@ -75,7 +75,7 @@ export function ServicePaths() {
   )
 }
 
-/** The red contact block that closes the home and every B subview. */
+/** The red contact block that closes the home and every subview. */
 export function BoldContact() {
   return (
     <footer className="bo__contact" id="contact">
@@ -135,7 +135,7 @@ export function SubHero({ label, title, lead, aside }) {
   )
 }
 
-/** A B subview: a slim red header band and the hero on black, then the page. */
+/** A subview: a slim red header band and the hero on black, then the page. */
 export function BoldSubpage({ hero, children }) {
   return (
     <div className="bo">

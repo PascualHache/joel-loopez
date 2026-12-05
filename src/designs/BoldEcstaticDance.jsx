@@ -70,7 +70,7 @@ function Check() {
   )
 }
 
-/** B subview: accept the floor's agreements, then play the dance floor. */
+/** Subview: accept the floor's agreements, then play the dance floor. */
 export function BoldEcstaticDance() {
   const [ok, setOk] = useState(() => agreements.map(() => false))
   const [open, setOpen] = useState(false)

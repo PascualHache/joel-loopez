@@ -1,31 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { DesignSwitcher } from './components/DesignSwitcher'
-import { designs } from './data/designs'
-import { Current } from './designs/Current'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Bold } from './designs/Bold'
 import { BoldEcstaticDance } from './designs/BoldEcstaticDance'
 import { BoldMusic } from './designs/BoldMusic'
 import { BoldStudio } from './designs/BoldStudio'
 import { BoldLegal } from './designs/BoldLegal'
 import { legalNotice, privacyPolicy } from './data/legal'
-
-const PAGES = {
-  current: Current,
-  bold: Bold,
-}
-
-const STORAGE_KEY = 'joel-loopez:design'
-
-function readStored() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    return designs.some((d) => d.id === stored) ? stored : 'current'
-  } catch {
-    // Private windows and blocked site data both throw here.
-    return 'current'
-  }
-}
 
 /**
  * Subview links can carry a hash (`/#contact`), which the router does not
@@ -42,42 +22,21 @@ function useScrollOnNavigate() {
 }
 
 export default function App() {
-  const [design, setDesign] = useState(readStored)
-  const navigate = useNavigate()
   useScrollOnNavigate()
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, design)
-    } catch {
-      /* Remembering the choice is a convenience, never a requirement. */
-    }
-  }, [design])
-
-  function choose(next) {
-    setDesign(next)
-    navigate('/')
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-
-  const Page = PAGES[design] ?? Current
-
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<Page />} />
-        {/* B subviews: the top nav lists only these; the home scrolls by anchors. */}
-        <Route path="/music" element={<BoldMusic />} />
-        <Route path="/the-studio" element={<BoldStudio />} />
-        {/* Earlier URLs, now part of /music. */}
-        <Route path="/music-service" element={<Navigate to="/music" replace />} />
-        <Route path="/licensing" element={<Navigate to="/music#licensing" replace />} />
-        <Route path="/ecstatic-dance" element={<BoldEcstaticDance />} />
-        <Route path="/privacy" element={<BoldLegal doc={privacyPolicy} />} />
-        <Route path="/legal" element={<BoldLegal doc={legalNotice} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <DesignSwitcher value={design} onChange={choose} />
-    </>
+    <Routes>
+      <Route path="/" element={<Bold />} />
+      {/* Subviews: the top nav lists only these; the home scrolls by anchors. */}
+      <Route path="/music" element={<BoldMusic />} />
+      <Route path="/the-studio" element={<BoldStudio />} />
+      {/* Earlier URLs, now part of /music. */}
+      <Route path="/music-service" element={<Navigate to="/music" replace />} />
+      <Route path="/licensing" element={<Navigate to="/music#licensing" replace />} />
+      <Route path="/ecstatic-dance" element={<BoldEcstaticDance />} />
+      <Route path="/privacy" element={<BoldLegal doc={privacyPolicy} />} />
+      <Route path="/legal" element={<BoldLegal doc={legalNotice} />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }

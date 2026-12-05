@@ -19,9 +19,11 @@ npm run preview  # serve the build locally
 index.html
 src/
   main.jsx            React entry
-  App.jsx             section composition / page order
-  components/         one .jsx + matching .css per component
-  data/               site copy, track list, tool list
+  App.jsx             routes: home and subviews
+  designs/            one page per .jsx + matching .css (home, Music, Studio, …)
+  components/         shared pieces: logo, photo placeholders, icons
+  data/               page copy, contact details, legal texts
+  lib/                dance-floor audio for the Ecstatic Dance page
   styles/
     tokens.css        Radix imports + semantic design tokens
     global.css        reset, base elements, layout primitives
@@ -48,13 +50,10 @@ reference.
 
 ## Content
 
-Copy and media live in [`src/data/site.js`](src/data/site.js). Hero and about
-images currently point at Unsplash placeholders; drop real assets in `public/`
-and reference them as `/filename.jpg`.
-
-Tracks in [`src/data/tracks.js`](src/data/tracks.js) render as styled
-placeholders. Set a track's `spotifyId` and `TrackCard` renders the real Spotify
-embed instead.
+Copy lives in [`src/data/`](src/data/): the home in `designs.js`, each subview
+in its own file (`music.js`, `studio.js`, `dance.js`, `licensing.js`), contact
+and social links in `site.js`. Drop real assets in `public/assets/` and
+reference them as `/assets/…`. Missing photos render as `Placeholder` slots.
 
 ## Deploying to Vercel
 

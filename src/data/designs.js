@@ -1,16 +1,7 @@
 /**
- * The design directions the floating switcher offers, rebuilt on the Turn 2
- * content structure: hero and CTAs → clients → subviews by priority →
- * selected work → Ecstatic Dance → testimonials → studio → licensing & packs
- * → about → contact.
- *
- * - current:   the shipped site
- * - bold:      red leads, giant type, music up front
+ * Home content, in page order: hero and CTAs → clients → subviews by
+ * priority → Ecstatic Dance → testimonials → about → contact.
  */
-export const designs = [
-  { id: 'current', label: 'Actual' },
-  { id: 'bold', label: 'B Fav' },
-]
 
 /**
  * Named clients carry more weight than platform logos, so they lead.
