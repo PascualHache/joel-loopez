@@ -48,6 +48,16 @@ button (`.bo__btn`). On black sections, secondary labels (roles, captions) are
 grey (`--text-subtle`), not red. The home's *Dance freely* band is the
 reference.
 
+## Design system
+
+The brand's design system lives in Claude:
+[Joel Loopez Design System](https://claude.ai/artifact/Jap9Ed2RBnodK3bqtxG94r).
+It is built from this repo — tokens from `src/styles/tokens.css`, components
+from `src/designs/Bold.jsx` and `src/components/`, assets from `public/assets/`
+— and records the commit it was last synced from in its `github.md`. After
+changing tokens, shared components or brand assets, re-sync it so new designs
+made in Claude match the site.
+
 ## Content
 
 Copy lives in [`src/data/`](src/data/): the home in `designs.js`, each subview
