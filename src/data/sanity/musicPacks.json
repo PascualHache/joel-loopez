@@ -1,0 +1,146 @@
+[
+  {
+    "_id": "musicPack-ethnic-ambient-music-pack",
+    "desc": "World and meditation moods",
+    "href": "https://zoidberg-es.itch.io/ethnic-ambient-music-pack",
+    "name": "Ethnic Ambient Music Pack",
+    "price": 39.9,
+    "tracks": 10,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/270dd37ba293b9172a154566f92ba42ac2e4678b-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/270dd37ba293b9172a154566f92ba42ac2e4678b-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/270dd37ba293b9172a154566f92ba42ac2e4678b-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-casual-game-music-pack",
+    "desc": "Happy, light game music",
+    "href": "https://zoidberg-es.itch.io/casual-game-music-pack",
+    "name": "Casual Game Music Pack",
+    "price": 39.9,
+    "tracks": 12,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/4c4449e980f969703818daa2a970ca9a26e67c3c-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/4c4449e980f969703818daa2a970ca9a26e67c3c-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/4c4449e980f969703818daa2a970ca9a26e67c3c-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-cyberpack-music",
+    "desc": "Sci-fi, industrial electro, future metal",
+    "href": "https://zoidberg-es.itch.io/cyberpack-music",
+    "name": "Cyberpack Music",
+    "price": 39,
+    "tracks": 11,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/967a5c79fb5a63f483e3ea04ef7dc6d97df7b773-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/967a5c79fb5a63f483e3ea04ef7dc6d97df7b773-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/967a5c79fb5a63f483e3ea04ef7dc6d97df7b773-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-fantasy-orchestral-music",
+    "desc": "Orchestral scores for fantasy worlds",
+    "href": "https://zoidberg-es.itch.io/fantasy-orchestral-music",
+    "name": "Fantasy Orchestral Music",
+    "price": 39,
+    "tracks": 10,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/f81c21380b04c347456f32e432e739435e6aef40-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/f81c21380b04c347456f32e432e739435e6aef40-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/f81c21380b04c347456f32e432e739435e6aef40-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-8bit-chiptue",
+    "desc": "Game Boy-style retro chiptune",
+    "href": "https://zoidberg-es.itch.io/8bit-chiptue",
+    "name": "8-Bit Chiptune Music",
+    "price": 39,
+    "tracks": 11,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/8c982964405a0cf660b8206ed9afb4ad4a559ee2-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/8c982964405a0cf660b8206ed9afb4ad4a559ee2-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/8c982964405a0cf660b8206ed9afb4ad4a559ee2-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-acoustic-guitar-music-pack",
+    "desc": "Warm acoustic guitar songs",
+    "href": "https://zoidberg-es.itch.io/acoustic-guitar-music-pack",
+    "name": "Acoustic Guitar Music Pack",
+    "price": 39.9,
+    "tracks": 10,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/e828102c7bc7c79e1c6adf23eafed3e720eca412-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/e828102c7bc7c79e1c6adf23eafed3e720eca412-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/e828102c7bc7c79e1c6adf23eafed3e720eca412-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-lofi-hip-hop-lofi-beats-music-pack",
+    "desc": "Lo-fi beats for chill content",
+    "href": "https://zoidberg-es.itch.io/lofi-hip-hop-lofi-beats-music-pack",
+    "name": "Lo-fi Hip Hop",
+    "price": 39,
+    "tracks": 12,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/d07fd629bc501d2d731154bb31e4c43aa1a31231-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/d07fd629bc501d2d731154bb31e4c43aa1a31231-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/d07fd629bc501d2d731154bb31e4c43aa1a31231-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-mycraft",
+    "desc": "Ambient for crafting sandbox games",
+    "href": "https://zoidberg-es.itch.io/mycraft",
+    "name": "My Craft",
+    "price": 39,
+    "tracks": 11,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/e11b25eb8349e20b4b5d1d5c6497fe7c89410363-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/e11b25eb8349e20b4b5d1d5c6497fe7c89410363-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/e11b25eb8349e20b4b5d1d5c6497fe7c89410363-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-village-music-pack",
+    "desc": "Village and town levels",
+    "href": "https://zoidberg-es.itch.io/village-music-pack",
+    "name": "Village Music Pack",
+    "price": 39.9,
+    "tracks": 9,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/ef774cdf0993a3f0a1988d68cab90ea15c803882-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/ef774cdf0993a3f0a1988d68cab90ea15c803882-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/ef774cdf0993a3f0a1988d68cab90ea15c803882-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-western-music-pack",
+    "desc": "Wild west for your game",
+    "href": "https://zoidberg-es.itch.io/western-music-pack",
+    "name": "Western Music Pack",
+    "price": 39,
+    "tracks": 10,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/cc5be37d28ff5aab6b0e5e762049e4ebaf29f667-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/cc5be37d28ff5aab6b0e5e762049e4ebaf29f667-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/cc5be37d28ff5aab6b0e5e762049e4ebaf29f667-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-ambient-music-pack",
+    "desc": "Atmospheres for any project",
+    "href": "https://zoidberg-es.itch.io/ambient-music-pack",
+    "name": "Ambient Music Pack",
+    "price": 39,
+    "tracks": 11,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/6e08c9d99f7e6c5237e832e28eb26bc7e9b92218-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/6e08c9d99f7e6c5237e832e28eb26bc7e9b92218-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/6e08c9d99f7e6c5237e832e28eb26bc7e9b92218-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  },
+  {
+    "_id": "musicPack-instrumental-hip-hop-pack",
+    "desc": "Urban moods, upbeat to lo-fi",
+    "href": "https://zoidberg-es.itch.io/instrumental-hip-hop-pack",
+    "name": "Instrumental Hip Hop Pack",
+    "price": 39.9,
+    "tracks": 12,
+    "cover": {
+      "src": "https://cdn.sanity.io/images/cabiyw63/production/53b0a18bcc0002d7be64cf9375d5d7c085fb9e0a-630x500.png?w=630&h=500&fit=crop&auto=format",
+      "srcSet": "https://cdn.sanity.io/images/cabiyw63/production/53b0a18bcc0002d7be64cf9375d5d7c085fb9e0a-630x500.png?w=315&h=250&fit=crop&auto=format 315w, https://cdn.sanity.io/images/cabiyw63/production/53b0a18bcc0002d7be64cf9375d5d7c085fb9e0a-630x500.png?w=630&h=500&fit=crop&auto=format 630w"
+    }
+  }
+]

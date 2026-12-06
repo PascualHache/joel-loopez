@@ -10,13 +10,27 @@ function External({ size = 14 }) {
   )
 }
 
+/** Music packs show their itch.io cover; SFX packs, a lettered tile. */
 function Pack({ pack }) {
   return (
     <a className="lc__pack" href={pack.href} target="_blank" rel="noreferrer">
-      <span className="lc__cover" aria-hidden="true">
-        <span className="lc__tag">{pack.tag}</span>
-        <span className="lc__short">{pack.short}</span>
-      </span>
+      {pack.cover ? (
+        <img
+          className="lc__cover lc__cover--art"
+          src={pack.cover.src}
+          srcSet={pack.cover.srcSet}
+          sizes="(max-width: 860px) 50vw, 25vw"
+          width="630"
+          height="500"
+          alt=""
+          loading="lazy"
+        />
+      ) : (
+        <span className="lc__cover" aria-hidden="true">
+          <span className="lc__tag">{pack.tag}</span>
+          <span className="lc__short">{pack.short}</span>
+        </span>
+      )}
       <span className="lc__packText">
         <span className="lc__name">{pack.name}</span>
         <span className="lc__desc">{pack.desc}</span>
@@ -92,7 +106,7 @@ export function MusicLicensing() {
         </div>
         <div className="lc__packs">
           {musicPacks.map((pack) => (
-            <Pack pack={pack} key={pack.slug} />
+            <Pack pack={pack} key={pack.href} />
           ))}
         </div>
       </section>
@@ -106,7 +120,7 @@ export function MusicLicensing() {
         </div>
         <div className="lc__packs">
           {sfxPacks.map((pack) => (
-            <Pack pack={pack} key={pack.slug} />
+            <Pack pack={pack} key={pack.href} />
           ))}
           <p className="lc__sfxNote">{t.sfxNote}</p>
         </div>

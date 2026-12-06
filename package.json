@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "sync:sanity": "node scripts/sync-sanity.js",
+    "predev": "npm run sync:sanity",
     "dev": "vite",
+    "prebuild": "npm run sync:sanity",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -15,6 +18,8 @@
   },
   "devDependencies": {
     "@radix-ui/colors": "^3.0.0",
+    "@sanity/client": "^8.14.1",
+    "@sanity/image-url": "^2.1.1",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.0.7"
   }

@@ -160,6 +160,21 @@
   background: var(--gray-5);
 }
 
+/* Original itch.io artwork, kept at its 630 × 500 ratio so the box is never cropped. */
+.lc__cover--art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 63 / 50;
+  padding: 0;
+  object-fit: cover;
+  transition: opacity var(--transition);
+}
+
+.lc__pack:hover .lc__cover--art {
+  opacity: 0.85;
+}
+
 .lc__tag {
   font-size: var(--text-xs);
   color: var(--text-muted);

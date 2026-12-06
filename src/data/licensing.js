@@ -1,6 +1,13 @@
 /** Licensing, part of /music: ready-made music and SFX packs, plus the catalog on other libraries. */
+import packs from './sanity/musicPacks.json'
+
 const SHOP = 'https://zoidberg-es.itch.io/'
-const euro = (price) => `${price} €`
+/** Sanity stores prices as numbers: 39.9 reads "39.90 €", 39 stays "39 €". */
+const euro = (price) => `${typeof price === 'number' && !Number.isInteger(price) ? price.toFixed(2) : price} €`
+
+/** Edited by the client in Sanity Studio; see scripts/sync-sanity.js. */
+export const musicPacks = packs.map((p) => ({ ...p, tag: `${p.tracks} tracks`, price: euro(p.price) }))
+const cheapest = Math.min(...packs.map((p) => p.price))
 
 export const licensing = {
   label: 'Licensing',
@@ -15,25 +22,10 @@ export const licensing = {
     href: `${SHOP}game-music-collection`,
     cta: 'Get the bundle on itch.io',
   },
-  musicNote: `12 packs, from ${euro('39')} on itch.io`,
+  musicNote: `${musicPacks.length} packs, from ${euro(cheapest)} on itch.io`,
   sfxNote: 'A sexual sound-effects library for adult games and media, sold as voices, actions or the full bundle.',
   platformsNote: '300+ tracks on the libraries you already license from.',
 }
-
-export const musicPacks = [
-  { slug: 'ethnic-ambient-music-pack', short: 'Ethnic', name: 'Ethnic Ambient Music Pack', desc: 'World and meditation moods', tracks: 10, price: '39.90' },
-  { slug: 'casual-game-music-pack', short: 'Casual', name: 'Casual Game Music Pack', desc: 'Happy, light game music', tracks: 12, price: '39.90' },
-  { slug: 'cyberpack-music', short: 'Cyber', name: 'Cyberpack Music', desc: 'Sci-fi, industrial electro, future metal', tracks: 11, price: '39' },
-  { slug: 'fantasy-orchestral-music', short: 'Fantasy', name: 'Fantasy Orchestral Music', desc: 'Orchestral scores for fantasy worlds', tracks: 10, price: '39' },
-  { slug: '8bit-chiptue', short: '8-Bit', name: '8-Bit Chiptune Music', desc: 'Game Boy-style retro chiptune', tracks: 11, price: '39' },
-  { slug: 'acoustic-guitar-music-pack', short: 'Acoustic', name: 'Acoustic Guitar Music Pack', desc: 'Warm acoustic guitar songs', tracks: 10, price: '39.90' },
-  { slug: 'lofi-hip-hop-lofi-beats-music-pack', short: 'Lo-fi', name: 'Lo-fi Hip Hop', desc: 'Lo-fi beats for chill content', tracks: 12, price: '39' },
-  { slug: 'mycraft', short: 'Craft', name: 'My Craft', desc: 'Ambient for crafting sandbox games', tracks: 11, price: '39' },
-  { slug: 'village-music-pack', short: 'Village', name: 'Village Music Pack', desc: 'Village and town levels', tracks: 9, price: '39.90' },
-  { slug: 'western-music-pack', short: 'Western', name: 'Western Music Pack', desc: 'Wild west for your game', tracks: 10, price: '39' },
-  { slug: 'ambient-music-pack', short: 'Ambient', name: 'Ambient Music Pack', desc: 'Atmospheres for any project', tracks: 11, price: '39' },
-  { slug: 'instrumental-hip-hop-pack', short: 'Hip Hop', name: 'Instrumental Hip Hop Pack', desc: 'Urban moods, upbeat to lo-fi', tracks: 12, price: '39.90' },
-].map((p) => ({ ...p, href: SHOP + p.slug, tag: `${p.tracks} tracks`, price: euro(p.price) }))
 
 export const sfxPacks = [
   { slug: 'sex-sounds-bundle', short: 'Bundle', name: 'Sex Sounds Bundle', desc: 'The full SFX library', price: '49' },
