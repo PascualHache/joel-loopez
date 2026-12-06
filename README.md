@@ -41,7 +41,9 @@ into `src/data/sanity/*.json`; the site imports it like any other data file.
 Commit those JSON files: if Sanity cannot be reached, the build keeps the
 committed copy. It needs `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET`
 (in `.env.local`, and in Vercel). Publishing in the Studio reaches the live
-site on the next deploy.
+site in about a minute, through a webhook that redeploys Vercel.
+
+To make another section editable, follow [docs/sanity.md](docs/sanity.md).
 
 ## Theming
 
