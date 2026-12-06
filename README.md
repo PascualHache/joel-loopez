@@ -29,6 +29,20 @@ src/
     global.css        reset, base elements, layout primitives
 ```
 
+## Content edited in Sanity
+
+Some content is edited by the client in Sanity Studio
+([`studio-joel-loopez/`](studio-joel-loopez/), `npm run dev` there, on
+http://localhost:3333). So far: the music packs on /music.
+
+`npm run dev` and `npm run build` first run
+[`scripts/sync-sanity.js`](scripts/sync-sanity.js), which copies that content
+into `src/data/sanity/*.json`; the site imports it like any other data file.
+Commit those JSON files: if Sanity cannot be reached, the build keeps the
+committed copy. It needs `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET`
+(in `.env.local`, and in Vercel). Publishing in the Studio reaches the live
+site on the next deploy.
+
 ## Theming
 
 All colors, spacing, radii and type sizes live as custom properties in
