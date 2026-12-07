@@ -6,6 +6,7 @@ import { BoldMusic } from './designs/BoldMusic'
 import { BoldStudio } from './designs/BoldStudio'
 import { BoldLegal } from './designs/BoldLegal'
 import { legalNotice, privacyPolicy } from './data/legal'
+import { ComingSoon, isDev } from './components/ComingSoon'
 
 /**
  * Subview links can carry a hash (`/#contact`), which the router does not
@@ -23,6 +24,9 @@ function useScrollOnNavigate() {
 
 export default function App() {
   useScrollOnNavigate()
+
+  // Until launch, visitors see the cover; set `isDev: true` in localStorage to see the site.
+  if (!isDev()) return <ComingSoon />
 
   return (
     <Routes>
