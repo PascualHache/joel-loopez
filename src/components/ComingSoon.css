@@ -1,0 +1,133 @@
+/* The cover is one red band, like the top of the home, with the logo's rings looping behind it. */
+.cs {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--brand-red);
+  color: #fff;
+}
+
+/* The logo's rings are the same red as this band: flatten the mark to white. */
+.cs .logo {
+  filter: brightness(0) invert(1);
+}
+
+.cs__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: inherit;
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.cs__kicker {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.cs__h1 {
+  font-size: clamp(3rem, 13vw, 10.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.cs__lede {
+  max-width: 34ch;
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  opacity: 0.9;
+}
+
+.cs__btn {
+  display: inline-flex;
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--brand-red-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.cs__btn:hover {
+  color: var(--brand-red);
+}
+
+.cs__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cs__social a:hover {
+  opacity: 0.75;
+}
+
+/* Concentric rings that ripple out from the bottom-right corner, like a loop playing. */
+.cs__rings {
+  position: absolute;
+  right: -20vmax;
+  bottom: -20vmax;
+  width: 70vmax;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.cs__rings span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  animation: cs-ripple 6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  opacity: 0;
+}
+
+.cs__rings span:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.cs__rings span:nth-child(3) {
+  animation-delay: 4s;
+}
+
+@keyframes cs-ripple {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs__rings span {
+    animation: none;
+    opacity: 1;
+  }
+
+  .cs__rings span:nth-child(1) {
+    transform: scale(0.35);
+  }
+
+  .cs__rings span:nth-child(2) {
+    transform: scale(0.65);
+  }
+}
