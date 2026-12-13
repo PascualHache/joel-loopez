@@ -84,7 +84,10 @@ reference them as `/assets/…`. Missing photos render as `Placeholder` slots.
 ## Deploying to Vercel
 
 [`vercel.json`](vercel.json) is preconfigured (Vite framework preset, `dist`
-output, SPA rewrite). Import the repo on Vercel, or:
+output). Only the routes in `App.jsx` are rewritten to `index.html`; any other
+path returns a real 404 (`dist/404.html`, a copy of the app) so crawlers drop
+old URLs. When you add a route, add it to the rewrite in `vercel.json` and to
+`public/sitemap.xml`. Import the repo on Vercel, or:
 
 ```bash
 npx vercel        # preview
