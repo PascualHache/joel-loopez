@@ -3,5 +3,14 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/music-service", "destination": "/music", "permanent": true },
+    { "source": "/licensing", "destination": "/music#licensing", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/(music|the-studio|ecstatic-dance|privacy|legal)",
+      "destination": "/index.html"
+    }
+  ]
 }
