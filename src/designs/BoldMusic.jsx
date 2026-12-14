@@ -122,6 +122,7 @@ export function BoldMusic() {
       <dialog
         ref={dialog}
         className="ms__dialog"
+        data-mode="noche"
         aria-labelledby="ms-player-title"
         onClose={() => setActive(null)}
         onClick={(e) => e.target === dialog.current && setActive(null)}

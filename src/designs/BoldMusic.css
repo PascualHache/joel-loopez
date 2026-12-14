@@ -11,15 +11,15 @@
 .ms__ctaGhost {
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid #fff;
+  border: 1.5px solid var(--text);
   border-radius: var(--radius-full);
   font-weight: 600;
   transition: background var(--transition), color var(--transition);
 }
 
 .ms__ctaGhost:hover {
-  background: #fff;
-  color: var(--brand-red-ink);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 /* --- Brands --- */
@@ -47,7 +47,7 @@
 }
 
 .ms__punct {
-  color: var(--gray-9);
+  color: var(--text-subtle);
 }
 
 .ms__facts {
@@ -63,7 +63,7 @@
 }
 
 .ms__strong {
-  color: #fff;
+  color: var(--text);
 }
 
 /* --- Work: one featured spot over two rows, the rest 16:9 --- */
@@ -100,13 +100,13 @@
   aspect-ratio: 16 / 9;
   padding: 1.25rem;
   border-radius: 10px;
-  background: var(--gray-3);
+  background: var(--surface);
   text-align: left;
   transition: background var(--transition);
 }
 
 .ms__video:hover {
-  background: var(--gray-5);
+  background: var(--surface-hover);
 }
 
 .ms__video[data-featured] {
@@ -128,7 +128,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--gray-9);
+  color: var(--text-subtle);
 }
 
 .ms__video[data-featured] .ms__videoNum {
@@ -142,8 +142,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
-  background: #fff;
-  color: #000;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 .ms__video[data-featured] .ms__videoPlay {
@@ -191,7 +191,9 @@
 
 /* --- Player --- */
 /* The global reset zeroes margins; a modal dialog centres itself with auto ones. */
-.ms__dialog {
+/* The video viewer stays dark in both modes (data-mode="noche" in the JSX). */
+.ms__dialog,
+.ms__dialog[data-mode] {
   margin: auto;
   width: min(1040px, 100% - 48px);
   max-width: none;
@@ -199,7 +201,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--text);
 }
 
 .ms__dialog::backdrop {
@@ -235,18 +237,18 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--gray-9);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-full);
 }
 
 .ms__close:hover {
-  border-color: #fff;
+  border-color: var(--text);
 }
 
 .ms__frame {
   aspect-ratio: 16 / 9;
   border-radius: 10px;
-  background: var(--gray-3);
+  background: var(--surface);
   overflow: hidden;
 }
 

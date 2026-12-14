@@ -11,24 +11,24 @@
 }
 
 .ph[data-tone='dark'] {
-  background: var(--gray-3);
-  border: 1px dashed var(--gray-7);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
   color: var(--text-muted);
 }
 
 /* On the red bands a grey dashed box would disappear. */
 .ph[data-tone='light'] {
-  background: var(--black-a5);
-  border: 1px dashed var(--white-a8);
-  color: #fff;
+  background: color-mix(in srgb, var(--noche) 20%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--on-accent) 60%, transparent);
+  color: var(--on-accent);
 }
 
-/* On linen bands: a warm photo-coloured block, dark dashes. */
+/* On papel bands: a stone-coloured block, dark dashes. */
 .ph[data-tone='linen'] {
   border-radius: 0;
-  background: #937d70;
-  border: 1px dashed var(--black-a6);
-  color: #fff;
+  background: var(--piedra);
+  border: 1px dashed var(--tierra);
+  color: var(--noche);
 }
 
 .ph__caption {
@@ -38,12 +38,12 @@
   opacity: 0.85;
 }
 
-/* Photo slots on the red bands: deep brand red, so they read on red and on black. */
+/* Large photo slots on papel: a musgo block, papel text, so red keeps to the bands. */
 .ph[data-tone='brand'] {
   border-radius: 0;
-  background: #740517;
-  border: 1px dashed var(--white-a8);
-  color: #fff;
+  background: var(--surface-strong);
+  border: 1px dashed color-mix(in srgb, var(--on-surface-strong) 60%, transparent);
+  color: var(--on-surface-strong);
   font-size: var(--text-sm);
   font-weight: 500;
 }
