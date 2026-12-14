@@ -1,0 +1,9 @@
+.glyph {
+  flex: none;
+  overflow: visible;
+}
+
+/* Strokes keep their pixel width at any size (vector-effect does not inherit). */
+.glyph * {
+  vector-effect: non-scaling-stroke;
+}
