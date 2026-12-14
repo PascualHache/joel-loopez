@@ -5,7 +5,7 @@
   min-height: 100vh;
   min-height: 100svh;
   background: var(--brand-red);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* The logo's rings are the same red as this band: flatten the mark to white. */
@@ -53,8 +53,8 @@
   margin-top: var(--space-6);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-full);
-  background: #fff;
-  color: var(--brand-red-ink);
+  background: var(--papel);
+  color: var(--noche);
   font-size: var(--text-sm);
   font-weight: 600;
   transition: color var(--transition);
@@ -89,7 +89,7 @@
 .cs__rings span {
   position: absolute;
   inset: 0;
-  border: 2px solid rgb(255 255 255 / 0.25);
+  border: 2px solid color-mix(in srgb, var(--on-accent) 25%, transparent);
   border-radius: 50%;
   animation: cs-ripple 6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
   opacity: 0;

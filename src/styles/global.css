@@ -11,7 +11,6 @@
 }
 
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -46,10 +45,16 @@ button {
   cursor: pointer;
 }
 
+[data-mode] {
+  background: var(--bg);
+  color: var(--text);
+}
+
 h1,
 h2,
 h3,
 h4 {
+  font-family: var(--font-display);
   line-height: var(--leading-tight);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -61,7 +66,7 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-9);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }

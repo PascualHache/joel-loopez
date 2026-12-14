@@ -20,6 +20,7 @@ export const services = [
     title: 'Music',
     to: '/music',
     includes: 'Custom music · Licensing',
+    glyph: 'custom-music',
     body: 'Original scores for ads, games, film and events — or 300+ ready-made tracks and packs to license today.',
   },
   {
@@ -27,6 +28,7 @@ export const services = [
     title: 'The Studio',
     to: '/the-studio',
     includes: 'Production · Mentorship',
+    glyph: 'studio',
     body: 'Bring your song to life in my studio in La Floresta, or grow a professional career in music.',
   },
   {
@@ -34,6 +36,7 @@ export const services = [
     title: 'Ecstatic Dance',
     to: '/ecstatic-dance',
     includes: 'DJ sets',
+    glyph: 'dance',
     body: 'Live DJ journeys for conscious dance gatherings, retreats and festivals.',
   },
 ]

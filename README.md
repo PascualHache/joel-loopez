@@ -1,8 +1,8 @@
 # Joel Loopez — Original Music & Audio Services
 
-React + Vite single-page site. Styling is plain CSS with custom properties layered
-on top of the [Radix color scales](https://www.radix-ui.com/colors) — no CSS
-framework, no CSS-in-JS.
+React + Vite single-page site. Styling is plain CSS with custom properties built on
+a seven-colour palette (see [Theming](#theming)) — no CSS framework, no
+CSS-in-JS.
 
 ## Getting started
 
@@ -23,9 +23,9 @@ src/
   designs/            one page per .jsx + matching .css (home, Music, Studio, …)
   components/         shared pieces: logo, photo placeholders, icons
   data/               page copy, contact details, legal texts
-  lib/                dance-floor audio for the Ecstatic Dance page
+  lib/                dance-floor audio, useMode (day / night)
   styles/
-    tokens.css        Radix imports + semantic design tokens
+    tokens.css        palette, day / night modes, semantic design tokens
     global.css        reset, base elements, layout primitives
 ```
 
@@ -47,22 +47,61 @@ To make another section editable, follow [docs/sanity.md](docs/sanity.md).
 
 ## Theming
 
-All colors, spacing, radii and type sizes live as custom properties in
-[`src/styles/tokens.css`](src/styles/tokens.css). Radix scales are imported there
-(`--red-9`, `--gray-11`, …) and aliased to semantic names (`--accent-9`,
-`--text-muted`, …) that components consume. Swap the imported scale — e.g.
-`red-dark.css` → `crimson-dark.css` — to re-brand without touching components.
+All colours, spacing, radii and type sizes live as custom properties in
+[`src/styles/tokens.css`](src/styles/tokens.css). Components consume semantic
+names (`--bg`, `--text-muted`, `--accent-text`, …), never hex values.
+
+### Palette: seven colours in three levels
+
+The "Cuaderno de campo" direction uses seven colours. Each has **one tone**,
+the same by day and by night; only where it is applied changes.
+
+| Level | Token | Hex | Use |
+| --- | --- | --- | --- |
+| Primary | `--rojo-loopez` | `#a10d22` | The logo red: bands, lead cells, primary buttons |
+| Primary | `--papel` | `#e7e2d7` | Day background; text on red and musgo |
+| Primary | `--noche` | `#121610` | Day text; night background |
+| Secondary | `--musgo` | `#4b5a3a` | Strong surfaces (`--surface-strong`), e.g. the licensing bundle card |
+| Secondary | `--ocre` | `#b9893f` | Highlights; accent text by night |
+| Tertiary | `--tierra` | `#3d3934` | Muted text and strong borders by day; borders by night |
+| Tertiary | `--piedra` | `#b5b0a3` | Borders by day; muted text and strong borders by night |
+
+There is no second red: `--accent-10` is the same red, and hovers change
+something else (a fill swaps to `--inverse-bg`, a title underlines).
+Surfaces (`--bg-elevated`, `--surface`, `--surface-hover`) are mixes of the
+same colours: 4 %, 7 % and 12 % of noche over papel by day, of papel over
+noche by night.
+
+### Two modes
+
+`data-mode` on an element sets how the palette is applied inside it:
+
+- **`dia`** (default, on `<html>`): papel background, noche text, tierra for
+  muted text, piedra borders, red accent text, red focus ring.
+- **`noche`**: noche background, papel text, piedra for muted text, tierra
+  borders, ocre accent text, papel focus ring.
+
+The `/ecstatic-dance` page switches the whole document to `noche` with
+`useMode('noche')` ([`src/lib/useMode.js`](src/lib/useMode.js)), which returns
+it to `dia` on leaving. A section can also carry `data-mode="noche"` on its
+own, as the home's Ecstatic Dance band and the video viewer do.
+
+### Contrast rules
+
+- Red is never text on noche (2.3:1): only a fill or a thick stroke. Use
+  `--accent-text`, which turns ocre by night.
+- Ocre is never text on papel.
+- Text on red or musgo is always papel (`--on-accent`, `--on-surface-strong`).
 
 ### Colour rhythm on long pages
 
-Red (`--brand-red`) opens and closes a page: the hero and the contact block.
-Black carries the content in between. When a page grows past those two red
-bands, every extra full-width band uses **linen** (`--linen`, with
-`--linen-ink` for headings and `--linen-muted` for body copy), never a third
-red band. On linen, keep red to a single touch — the kicker or the primary
-button (`.bo__btn`). On black sections, secondary labels (roles, captions) are
-grey (`--text-subtle`), not red. The home's *Dance freely* band is the
-reference.
+Red (`--brand-red`) opens and closes a page: the header band and the contact
+block. Papel carries the content in between. When a page needs a further
+full-width band, it goes **noche** (`data-mode="noche"`), never a third red
+band; the home's *Dance freely* band is the reference. Inside a band, keep red
+to a single touch — the primary button (`.bo__btn`) or a lead cell — and set
+kickers in `--accent-text`. Secondary labels (roles, captions) use
+`--text-subtle`, not red.
 
 ## Design system
 

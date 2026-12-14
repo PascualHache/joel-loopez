@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { agreements, bring, moods, signup, tempos, zones } from '../data/dance'
 import { DanceAudio } from '../lib/danceAudio'
+import { useMode } from '../lib/useMode'
 import { BoldContact, BoldSubpage, ServicePaths, SubHero } from './Bold'
 import './BoldMusic.css'
 import './BoldEcstaticDance.css'
@@ -72,6 +73,7 @@ function Check() {
 
 /** Subview: accept the floor's agreements, then play the dance floor. */
 export function BoldEcstaticDance() {
+  useMode('noche')
   const [ok, setOk] = useState(() => agreements.map(() => false))
   const [open, setOpen] = useState(false)
   const [showCards, setShowCards] = useState(true)

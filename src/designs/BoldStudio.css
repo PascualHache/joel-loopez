@@ -134,7 +134,7 @@
   gap: var(--space-5);
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
   border-radius: 10px;
-  background: var(--gray-3);
+  background: var(--surface);
   scroll-margin-top: var(--space-5);
 }
 

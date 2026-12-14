@@ -32,7 +32,7 @@
   align-items: center;
   min-height: 30px;
   padding-inline: 10px;
-  border: 1px solid var(--gray-7);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   white-space: nowrap;
@@ -90,7 +90,7 @@
   padding: var(--space-3) var(--space-3) var(--space-3) 1.25rem;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--gray-2);
+  background: var(--bg-elevated);
 }
 
 .ec__check {
@@ -101,7 +101,7 @@
   height: 28px;
   border-radius: var(--radius-full);
   background: var(--brand-red);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .ec__summaryText {
@@ -127,7 +127,7 @@
   min-height: 44px;
   margin-left: auto;
   padding-inline: 1.25rem;
-  border: 1.5px solid #fff;
+  border: 1.5px solid var(--text);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -135,8 +135,8 @@
 }
 
 .ec__summaryBtn:hover {
-  background: #fff;
-  color: #000;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 /* --- Agreements --- */
@@ -195,7 +195,7 @@
   padding: var(--space-5);
   border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--gray-3);
+  background: var(--surface);
   text-align: left;
   transition:
     transform 480ms cubic-bezier(0.6, 0, 0.4, 1) var(--ec-delay, 0ms),
@@ -205,7 +205,7 @@
 }
 
 .ec__card:hover {
-  background: var(--gray-5);
+  background: var(--surface-hover);
 }
 
 .ec__card[aria-pressed='true'] {
@@ -232,7 +232,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 1.5px solid var(--gray-8);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-full);
   color: var(--brand-red);
 }
@@ -263,12 +263,12 @@
 .ec__card[aria-pressed='true'] .ec__cardNum,
 .ec__card[aria-pressed='true'] .ec__cardDesc,
 .ec__card[aria-pressed='true'] .ec__cardLabel {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .ec__card[aria-pressed='true'] .ec__cardIcon {
-  border-color: #fff;
-  background: #fff;
+  border-color: var(--on-accent);
+  background: var(--on-accent);
 }
 
 /* --- The floor --- */
@@ -291,7 +291,7 @@
   height: 680px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--gray-1);
+  background: var(--bg-elevated);
   overflow: hidden;
 }
 
@@ -384,9 +384,9 @@
   gap: var(--space-2);
   min-height: 44px;
   padding-inline: var(--space-4);
-  border: 1.5px solid var(--gray-7);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-full);
-  background: rgb(0 0 0 / 0.86);
+  background: color-mix(in srgb, var(--noche) 86%, transparent);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
@@ -429,7 +429,7 @@
   gap: var(--space-2);
   min-height: 44px;
   padding-inline: 1.25rem;
-  border: 1.5px solid var(--gray-7);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-full);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -437,13 +437,13 @@
 }
 
 .ec__pill:hover {
-  border-color: #fff;
+  border-color: var(--text);
 }
 
 .ec__pill[aria-pressed='true'] {
-  border-color: #fff;
-  background: #fff;
-  color: #000;
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 .ec__bpm {

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- The double O of LOOPEZ: geometry and red measured on the logo artwork (rings 156 wide, 27 thick, 184.5 apart). -->
+  <rect width="400" height="400" fill="#e7e2d7"/>
+  <g fill="none" stroke="#a10d22" stroke-width="27">
+    <circle cx="107.75" cy="200" r="64.5"/>
+    <circle cx="292.25" cy="200" r="64.5"/>
+  </g>
+</svg>

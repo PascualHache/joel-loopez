@@ -1,61 +1,41 @@
-/* Radix color scales (dark theme) — exposed as --red-1..12, --gray-1..12, etc. */
-@import '@radix-ui/colors/gray-dark.css';
-@import '@radix-ui/colors/gray-dark-alpha.css';
-@import '@radix-ui/colors/red-dark.css';
-@import '@radix-ui/colors/red-dark-alpha.css';
-@import '@radix-ui/colors/grass-dark.css';
-@import '@radix-ui/colors/amber-dark.css';
-@import '@radix-ui/colors/blue-dark.css';
-@import '@radix-ui/colors/white-alpha.css';
+/* Radix black alpha scale, for shadows only (--black-a1..12). */
 @import '@radix-ui/colors/black-alpha.css';
 
 :root {
-  /* --- Semantic surface / text --- */
-  --bg: #000;
-  --bg-elevated: var(--gray-2);
-  --surface: var(--gray-3);
-  --surface-hover: var(--gray-4);
-  --border: var(--gray-6);
-  --border-strong: var(--gray-8);
-
-  --text: var(--gray-12);
-  --text-muted: var(--gray-11);
-  --text-subtle: var(--gray-10);
-
-  /* --- Brand red, sampled from the logo artwork --- */
-  --brand-red: #a10d22;
-  --brand-red-ink: #0b0b0b;
-
-  /* --- Brand accent (the red rings / headline bar) --- */
-  --accent-1: var(--red-1);
-  --accent-3: var(--red-3);
-  --accent-6: var(--red-6);
-  /* Solid brand elements use the logo red; the Radix steps drive hovers. */
-  --accent-9: var(--brand-red);
-  --accent-10: var(--red-9);
-  --accent-11: var(--red-11);
   /*
-   * Red text on black. The brand red reads far better here than Radix red-9
-   * (#e5484d), which skews coral, but at 2.6:1 it is unusable for small text.
-   * This is the deepest red that still clears WCAG AA at 4.5:1.
+   * --- Cuaderno de campo: seven colours, one tone each ---
+   * The same seven values by day and by night; only their application changes
+   * (see the two modes below).
+   *   Primary:   rojo Loopez, papel, noche
+   *   Secondary: musgo, ocre
+   *   Tertiary:  tierra, piedra
    */
-  --accent-text: #dc2f3a;
-  --accent-contrast: #fff;
+  --rojo-loopez: #a10d22;
+  --papel: #e7e2d7;
+  --noche: #121610;
+  --musgo: #4b5a3a;
+  --ocre: #b9893f;
+  --tierra: #3d3934;
+  --piedra: #b5b0a3;
 
-  /*
-   * --- Linen: the third colour, a warm neutral ---
-   * Red opens and closes a page (hero, contact); black carries the content.
-   * Once a page grows past those two red bands, any further full-width band
-   * goes linen, not red, so the red stays an accent. On linen, red is kept to
-   * one touch: the kicker or the primary button.
-   */
-  --linen: #e7e2d7;
-  --linen-ink: var(--gray-1);
-  --linen-muted: #3d3934;
+  /* --- Fixed aliases --- */
+  --brand-red: var(--rojo-loopez);
+  --accent-9: var(--rojo-loopez);
+  /* There is no second red: hovers change something else (fill, underline). */
+  --accent-10: var(--rojo-loopez);
+  --accent-contrast: var(--papel);
+  --on-accent: var(--papel);
+  --surface-strong: var(--musgo);
+  --on-surface-strong: var(--papel);
+
+  --linen: var(--papel);
+  --linen-ink: var(--noche);
+  --linen-muted: var(--tierra);
 
   /* --- Typography --- */
   --font-sans: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font-sans);
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -95,4 +75,50 @@
   --header-height: 64px;
 
   --transition: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*
+ * --- Día (default) ---
+ * Contrast rules for both modes: red is never text on noche (2.3:1), only a
+ * fill or a thick stroke; ocre is never text on papel; text on red or musgo is
+ * always papel.
+ */
+:root,
+[data-mode='dia'] {
+  color-scheme: light;
+  --bg: var(--papel);
+  --text: var(--noche);
+  --text-muted: var(--tierra);
+  --text-subtle: var(--tierra);
+  --border: var(--piedra);
+  --border-strong: var(--tierra);
+  --accent-text: var(--rojo-loopez);
+  --highlight: var(--ocre);
+  --focus-ring: var(--rojo-loopez);
+  --inverse-bg: var(--noche);
+  --inverse-text: var(--papel);
+
+  --bg-elevated: color-mix(in srgb, var(--noche) 4%, var(--bg));
+  --surface: color-mix(in srgb, var(--noche) 7%, var(--bg));
+  --surface-hover: color-mix(in srgb, var(--noche) 12%, var(--bg));
+}
+
+/* --- Noche: the Ecstatic Dance page and the dance band on the home --- */
+[data-mode='noche'] {
+  color-scheme: dark;
+  --bg: var(--noche);
+  --text: var(--papel);
+  --text-muted: var(--piedra);
+  --text-subtle: var(--piedra);
+  --border: var(--tierra);
+  --border-strong: var(--piedra);
+  --accent-text: var(--ocre);
+  --highlight: var(--ocre);
+  --focus-ring: var(--papel);
+  --inverse-bg: var(--papel);
+  --inverse-text: var(--noche);
+
+  --bg-elevated: color-mix(in srgb, var(--papel) 4%, var(--bg));
+  --surface: color-mix(in srgb, var(--papel) 7%, var(--bg));
+  --surface-hover: color-mix(in srgb, var(--papel) 12%, var(--bg));
 }

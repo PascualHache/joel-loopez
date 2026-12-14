@@ -8,6 +8,7 @@ import {
 } from '../data/designs'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { contact, social } from '../data/site'
+import { Glyph } from '../components/Glyph'
 import { Logo } from '../components/Logo'
 import { Placeholder } from '../components/Placeholder'
 import './Bold.css'
@@ -64,7 +65,8 @@ export function ServicePaths() {
             to={service.to}
           >
             <span className="bo__pathKicker">
-              {service.num} · {service.includes}
+              <Glyph name={service.glyph} size={20} />
+              {service.includes}
             </span>
             <span className="bo__pathTitle">{service.title} →</span>
             <span className="bo__pathBody">{service.body}</span>
@@ -191,9 +193,12 @@ export function Bold() {
         <ServicePaths />
       </div>
 
-      <section className="bo__dance" id="ecstatic-dance">
+      <section className="bo__dance" id="ecstatic-dance" data-mode="noche">
         <div className="bo__danceText">
-          <span className="bo__danceKicker">03 · Ecstatic Dance</span>
+          <span className="bo__danceKicker">
+            <Glyph name="dance" size={20} />
+            Ecstatic Dance
+          </span>
           <h2 className="bo__h4">
             Dance
             <br />
@@ -209,7 +214,7 @@ export function Bold() {
             </a>
           </div>
         </div>
-        <Placeholder label={ecstaticDance.placeholder} tone="linen" minHeight={460} />
+        <Placeholder label={ecstaticDance.placeholder} tone="dark" minHeight={460} />
       </section>
 
       <section className="bo__quotes container">
