@@ -1,3 +1,9 @@
+# Ahrefs keeps recrawling old URLs from the previous site; the site gets
+# nothing from it.
+User-agent: AhrefsBot
+User-agent: AhrefsSiteAudit
+Disallow: /
+
 User-agent: *
 Allow: /
 
