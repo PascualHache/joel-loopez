@@ -26,7 +26,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2.5rem var(--space-8);
-  padding-top: clamp(4.5rem, 9vw, 7rem);
 }
 
 .st__spaceLead {
@@ -36,37 +35,15 @@
   gap: var(--space-5);
 }
 
-.st__spaceLead .bo__eyebrow {
-  font-size: 15px;
-}
-
-.st__spaceQuote {
-  font-family: var(--font-display);
-  max-width: 14em;
-  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
 .st__spaceBody {
   display: flex;
   flex: 1 1 380px;
   flex-direction: column;
   gap: var(--space-4);
   max-width: 520px;
-  padding-top: 2.75rem;
   font-size: var(--text-base);
   line-height: 1.7;
   color: var(--text-muted);
-}
-
-/* --- In the room --- */
-.st__room {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding-top: clamp(4.5rem, 9vw, 7rem);
 }
 
 .st__roomGrid {
@@ -113,14 +90,6 @@
 .st__gearDetail {
   font-size: var(--text-sm);
   color: var(--text-muted);
-}
-
-/* --- Work with me --- */
-.st__offers {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding-top: clamp(4.5rem, 9vw, 7rem);
 }
 
 .st__offerGrid {

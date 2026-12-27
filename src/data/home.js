@@ -1,6 +1,8 @@
 /**
- * Home content, in page order: hero and clients → services → how I work →
- * Ecstatic Dance → testimonials → about. The thread: the logo's loop opens
+ * Home content. The page answers one question after another: what Joel does
+ * (hero and clients) → what you can ask for (services) → is it good (work) →
+ * who vouches for it (testimonials) → who is behind it (about) → what working
+ * together is like (values) → get in touch (contact). The thread: the logo's loop opens
  * and closes every page, and each idea in between has its glyph.
  */
 
@@ -92,13 +94,12 @@ export const home = {
         },
       ],
     },
-    dance: {
-      kicker: 'Ecstatic Dance',
-      title: ['Dance', 'freely.'],
-      body: 'Live DJ journeys for conscious movement — grounding, peak, stillness. For gatherings, retreats and festivals.',
-      cta: 'Book a DJ set',
-      enter: 'Step onto the dance floor',
+    work: {
+      title: 'Listen to my work.',
+      tagline: 'The ESLAND soundtrack won the SAE Alumni Award for Audio in 2022.',
+      cta: 'More work',
     },
+    quotesTitle: 'What clients say.',
     quotes: [
       {
         text: 'Working with Joel means the music is in good hands. He composed the ESLAND soundtrack — professional, sensitive and efficient. He turns any idea into sound.',
@@ -117,8 +118,8 @@ export const home = {
       },
     ],
     about: {
-      label: 'About Joel',
-      title: ['Composer, producer,', 'DJ. Barcelona.'],
+      title: 'About Joel.',
+      tagline: 'Composer, producer, DJ. Barcelona.',
       body: "From my studio in La Floresta, surrounded by nature, I write for brands, games and artists. What matters most to me is the human connection — you're warmly invited to visit, no pressure, no commitment.",
       cta: 'See the studio',
       imageAlt: 'Joel Loopez in his studio',
@@ -148,13 +149,12 @@ export const home = {
         },
       ],
     },
-    dance: {
-      kicker: 'Ecstatic Dance',
-      title: ['Baila', 'libre.'],
-      body: 'Viajes musicales en directo para moverse con conciencia: arraigo, clímax y quietud. Para encuentros, retiros y festivales.',
-      cta: 'Reserva una sesión',
-      enter: 'Entra en la pista',
+    work: {
+      title: 'Escucha mi trabajo.',
+      tagline: 'La banda sonora de ESLAND ganó el SAE Alumni Award de Audio en 2022.',
+      cta: 'Más trabajos',
     },
+    quotesTitle: 'Lo que dicen mis clientes.',
     quotes: [
       {
         text: 'Trabajar con Joel es saber que la música está en buenas manos. Compuso la banda sonora de ESLAND: profesional, sensible y eficiente. Convierte cualquier idea en sonido.',
@@ -173,8 +173,8 @@ export const home = {
       },
     ],
     about: {
-      label: 'Sobre Joel',
-      title: ['Compositor, productor,', 'DJ. Barcelona.'],
+      title: 'Sobre Joel.',
+      tagline: 'Compositor, productor, DJ. Barcelona.',
       body: 'Desde mi estudio en La Floresta, en plena naturaleza, compongo para marcas, videojuegos y artistas. Lo que más me importa es la conexión humana: ven a conocerlo cuando quieras, sin presión y sin compromiso.',
       cta: 'Conoce el estudio',
       imageAlt: 'Joel Loopez en su estudio',

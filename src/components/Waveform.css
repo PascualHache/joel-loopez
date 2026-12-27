@@ -17,7 +17,7 @@
 
 .wave-host:hover .wave,
 .wave-host:focus-visible .wave {
-  color: var(--brand-red);
+  color: var(--accent-text);
 }
 
 .wave-host:hover .wave > span,

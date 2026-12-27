@@ -1,0 +1,238 @@
+/*
+ * The contact form: a page of the field notebook on the red contact band, in
+ * day mode on every page. You write on lines; the one in use sounds, its rule
+ * turning into a red wave.
+ */
+.cf {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  padding: clamp(var(--space-5), 3vw, 2.5rem);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.cf__field--wide,
+.cf__topics,
+.cf__foot,
+.cf__status {
+  grid-column: 1 / -1;
+}
+
+/* --- Topic: one pill each, and its glyph drawn in the corner --- */
+.cf__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cf__topics legend {
+  float: left;
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-3) 88px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.cf__glyph {
+  position: absolute;
+  top: clamp(var(--space-4), 2.4vw, 2rem);
+  right: clamp(var(--space-4), 2.4vw, 2rem);
+  color: var(--brand-red);
+}
+
+.cf__topic span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: var(--space-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.cf__topic:hover span {
+  border-color: var(--text);
+}
+
+.cf__topic :checked + span {
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+}
+
+.cf__topic :focus-visible + span {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --- Fields: a line to write on --- */
+.cf__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.cf__field:focus-within {
+  color: var(--accent-text);
+}
+
+.cf__field input,
+.cf__field textarea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--text), var(--text)) bottom / 100% 1.5px no-repeat;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cf__field input {
+  height: 48px;
+}
+
+/* Ruled like the notebook; it grows with the text where the browser can. */
+.cf__field textarea {
+  --rule: 2.5rem;
+  min-height: calc(var(--rule) * 3);
+  max-height: calc(var(--rule) * 7);
+  background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), var(--border) calc(var(--rule) - 1px) var(--rule)) local;
+  line-height: var(--rule);
+  resize: none;
+  field-sizing: content;
+}
+
+.cf ::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+  opacity: 1;
+}
+
+.cf__field input:focus,
+.cf__field textarea:focus {
+  outline: none;
+}
+
+.cf__field input:focus {
+  background-size: 0 1.5px;
+}
+
+/* The wave runs along the line in use, from left to right. */
+.cf__field::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 11px;
+  background: var(--brand-red);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='11'%3E%3Cpath d='M-7 5.5q7-9 14 0t14 0 14 0' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E") left center / 28px 11px repeat-x;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.cf__field:focus-within::after {
+  clip-path: inset(0);
+}
+
+/* Autofill keeps the paper, not the browser's blue. */
+.cf__field input:autofill {
+  box-shadow: inset 0 0 0 100px var(--bg);
+  -webkit-text-fill-color: var(--text);
+  border-bottom: 1.5px solid var(--text);
+}
+
+.cf__trap {
+  display: none;
+}
+
+.cf__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.cf__send {
+  min-height: 48px;
+  padding-inline: 1.625rem;
+}
+
+.cf__send:disabled {
+  opacity: 0.7;
+}
+
+.cf__privacy {
+  flex: 1 1 14em;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cf__privacy a,
+.cf__status a,
+.cf__again {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cf__status {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.cf__status:empty {
+  display: none;
+}
+
+.cf--sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.cf__sentTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cf__again {
+  min-height: 44px;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .cf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf__topics legend {
+    font-size: var(--text-xl);
+  }
+}

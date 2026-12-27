@@ -1,16 +1,8 @@
 .plate {
   position: relative;
   overflow: hidden;
-}
-
-.plate[data-tone='musgo'] {
   background: var(--surface-strong);
   color: var(--on-surface-strong);
-}
-
-.plate[data-tone='noche'] {
-  background: var(--bg-elevated);
-  color: var(--accent-text);
 }
 
 .plate svg {
@@ -22,15 +14,4 @@
 
 .plate svg * {
   vector-effect: non-scaling-stroke;
-}
-
-/* The spiral turns like a slow record; rotating the whole layer costs nothing. */
-.plate[data-turns] svg {
-  animation: plate-turn 60s linear infinite;
-}
-
-@keyframes plate-turn {
-  to {
-    transform: rotate(-360deg);
-  }
 }

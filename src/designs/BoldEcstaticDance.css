@@ -45,6 +45,57 @@
   color: var(--text-muted);
 }
 
+/* --- Newsletter band --- */
+.ec__news {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
+}
+
+.ec__newsGlyph {
+  width: clamp(72px, 9vw, 120px);
+  height: auto;
+}
+
+.ec__newsText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ec__newsText .bo__h2 {
+  max-width: 13em;
+  text-wrap: balance;
+}
+
+.ec__newsBody {
+  max-width: 34em;
+  line-height: 1.6;
+}
+
+.ec__newsCta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.ec__newsCta button {
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .ec__news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ec__newsCta {
+    align-items: flex-start;
+  }
+}
+
 /* --- Stage: the folding blocks animate their grid rows 0fr ↔ 1fr --- */
 .ec {
   padding-top: clamp(4.5rem, 10vw, var(--space-10));

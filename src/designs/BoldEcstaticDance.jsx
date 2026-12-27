@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { dance, signupHref, tempos, zones } from '../data/dance'
+import { dance, newsletterHref, signupHref, tempos, zones } from '../data/dance'
+import { Glyph } from '../components/Glyph'
 import { DanceAudio } from '../lib/danceAudio'
 import { useCopy } from '../lib/i18n'
 import { useMode } from '../lib/useMode'
@@ -128,8 +129,8 @@ export function BoldEcstaticDance() {
   const hero = (
     <SubHero
       glyph="dance"
-      label={t.label}
-      title={open ? t.titleOpen : t.titleClosed}
+      title={t.title}
+      tagline={open ? t.taglineOpen : t.taglineClosed}
       aside={
         <>
           <p className="bo__subLede">
@@ -149,8 +150,8 @@ export function BoldEcstaticDance() {
             <a className="bo__btnLight" href={signupHref} target="_blank" rel="noreferrer">
               {t.signup}
             </a>
-            <a className="bo__textLink" href="#contact">
-              {t.book}
+            <a className="bo__textLink" href="#newsletter">
+              {t.hearNext}
             </a>
             <span className="ec__next">{t.next}</span>
           </div>
@@ -161,7 +162,7 @@ export function BoldEcstaticDance() {
 
   return (
     <BoldSubpage hero={hero}>
-      <main className="ec container">
+      <main className="ec sec container">
       <div className="ec__stage">
         {/* Once the floor opens the agreements fold into this summary line. */}
         <div
@@ -313,10 +314,43 @@ export function BoldEcstaticDance() {
       </div>
       </main>
 
+      <Newsletter t={t.newsletter} />
+
       <ServicesSection />
 
       <BoldContact />
     </BoldSubpage>
+  )
+}
+
+/** The way to hear about the next date; without a link yet, the button says so and does nothing. */
+function Newsletter({ t }) {
+  return (
+    <section className="sec" data-band="musgo" id="newsletter" aria-labelledby="ec-newsletter">
+      <div className="ec__news container">
+        <Glyph name="catalog" size={120} strokeWidth={2} flush draw className="ec__newsGlyph" />
+        <div className="ec__newsText">
+          <h2 className="bo__h2" id="ec-newsletter" data-reveal>
+            {t.title}
+          </h2>
+          <p className="ec__newsBody">{t.body}</p>
+        </div>
+        <div className="ec__newsCta">
+          {newsletterHref ? (
+            <a className="bo__btnLight" href={newsletterHref} target="_blank" rel="noreferrer">
+              {t.cta}
+            </a>
+          ) : (
+            <>
+              <button type="button" className="bo__btnLight" disabled aria-describedby="ec-newsletter-soon">
+                {t.cta}
+              </button>
+              <span id="ec-newsletter-soon">{t.soon}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
   )
 }
 
