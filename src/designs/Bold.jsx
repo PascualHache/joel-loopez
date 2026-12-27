@@ -1,10 +1,11 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { clients, home, services, studioImage } from '../data/home'
 import { featuredWorks } from '../data/music'
 import { contact, site, social } from '../data/site'
 import { ContactForm } from '../components/ContactForm'
 import { Glyph } from '../components/Glyph'
+import { CloseIcon, MenuIcon } from '../components/Icons'
 import { Logo } from '../components/Logo'
 import { SoundLoop } from '../components/SoundLoop'
 import { Works } from '../components/Works'
@@ -21,55 +22,111 @@ export function Lines({ of }) {
   ))
 }
 
-/** Shared by the home and every subview. */
-export function BoldHeader() {
+function LangSwitch() {
   const { pathname } = useLocation()
   const lang = useLang()
+
+  return (
+    <span className="bo__lang" role="group" aria-label={site[lang].language}>
+      {LANGS.map((code) => (
+        <Link
+          key={code}
+          to={localize(basePath(pathname), code)}
+          lang={code}
+          hrefLang={code}
+          aria-label={code === 'es' ? 'Español' : 'English'}
+          aria-current={code === lang || undefined}
+        >
+          {code.toUpperCase()}
+        </Link>
+      ))}
+    </span>
+  )
+}
+
+/**
+ * Shared by the home and every subview. The bar is always one row: where the
+ * links do not fit (same width as in Bold.css) they move to a full-screen menu.
+ */
+export function BoldHeader() {
+  const lang = useLang()
   const t = site[lang]
+  const menu = useRef(null)
+
+  // Turning the phone can bring the links back: an open menu would trap the page.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 861px)')
+    const close = () => wide.matches && menu.current?.close()
+    wide.addEventListener('change', close)
+    return () => wide.removeEventListener('change', close)
+  }, [])
+
+  const logo = (
+    <Link to={localize('/', lang)} aria-label={t.home}>
+      <Logo width={120} />
+    </Link>
+  )
+  const links = t.nav.map((item) => (
+    <NavLink key={item.to} to={localize(item.to, lang)} end>
+      {item.label}
+    </NavLink>
+  ))
+  const start = (
+    <a className="bo__btnLight" href="#contact">
+      {t.start}
+    </a>
+  )
 
   return (
     <header className="bo__header">
-      <Link to={localize('/', lang)} aria-label={t.home}>
-        <Logo width={120} />
-      </Link>
+      {logo}
       <nav className="bo__nav" aria-label={t.navLabel}>
-        {t.nav.map((item) => (
-          <NavLink key={item.to} to={localize(item.to, lang)} end>
-            {item.label}
-          </NavLink>
-        ))}
-        <span className="bo__lang" role="group" aria-label={t.language}>
-          {LANGS.map((code) => (
-            <Link
-              key={code}
-              to={localize(basePath(pathname), code)}
-              lang={code}
-              hrefLang={code}
-              aria-label={code === 'es' ? 'Español' : 'English'}
-              aria-current={code === lang || undefined}
-            >
-              {code.toUpperCase()}
-            </Link>
-          ))}
-        </span>
-        <a className="bo__btnLight" href="#contact">
-          {t.start}
-        </a>
+        {links}
+        <LangSwitch />
       </nav>
+      {start}
+      <button type="button" className="bo__menuBtn" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>
+        {t.menu}
+        <MenuIcon />
+      </button>
+
+      {/* The native dialog brings Esc, the focus trap and focus return for free. */}
+      <dialog
+        ref={menu}
+        className="bo__menu"
+        aria-label={t.menu}
+        onClick={(e) => e.target.closest('a') && menu.current.close()}
+      >
+        <div className="bo__menuInner container">
+          <div className="bo__menuHead">
+            {logo}
+            <button type="button" className="bo__menuBtn" onClick={() => menu.current.close()}>
+              {t.closeMenu}
+              <CloseIcon />
+            </button>
+          </div>
+          <nav className="bo__menuLinks" aria-label={t.navLabel}>
+            {links}
+          </nav>
+          <div className="bo__menuFoot">
+            {start}
+            <LangSwitch />
+          </div>
+        </div>
+      </dialog>
     </header>
   )
 }
 
 /**
  * The box with the three subviews, the same on every page. On a subview the
- * one you are on is filled and says so, and the other two are the way out;
- * on the home it leads with Music.
+ * one you are on is filled in red and says so, and the other two are the way
+ * out; on the home none is.
  */
 export function ServicePaths() {
   const lang = useLang()
   const path = basePath(useLocation().pathname)
   const list = services[lang]
-  const here = list.some((service) => service.to === path)
 
   return (
     <nav className="bo__paths" aria-label={site[lang].servicesLabel}>
@@ -80,7 +137,6 @@ export function ServicePaths() {
           <Cell
             className="bo__path"
             key={service.to}
-            data-lead={(here ? current : i === 0) || undefined}
             {...(current ? { 'aria-current': 'page' } : { to: localize(service.to, lang) })}
           >
             <Glyph name={service.glyph} size={96} flush draw delay={i * 0.15} className="bo__pathGlyph" />

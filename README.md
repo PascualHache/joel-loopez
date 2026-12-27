@@ -86,7 +86,7 @@ the same by day and by night; only where it is applied changes.
 
 | Level | Token | Hex | Use |
 | --- | --- | --- | --- |
-| Primary | `--rojo-loopez` | `#a10d22` | The logo red: bands, lead cells, primary buttons |
+| Primary | `--rojo-loopez` | `#a10d22` | The logo red: bands, the current service cell, primary buttons |
 | Primary | `--papel` | `#e7e2d7` | Day background; text on red and musgo |
 | Primary | `--noche` | `#121610` | Day text; night background |
 | Secondary | `--musgo` | `#4b5a3a` | Strong surfaces (`--surface-strong`), e.g. the licensing bundle card |
@@ -132,7 +132,7 @@ testimonials). Alternate them; two plain sections in a row get a rule. A
 listen to lives, on the home and on `/music`; there is never a third red band.
 Each section opens with a direct title (`.bo__h2`), with no rule or label above
 it. Inside a band, keep red to a single touch — the primary button (`.bo__btn`)
-or a lead cell — and set kickers in `--accent-text`. Secondary labels (roles,
+or the current service cell — and set kickers in `--accent-text`. Secondary labels (roles,
 captions) use `--text-subtle`, not red.
 
 Every subview ends with the same three-service box (`ServicesSection`): the

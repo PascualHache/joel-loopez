@@ -74,7 +74,8 @@
 .wk__dialog,
 .wk__dialog[data-mode] {
   margin: auto;
-  width: min(1040px, 100% - 48px);
+  /* The second limit keeps title, video and link on a phone held sideways. */
+  width: min(1040px, 100% - 48px, (100dvh - 152px) * 16 / 9);
   max-width: none;
   max-height: none;
   padding: 0;
@@ -144,6 +145,21 @@
   min-height: 44px;
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .wk__dialog,
+  .wk__dialog[data-mode] {
+    width: min(100% - 48px, (100dvh - 88px) * 16 / 9);
+  }
+
+  .wk__player {
+    gap: var(--space-3);
+  }
+
+  .wk__vimeoLink {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {

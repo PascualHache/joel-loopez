@@ -367,7 +367,8 @@ function Zones({ awake, labels, onToggle }) {
             key={z.id}
             aria-pressed={on}
             onClick={() => onToggle(z.id)}
-            style={{ left: `${z.x}%`, top: `${z.y}%` }}
+            data-side={z.x < 50 ? 'left' : 'right'}
+            style={{ '--x': `${z.x}%`, top: `${z.y}%` }}
           >
             <span className="ec__zoneDot" style={{ background: on ? z.color : 'var(--border-strong)' }} />
             {labels[z.id]}

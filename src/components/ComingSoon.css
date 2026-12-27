@@ -72,6 +72,19 @@
   font-weight: 600;
 }
 
+@media (max-width: 480px) {
+  .cs__social {
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+  }
+
+  .cs__social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .cs__social a:hover {
   opacity: 0.75;
 }
