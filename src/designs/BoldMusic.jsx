@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { music as t, works } from '../data/music'
+import { brands, music, vimeoProfile, works } from '../data/music'
 import { PlayIcon } from '../components/Icons'
-import { BoldContact, BoldSubpage, ServicePaths, SubHero } from './Bold'
+import { Waveform } from '../components/Waveform'
+import { useLang } from '../lib/i18n'
+import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import { MusicLicensing } from './MusicLicensing'
 import './BoldMusic.css'
 
@@ -10,6 +12,9 @@ const playerSrc = (work) =>
 
 /** Subview: music — custom work to watch first, then everything ready to license. */
 export function BoldMusic() {
+  const lang = useLang()
+  const t = music[lang]
+  const metaOf = (work) => work.meta?.[lang] ?? work.meta
   const [active, setActive] = useState(null)
   const dialog = useRef(null)
 
@@ -22,6 +27,7 @@ export function BoldMusic() {
 
   const hero = (
     <SubHero
+      glyph="custom-music"
       label={t.label}
       title={t.title}
       aside={
@@ -29,10 +35,10 @@ export function BoldMusic() {
           <p className="bo__subLede">{t.body}</p>
           <div className="bo__subCtas">
             <a className="bo__btnLight" href="#contact">
-              Start a project
+              {t.start}
             </a>
             <a className="bo__textLink" href="#licensing">
-              License music
+              {t.license}
             </a>
           </div>
         </>
@@ -44,14 +50,14 @@ export function BoldMusic() {
     <BoldSubpage hero={hero}>
       <section className="ms__brands container" aria-labelledby="ms-brands">
         <h2 className="ms__label" id="ms-brands">
-          Music for
+          {t.brandsLabel}
         </h2>
         <p className="ms__brandList">
-          {t.brands.map((brand, i) => (
+          {brands.map((brand, i) => (
             <span key={brand}>
               {brand}
               <span className="ms__punct">
-                {i === t.brands.length - 1 ? '.' : i === t.brands.length - 2 ? ' &' : ','}
+                {i === brands.length - 1 ? '.' : i === brands.length - 2 ? ` ${t.and}` : ','}
               </span>{' '}
             </span>
           ))}
@@ -75,11 +81,11 @@ export function BoldMusic() {
 
       <section className="ms__work container" id="work" aria-labelledby="ms-work">
         <div className="ms__workHead">
-          <h2 className="bo__h2" id="ms-work">
-            Watch.
+          <h2 className="bo__h2" id="ms-work" data-reveal>
+            {t.watch}
           </h2>
-          <a className="bo__btn" href={t.vimeoProfile} target="_blank" rel="noreferrer">
-            <PlayIcon size={12} /> More on Vimeo
+          <a className="bo__btn" href={vimeoProfile} target="_blank" rel="noreferrer">
+            <PlayIcon size={12} /> {t.more}
           </a>
         </div>
 
@@ -87,11 +93,11 @@ export function BoldMusic() {
           {works.map((work, i) => (
             <button
               type="button"
-              className="ms__video"
+              className="ms__video wave-host"
               data-featured={i === 0 || undefined}
               key={work.id}
               onClick={() => setActive(work)}
-              aria-label={`Play ${work.title}, ${work.meta}`}
+              aria-label={[`${t.play} ${work.title}`, metaOf(work)].filter(Boolean).join(', ')}
             >
               <span className="ms__videoTop">
                 <span className="ms__videoNum">{String(i + 1).padStart(2, '0')}</span>
@@ -99,9 +105,10 @@ export function BoldMusic() {
                   <PlayIcon size={i === 0 ? 22 : 14} />
                 </span>
               </span>
+              <Waveform seed={work.id} />
               <span className="ms__videoMeta">
                 <span className="ms__videoTitle">{work.title}</span>
-                <span className="ms__videoSub">{work.meta}</span>
+                {work.meta && <span className="ms__videoSub">{metaOf(work)}</span>}
               </span>
             </button>
           ))}
@@ -110,12 +117,7 @@ export function BoldMusic() {
 
       <MusicLicensing />
 
-      <section className="ms__services container" aria-labelledby="ms-services">
-        <h2 className="bo__h2" id="ms-services">
-          Services.
-        </h2>
-        <ServicePaths />
-      </section>
+      <ServicesSection />
 
       <BoldContact />
 
@@ -134,13 +136,13 @@ export function BoldMusic() {
                 <p className="ms__playerTitle" id="ms-player-title">
                   {active.title}
                 </p>
-                <p className="ms__playerMeta">{active.meta}</p>
+                {active.meta && <p className="ms__playerMeta">{metaOf(active)}</p>}
               </div>
               <button
                 type="button"
                 className="ms__close"
                 onClick={() => setActive(null)}
-                aria-label="Close video"
+                aria-label={t.close}
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                   <path d="M3 3l10 10M13 3 3 13" />
@@ -150,7 +152,7 @@ export function BoldMusic() {
             <div className="ms__frame">
               <iframe
                 src={playerSrc(active)}
-                title={`${active.title} — ${active.meta}`}
+                title={[active.title, metaOf(active)].filter(Boolean).join(' — ')}
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
@@ -162,7 +164,7 @@ export function BoldMusic() {
               target="_blank"
               rel="noreferrer"
             >
-              Open on Vimeo ↗
+              {t.open} ↗
             </a>
           </div>
         )}

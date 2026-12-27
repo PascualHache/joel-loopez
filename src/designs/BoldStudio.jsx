@@ -1,15 +1,19 @@
-import { studio as t } from '../data/studio'
-import { Placeholder } from '../components/Placeholder'
-import { BoldContact, BoldSubpage, ServicePaths, SubHero } from './Bold'
+import { studio } from '../data/studio'
+import { Glyph } from '../components/Glyph'
+import { Plate } from '../components/Plate'
+import { useCopy } from '../lib/i18n'
+import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import './BoldMusic.css'
 import './BoldStudio.css'
 
 /** Subview: the studio in La Floresta, home to production for artists and mentorship. */
 export function BoldStudio() {
+  const t = useCopy(studio)
   const [production, mentorship] = t.offers
 
   const hero = (
     <SubHero
+      glyph="studio"
       label={t.label}
       title={t.title}
       aside={
@@ -30,11 +34,9 @@ export function BoldStudio() {
 
   return (
     <BoldSubpage hero={hero}>
-      <section aria-label="The studio among the trees">
-        <div className="st__wideWrap">
-          <Placeholder tone="brand" className="st__wide" {...t.photos.forest} />
-        </div>
-      </section>
+      <div className="st__wideWrap">
+        <Plate drawing="forest" className="st__wide" />
+      </div>
 
       <section className="st__space container" aria-labelledby="st-space">
         <div className="st__spaceLead">
@@ -42,7 +44,7 @@ export function BoldStudio() {
             <span className="bo__rule" aria-hidden="true" />
             {t.space.label}
           </h2>
-          <p className="st__spaceQuote">{t.space.lead}</p>
+          <p className="st__spaceQuote" data-reveal>{t.space.lead}</p>
         </div>
         <div className="st__spaceBody">
           {t.space.body.map((p) => (
@@ -52,14 +54,14 @@ export function BoldStudio() {
       </section>
 
       <section className="st__room container" aria-labelledby="st-room">
-        <h2 className="bo__h2" id="st-room">
+        <h2 className="bo__h2" id="st-room" data-reveal>
           {t.room.title}
         </h2>
         <div className="st__roomGrid">
-          <Placeholder tone="brand" className="st__tall" {...t.photos.wall} />
+          <Plate drawing="wall" className="st__tall" />
           <div className="st__roomText">
             <p className="st__roomLead">{t.room.lead}</p>
-            <ul className="st__gear">
+            <ul className="st__gear" data-reveal="group">
               {t.room.gear.map(([name, detail]) => (
                 <li key={name}>
                   <span className="st__gearName">{name}</span>
@@ -71,18 +73,18 @@ export function BoldStudio() {
         </div>
       </section>
 
-      <section className="st__photo container" aria-label="Recording by the window">
-        <Placeholder tone="brand" className="st__wide" {...t.photos.window} />
-      </section>
+      <div className="st__photo container">
+        <Plate drawing="listen" className="st__wide" />
+      </div>
 
       <section className="st__offers container" aria-labelledby="st-offers">
-        <h2 className="bo__h2" id="st-offers">
-          Work with me.
+        <h2 className="bo__h2" id="st-offers" data-reveal>
+          {t.offersTitle}
         </h2>
         <div className="st__offerGrid">
           {t.offers.map((offer, i) => (
             <article className="st__offer" id={offer.id} key={offer.id} aria-labelledby={`st-${offer.id}`}>
-              <span className="st__offerNum">{offer.num}</span>
+              <Glyph name={offer.glyph} size={88} flush draw delay={i * 0.2} />
               <div className="st__offerHead">
                 <h3 className="st__offerTitle" id={`st-${offer.id}`}>
                   {offer.title}
@@ -105,12 +107,7 @@ export function BoldStudio() {
         </div>
       </section>
 
-      <section className="ms__services container" aria-labelledby="st-services">
-        <h2 className="bo__h2" id="st-services">
-          Services.
-        </h2>
-        <ServicePaths />
-      </section>
+      <ServicesSection />
 
       <BoldContact />
     </BoldSubpage>

@@ -40,8 +40,9 @@
 
 .ms__brandList {
   text-wrap: balance;
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 7vw, 5.5rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.045em;
 }
@@ -99,7 +100,6 @@
   min-width: 0;
   aspect-ratio: 16 / 9;
   padding: 1.25rem;
-  border-radius: 10px;
   background: var(--surface);
   text-align: left;
   transition: background var(--transition);
@@ -124,6 +124,7 @@
 }
 
 .ms__videoNum {
+  font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
@@ -175,18 +176,6 @@
 
 .ms__video[data-featured] .ms__videoSub {
   font-size: 13px;
-}
-
-/* --- Services --- */
-.ms__services {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding-block: clamp(4.5rem, 10vw, var(--space-10));
-}
-
-.ms__services .bo__paths {
-  margin-top: 0;
 }
 
 /* --- Player --- */
@@ -247,7 +236,6 @@
 
 .ms__frame {
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
   background: var(--surface);
   overflow: hidden;
 }

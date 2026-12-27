@@ -11,6 +11,14 @@
     {
       "source": "/(music|the-studio|ecstatic-dance|privacy|legal)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/es/(music|the-studio|ecstatic-dance|privacy|legal)",
+      "destination": "/index.html"
     }
   ]
 }

@@ -1,13 +1,20 @@
+import { site } from '../data/site'
+import { useCopy } from '../lib/i18n'
 import { BoldContact, BoldSubpage, SubHero } from './Bold'
 import './BoldLegal.css'
 
 /** Subview for a legal text: the shared hero, then the document as plain prose. */
 export function BoldLegal({ doc }) {
+  const t = useCopy(site)
   const hero = (
     <SubHero
       label={doc.label}
       title={doc.title}
-      aside={<p className="bo__subLede">Last updated: {doc.updated}</p>}
+      aside={
+        <p className="bo__subLede">
+          {t.updated} {doc.updated}
+        </p>
+      }
     />
   )
 

@@ -84,6 +84,22 @@ p {
   padding-inline: var(--space-5);
 }
 
+/* A hand-split headline line: it rises from behind its own edge (see lib/motion.js).
+   The padding keeps accents and descenders inside the mask; the offset and the
+   bottom margin cancel it (adjoining negative margins would not add up). */
+.line {
+  position: relative;
+  top: -0.12em;
+  display: block;
+  margin: 0 -0.08em -0.32em;
+  padding: 0.12em 0.08em 0.2em;
+  overflow: hidden;
+}
+
+.line > span {
+  display: block;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

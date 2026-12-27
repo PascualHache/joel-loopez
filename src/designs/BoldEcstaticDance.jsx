@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { agreements, bring, moods, signup, tempos, zones } from '../data/dance'
+import { dance, signupHref, tempos, zones } from '../data/dance'
 import { DanceAudio } from '../lib/danceAudio'
+import { useCopy } from '../lib/i18n'
 import { useMode } from '../lib/useMode'
-import { BoldContact, BoldSubpage, ServicePaths, SubHero } from './Bold'
-import './BoldMusic.css'
+import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import './BoldEcstaticDance.css'
 
 const AGREEMENT_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51]
@@ -57,10 +57,11 @@ const CROWD = (() => {
   return crowd
 })()
 
-/** Energy 0–1 sweeps the crowd from blue through violet to warm orange. */
+/** Energy 0–1 warms the crowd from moss through ochre to terracotta, short of a full red. */
 function colorAt(x) {
   const v = Math.max(0, Math.min(1, x))
-  return `hsl(${Math.round(215 + v * 163) % 360}, 92%, 66%)`
+  const [from, to, mix] = v < 0.5 ? ['--musgo', '--ocre', v * 2] : ['--ocre', '--rojo-loopez', (v * 2 - 1) * 0.6]
+  return `color-mix(in srgb, var(${to}) ${Math.round(mix * 100)}%, var(${from}))`
 }
 
 function Check() {
@@ -74,6 +75,8 @@ function Check() {
 /** Subview: accept the floor's agreements, then play the dance floor. */
 export function BoldEcstaticDance() {
   useMode('noche')
+  const t = useCopy(dance)
+  const { agreements } = t
   const [ok, setOk] = useState(() => agreements.map(() => false))
   const [open, setOpen] = useState(false)
   const [showCards, setShowCards] = useState(true)
@@ -93,7 +96,7 @@ export function BoldEcstaticDance() {
   }, [])
 
   useEffect(() => {
-    audio.current.update(awake, tempos[tempo].bpm)
+    audio.current.update(awake, tempos[tempo])
   }, [awake, tempo])
 
   function toggleAgreement(i) {
@@ -121,33 +124,30 @@ export function BoldEcstaticDance() {
   const total = agreements.length
   const collapsing = open && !showCards
 
-  const beat = (60 / tempos[tempo].bpm).toFixed(3)
+  const beat = (60 / tempos[tempo]).toFixed(3)
   const awakeCount = zones.filter((z) => awake[z.id]).length
   const energy = (awakeCount / zones.length) * (0.7 + 0.15 * tempo)
   const dancing = Math.round(energy * CROWD.length)
   const bucket = awakeCount ? Math.max(1, Math.min(4, Math.ceil(energy * 4))) : 0
 
-  let hint = 'Toca una parte del cuerpo. La pista te sigue.'
-  if (awakeCount === 5 && tempo === 2) hint = 'Todo el cuerpo y toda la pista. Así suena un solo pulso.'
-  else if (awakeCount === 5) hint = 'Todo el cuerpo bailando. Sube a Intenso para llevar la pista a la cima.'
-  else if (awakeCount > 0)
-    hint = `${awakeCount} de 5 partes del cuerpo bailando. Suma otra o sube el tempo y mira quién se une.`
+  let hint = t.hints.none
+  if (awakeCount === 5) hint = tempo === 2 ? t.hints.all : t.hints.body
+  else if (awakeCount > 0) hint = t.hints.some(awakeCount)
 
   const hero = (
     <SubHero
-      label="Ecstatic Dance"
-      title={open ? 'La pista está abierta.' : 'Antes de entrar a la pista.'}
+      glyph="dance"
+      label={t.label}
+      title={open ? t.titleOpen : t.titleClosed}
       aside={
         <>
           <p className="bo__subLede">
-            {open
-              ? 'Aquí no hay pasos que aprender: la música entra por el cuerpo. Toca una parte y escucha. Cuanta más energía pongas, más gente se une a bailar contigo.'
-              : 'El Ecstatic Dance es un encuentro de baile libre de unas tres horas, centrado en lo que siente el cuerpo. Lo que permite soltarse son unos pocos acuerdos que todo el mundo comparte. Tócalos uno a uno para aceptarlos y abrir la pista.'}
+            {open ? t.leadOpen : t.leadClosed}
           </p>
           <div className="ec__bring">
-            <span className="ec__bringLabel">Qué traer</span>
+            <span className="ec__bringLabel">{t.bringLabel}</span>
             <span className="ec__chips">
-              {bring.map((item) => (
+              {t.bring.map((item) => (
                 <span className="ec__chip" key={item}>
                   {item}
                 </span>
@@ -155,10 +155,13 @@ export function BoldEcstaticDance() {
             </span>
           </div>
           <div className="bo__subCtas">
-            <a className="bo__btnLight" href={signup.href} target="_blank" rel="noreferrer">
-              {signup.label}
+            <a className="bo__btnLight" href={signupHref} target="_blank" rel="noreferrer">
+              {t.signup}
             </a>
-            <span className="ec__next">{signup.next}</span>
+            <a className="bo__textLink" href="#contact">
+              {t.book}
+            </a>
+            <span className="ec__next">{t.next}</span>
           </div>
         </>
       }
@@ -183,7 +186,7 @@ export function BoldEcstaticDance() {
               <span className="ec__check">
                 <Check />
               </span>
-              <span className="ec__summaryText">{total} acuerdos aceptados</span>
+              <span className="ec__summaryText">{t.accepted(total)}</span>
               <span className="ec__dots" aria-hidden="true">
                 {agreements.map((a) => (
                   <span className="ec__dot" key={a.title} />
@@ -195,7 +198,7 @@ export function BoldEcstaticDance() {
                 aria-expanded={showCards}
                 onClick={() => setShowCards((v) => !v)}
               >
-                {showCards ? 'Ocultar acuerdos' : 'Ver acuerdos'}
+                {showCards ? t.hide : t.show}
               </button>
             </div>
           </div>
@@ -212,21 +215,21 @@ export function BoldEcstaticDance() {
           <div className="ec__foldInner">
             <section className="ec__agreements" aria-labelledby="ec-agreements">
               <h2 className="bo__h2" id="ec-agreements">
-                Los acuerdos.
+                {t.agreementsTitle}
               </h2>
               <div className="ec__progress">
                 <span className="ec__count" role="status">
-                  {count} de {total} acuerdos
+                  {t.count(count, total)}
                 </span>
                 <div className="ec__bar">
                   <div className="ec__barFill" style={{ width: `${(count / total) * 100}%` }} />
                 </div>
                 <span className="ec__progressNote">
-                  {count === total ? 'La pista se abre…' : 'Cuando los aceptes todos, la pista se abre.'}
+                  {count === total ? t.opening : t.openHint}
                 </span>
               </div>
 
-              <div className="ec__cards">
+              <div className="ec__cards" data-collapsing={collapsing || undefined}>
                 {agreements.map((a, i) => (
                   <button
                     type="button"
@@ -246,7 +249,7 @@ export function BoldEcstaticDance() {
                     </span>
                     <span className="ec__cardTitle">{a.title}</span>
                     <span className="ec__cardDesc">{a.desc}</span>
-                    <span className="ec__cardLabel">{ok[i] ? 'Aceptado' : 'Toca para aceptar'}</span>
+                    <span className="ec__cardLabel">{ok[i] ? t.cardOn : t.cardOff}</span>
                   </button>
                 ))}
               </div>
@@ -272,9 +275,9 @@ export function BoldEcstaticDance() {
             >
               <div className="ec__head">
                 <h2 className="bo__h2" id="ec-floor">
-                  La pista.
+                  {t.floor}
                 </h2>
-                <p className="ec__note">Mejor con auriculares.</p>
+                <p className="ec__note">{t.headphones}</p>
               </div>
 
               <div className="ec__floor">
@@ -282,7 +285,7 @@ export function BoldEcstaticDance() {
                   {CROWD.map((d, i) => {
                     const active = d.rank < dancing
                     const late = bucket > 1 && d.rank >= dancing * 0.65
-                    const color = active ? colorAt(energy + d.hue) : '#1F1F23'
+                    const color = active ? colorAt(energy + d.hue) : 'var(--border)'
                     return (
                       <div
                         className="ec__dancer"
@@ -315,10 +318,10 @@ export function BoldEcstaticDance() {
                   })}
                 </div>
 
-                <span className="ec__mood">La pista · {moods[bucket]}</span>
+                <span className="ec__mood">{t.floorLabel} · {t.moods[bucket]}</span>
                 <div className="ec__meter">
                   <span className="ec__meterText">
-                    {dancing} de {CROWD.length} bailando
+                    {t.dancing(dancing, CROWD.length)}
                   </span>
                   <div className="ec__meterBar">
                     <div
@@ -328,21 +331,21 @@ export function BoldEcstaticDance() {
                   </div>
                 </div>
 
-                <Figure awake={awake} beat={beat} onToggle={toggleZone} />
+                <Figure awake={awake} beat={beat} labels={t.zones} onToggle={toggleZone} />
               </div>
 
               <div className="ec__controls">
                 <div className="ec__tempos">
-                  <span className="ec__tempoLabel">Tempo</span>
-                  {tempos.map((t, i) => (
+                  <span className="ec__tempoLabel">{t.tempo}</span>
+                  {tempos.map((bpm, i) => (
                     <button
                       type="button"
                       className="ec__pill"
-                      key={t.label}
+                      key={bpm}
                       aria-pressed={i === tempo}
                       onClick={() => setTempo(i)}
                     >
-                      {t.label} <span className="ec__bpm">{t.bpm} BPM</span>
+                      {t.tempos[i]} <span className="ec__bpm">{bpm} BPM</span>
                     </button>
                   ))}
                 </div>
@@ -350,7 +353,7 @@ export function BoldEcstaticDance() {
                   {hint}
                 </p>
                 <button type="button" className="ec__pill" onClick={() => setAwake(ALL_ASLEEP)}>
-                  Silencio total
+                  {t.silence}
                 </button>
               </div>
             </div>
@@ -359,29 +362,23 @@ export function BoldEcstaticDance() {
       </div>
       </main>
 
-      <section className="ms__services container" aria-labelledby="ec-services">
-        <h2 className="bo__h2" id="ec-services">
-          Services.
-        </h2>
-        <ServicePaths />
-      </section>
+      <ServicesSection />
 
       <BoldContact />
     </BoldSubpage>
   )
 }
 
-/** The dancer: each body part pulses on the beat and glows in its hue once awake. */
-function Figure({ awake, beat, onToggle }) {
+/** The dancer: each body part pulses on the beat and lights up in its colour once awake. */
+function Figure({ awake, beat, labels, onToggle }) {
   const look = (id) => {
-    const zone = zones.find((z) => z.id === id)
-    const color = `hsl(${zone.hue}, 92%, 66%)`
+    const { color } = zones.find((z) => z.id === id)
     const on = awake[id]
     return {
-      color: on ? color : '#34343A',
+      color: on ? color : 'var(--border)',
       style: {
         animation: on ? `ecPulse ${beat}s ease-out infinite` : 'none',
-        filter: on ? `drop-shadow(0 0 12px ${color})` : 'none',
+        filter: on ? `drop-shadow(0 0 10px color-mix(in srgb, ${color} 55%, transparent))` : 'none',
       },
     }
   }
@@ -414,7 +411,6 @@ function Figure({ awake, beat, onToggle }) {
       </svg>
 
       {zones.map((z) => {
-        const color = `hsl(${z.hue}, 92%, 66%)`
         const on = awake[z.id]
         return (
           <button
@@ -423,10 +419,10 @@ function Figure({ awake, beat, onToggle }) {
             key={z.id}
             aria-pressed={on}
             onClick={() => onToggle(z.id)}
-            style={{ left: `${z.x}%`, top: `${z.y}%`, borderColor: on ? color : '#3A3A3D' }}
+            style={{ left: `${z.x}%`, top: `${z.y}%` }}
           >
-            <span className="ec__zoneDot" style={{ background: on ? color : '#5A5A5E' }} />
-            {z.label}
+            <span className="ec__zoneDot" style={{ background: on ? z.color : 'var(--border-strong)' }} />
+            {labels[z.id]}
           </button>
         )
       })}

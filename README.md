@@ -21,13 +21,36 @@ src/
   main.jsx            React entry
   App.jsx             routes: home and subviews
   designs/            one page per .jsx + matching .css (home, Music, Studio, …)
-  components/         shared pieces: logo, photo placeholders, icons
-  data/               page copy, contact details, legal texts
-  lib/                dance-floor audio, useMode (day / night)
+  components/         shared pieces: logo, glyphs, drawn plates, sound loop, icons
+  data/               page copy in English and Spanish, contact details, legal texts
+  lib/                languages, motion, dance-floor audio, useMode (day / night)
   styles/
     tokens.css        palette, day / night modes, semantic design tokens
     global.css        reset, base elements, layout primitives
 ```
+
+## Two languages
+
+English lives at `/…` and Spanish at `/es/…`, with the same paths. Every copy
+module in `src/data/` exports `{ en, es }`; components read theirs with
+`useCopy(…)` and build links with `localize(path, lang)`
+([`src/lib/i18n.js`](src/lib/i18n.js)). Titles and descriptions are in
+`src/data/meta.js`. A new page needs its route in `App.jsx`, both rewrites in
+`vercel.json` and both URLs in `public/sitemap.xml`.
+
+The music packs come from Sanity in English; their Spanish descriptions are in
+`packDescEs` (`src/data/licensing.js`), and a text missing there shows in English.
+
+## Glyphs and motion
+
+The thread: the logo's loop (`SoundLoop`) opens the home and closes every page,
+and in between each idea has its glyph, drawn as you reach it. Motion uses GSAP
+([`src/lib/motion.js`](src/lib/motion.js)) and is declared in the markup with
+`data-reveal` (`lines`, `group`) and `data-parallax`; `<Glyph draw boil>` draws
+a glyph and keeps its line alive. With reduced motion, everything is simply there.
+
+`Plate` drawings stand in for the photos still to shoot (briefs in
+`src/data/studio.js`).
 
 ## Content edited in Sanity
 
@@ -118,7 +141,7 @@ made in Claude match the site.
 Copy lives in [`src/data/`](src/data/): the home in `designs.js`, each subview
 in its own file (`music.js`, `studio.js`, `dance.js`, `licensing.js`), contact
 and social links in `site.js`. Drop real assets in `public/assets/` and
-reference them as `/assets/…`. Missing photos render as `Placeholder` slots.
+reference them as `/assets/…`. Missing photos are covered by `Plate` drawings.
 
 ## Deploying to Vercel
 
