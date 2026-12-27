@@ -120,14 +120,13 @@ export function BoldHeader() {
 
 /**
  * The box with the three subviews, the same on every page. On a subview the
- * one you are on is filled and says so, and the other two are the way out;
- * on the home it leads with Music.
+ * one you are on is filled in red and says so, and the other two are the way
+ * out; on the home none is.
  */
 export function ServicePaths() {
   const lang = useLang()
   const path = basePath(useLocation().pathname)
   const list = services[lang]
-  const here = list.some((service) => service.to === path)
 
   return (
     <nav className="bo__paths" aria-label={site[lang].servicesLabel}>
@@ -138,7 +137,6 @@ export function ServicePaths() {
           <Cell
             className="bo__path"
             key={service.to}
-            data-lead={(here ? current : i === 0) || undefined}
             {...(current ? { 'aria-current': 'page' } : { to: localize(service.to, lang) })}
           >
             <Glyph name={service.glyph} size={96} flush draw delay={i * 0.15} className="bo__pathGlyph" />

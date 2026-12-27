@@ -412,21 +412,10 @@ a.bo__path:hover {
   color: inherit;
 }
 
-.bo__path[data-lead] {
+.bo__path[aria-current] {
   background: var(--brand-red);
   border-top-color: var(--brand-red);
   color: var(--on-accent);
-}
-
-/* The lead cell keeps its red on hover; the title underlines instead. */
-a.bo__path[data-lead]:hover {
-  background: var(--brand-red);
-  color: var(--on-accent);
-}
-
-a.bo__path[data-lead]:hover .bo__pathTitle {
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 
 .bo__pathKicker {
@@ -436,7 +425,7 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
   color: var(--text-muted);
 }
 
-.bo__path[data-lead] .bo__pathKicker {
+.bo__path[aria-current] .bo__pathKicker {
   color: var(--on-accent);
 }
 
@@ -454,7 +443,7 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
   color: var(--text-muted);
 }
 
-.bo__path[data-lead] .bo__pathBody {
+.bo__path[aria-current] .bo__pathBody {
   color: var(--on-accent);
 }
 
