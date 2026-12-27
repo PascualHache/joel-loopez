@@ -1,4 +1,5 @@
-import { useId } from 'react'
+import { useId, useRef } from 'react'
+import { useDrawn } from '../lib/motion'
 import './Glyph.css'
 
 /**
@@ -92,7 +93,7 @@ const GLYPHS = {
 
   /** Ecstatic Dance — a ring that opens: the body letting go. */
   dance: (
-    <path d="M 0,0 a 3,3 0 0 1 6,0 a 6,6 0 0 1 -12,0 a 9,9 0 0 1 18,0 a 12,12 0 0 1 -24,0 a 15,15 0 0 1 30,0 a 18,18 0 0 1 -36,0" />
+    <path d="M -1,0 a 5,5 0 0 1 10,0 a 10,10 0 0 1 -20,0 a 15,15 0 0 1 30,0 a 20,20 0 0 1 -40,0 a 25,25 0 0 1 50,0" />
   ),
 
   /** Semilla — every project starts small: an idea and a conversation. */
@@ -106,34 +107,70 @@ const GLYPHS = {
   ),
 }
 
+/** Where each drawing's ink starts, to hang it on a text margin (`flush`). */
+const LEFT = {
+  origin: -22,
+  listen: -20,
+  together: -25,
+  'custom-music': -26,
+  production: -26,
+  catalog: -22,
+  studio: -24,
+  dance: -25,
+  seed: -15,
+}
+
 export const GLYPH_NAMES = Object.keys(GLYPHS)
+
+/** The wobble of a hand-drawn line, shared by the glyphs and the plates. */
+export function HandFilter({ id, scale = 1.6, frequency = 0.06, ...region }) {
+  return (
+    <filter id={id} x="-15%" y="-15%" width="130%" height="130%" {...region}>
+      <feTurbulence type="fractalNoise" baseFrequency={frequency} numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  )
+}
+
+/** A glyph's bare strokes, to place several in one drawing (see Plate). */
+export const GlyphShape = ({ name, ...props }) => <g {...props}>{GLYPHS[name]}</g>
 
 /**
  * `<Glyph name="dance" size={20} />` — decorative by default; pass `title`
- * when the glyph stands on its own and needs a name.
+ * when the glyph stands on its own and needs a name. `draw` draws it in when
+ * it scrolls into view; `boil` keeps its line alive afterwards, for large ones.
+ * `flush` lines its ink up with the text below.
  */
-export function Glyph({ name, size = 24, strokeWidth = 1.5, hand = true, title, className = '' }) {
+export function Glyph({
+  name,
+  size = 24,
+  strokeWidth = 1.5,
+  hand = true,
+  draw = false,
+  boil = false,
+  flush = false,
+  delay = 0,
+  title,
+  className = '',
+}) {
   const id = `glyph-${useId().replace(/:/g, '')}`
-  const shape = GLYPHS[name]
-  if (!shape) return null
+  const svg = useRef(null)
+  useDrawn(svg, { draw, boil: boil && hand, delay })
+  if (!GLYPHS[name]) return null
 
   return (
     <svg
+      ref={svg}
       className={`glyph ${className}`.trim()}
       width={size}
       height={size}
-      viewBox="-32 -32 64 64"
+      viewBox={`${flush ? LEFT[name] : -32} -32 64 64`}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : 'true'}
       focusable="false"
     >
-      {hand && (
-        <filter id={id} x="-15%" y="-15%" width="130%" height="130%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      )}
+      {hand && <HandFilter id={id} />}
       <g
         fill="none"
         stroke="currentColor"
@@ -142,7 +179,7 @@ export function Glyph({ name, size = 24, strokeWidth = 1.5, hand = true, title, 
         strokeLinejoin="round"
         filter={hand ? `url(#${id})` : undefined}
       >
-        {shape}
+        {GLYPHS[name]}
       </g>
     </svg>
   )

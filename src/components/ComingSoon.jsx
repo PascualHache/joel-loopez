@@ -1,5 +1,6 @@
 import { Logo } from './Logo'
-import { contact, social } from '../data/site'
+import { contact, site, social } from '../data/site'
+import { useCopy } from '../lib/i18n'
 import './ComingSoon.css'
 
 /**
@@ -16,6 +17,7 @@ export function isDev() {
 }
 
 export function ComingSoon() {
+  const t = useCopy(site).cover
   return (
     <main className="cs">
       <div className="cs__rings" aria-hidden="true">
@@ -28,15 +30,14 @@ export function ComingSoon() {
         <Logo width={140} />
 
         <div className="cs__body">
-          <p className="cs__kicker">New website</p>
+          <p className="cs__kicker">{t.kicker}</p>
           <h1 className="cs__h1">
-            Work in
+            {t.title[0]}
             <br />
-            progress
+            {t.title[1]}
           </h1>
           <p className="cs__lede">
-            Original music, sound design and studio sessions from Barcelona.
-            The new site is on its way — in the meantime, get in touch.
+            {t.lede}
           </p>
           <a className="cs__btn" href={`mailto:${contact.email}`}>
             {contact.email}
@@ -44,13 +45,11 @@ export function ComingSoon() {
         </div>
 
         <nav className="cs__social" aria-label="Social">
-          {social
-            .filter((item) => item.href.startsWith('http'))
-            .map((item) => (
-              <a key={item.id} href={item.href} target="_blank" rel="noreferrer">
-                {item.label}
-              </a>
-            ))}
+          {social.map((item) => (
+            <a key={item.id} href={item.href} target="_blank" rel="noreferrer">
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </main>

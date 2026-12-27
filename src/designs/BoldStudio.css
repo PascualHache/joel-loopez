@@ -41,6 +41,7 @@
 }
 
 .st__spaceQuote {
+  font-family: var(--font-display);
   max-width: 14em;
   font-size: clamp(1.875rem, 3.6vw, 2.875rem);
   font-weight: 300;
@@ -133,15 +134,8 @@
   flex-direction: column;
   gap: var(--space-5);
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
-  border-radius: 10px;
   background: var(--surface);
   scroll-margin-top: var(--space-5);
-}
-
-.st__offerNum {
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--text-muted);
 }
 
 .st__offerHead {

@@ -1,6 +1,7 @@
 /**
  * Legal Notice (LSSI-CE, art. 10) and Privacy Policy (GDPR and LOPDGDD) for
- * the site. Bracketed values are still to be filled in by the owner.
+ * the site, in English and Spanish. Keep both in step: a change in one goes in
+ * the other. Bracketed values are still to be filled in by the owner.
  */
 import { contact } from './site'
 
@@ -8,15 +9,15 @@ const owner = {
   name: 'Joel López Esteves',
   trade: 'Joel Loopez',
   taxId: '[NIF]',
-  address: '[Postal address], Barcelona, Spain',
+  address: { en: '[Postal address], Barcelona, Spain', es: '[Dirección postal], Barcelona, España' },
 }
 
-const updated = '2 November 2026'
+const updated = { en: '2 November 2026', es: '2 de noviembre de 2026' }
 
-export const legalNotice = {
+const legalNoticeEn = {
   label: 'Legal',
   title: 'Legal notice.',
-  updated,
+  updated: updated.en,
   sections: [
     {
       heading: 'Who runs this website',
@@ -26,7 +27,7 @@ export const legalNotice = {
           list: [
             `Owner: ${owner.name}, trading as ${owner.trade}`,
             `Tax ID (NIF): ${owner.taxId}`,
-            `Address: ${owner.address}`,
+            `Address: ${owner.address.en}`,
             `Email: ${contact.email}`,
             `Phone: ${contact.phone}`,
           ],
@@ -73,12 +74,6 @@ export const legalNotice = {
       ],
     },
     {
-      heading: 'Kit Digital funding',
-      body: [
-        'This website has been funded by the Kit Digital programme, part of the Recovery, Transformation and Resilience Plan, with funds from the European Union — NextGenerationEU.',
-      ],
-    },
-    {
       heading: 'Applicable law',
       body: [
         'This legal notice is governed by Spanish law. Any dispute will be heard by the courts of Barcelona, unless the law entitles you, as a consumer, to go to the courts of your place of residence.',
@@ -87,15 +82,15 @@ export const legalNotice = {
   ],
 }
 
-export const privacyPolicy = {
+const privacyPolicyEn = {
   label: 'Privacy',
   title: 'Privacy policy.',
-  updated,
+  updated: updated.en,
   sections: [
     {
       heading: 'Who is responsible for your data',
       body: [
-        `The data controller is ${owner.name} (${owner.trade}), NIF ${owner.taxId}, ${owner.address}. For anything related to your personal data, write to ${contact.email}.`,
+        `The data controller is ${owner.name} (${owner.trade}), NIF ${owner.taxId}, ${owner.address.en}. For anything related to your personal data, write to ${contact.email}.`,
       ],
     },
     {
@@ -161,3 +156,149 @@ export const privacyPolicy = {
     },
   ],
 }
+
+const legalNoticeEs = {
+  label: 'Aviso legal',
+  title: 'Aviso legal.',
+  updated: updated.es,
+  sections: [
+    {
+      heading: 'Quién está detrás de esta web',
+      body: [
+        'En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), el titular de esta web es:',
+        {
+          list: [
+            `Titular: ${owner.name}, con nombre comercial ${owner.trade}`,
+            `NIF: ${owner.taxId}`,
+            `Dirección: ${owner.address.es}`,
+            `Correo electrónico: ${contact.email}`,
+            `Teléfono: ${contact.phone}`,
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Para qué sirve esta web',
+      body: [
+        'Esta web presenta el trabajo y los servicios de Joel Loopez, compositor y productor musical: música a medida para marcas, videojuegos, cine y eventos, producción musical y mentoría en el estudio de La Floresta, licencias de música y sonido, y sesiones de DJ de ecstatic dance.',
+        'La web no vende nada directamente. Los precios de los packs de música y sonido son solo informativos; todas las compras se hacen en la plataforma de terceros a la que se enlaza.',
+      ],
+    },
+    {
+      heading: 'Uso de la web',
+      body: [
+        'Al navegar por esta web aceptas usarla de forma lícita y de buena fe, y no usarla de ningún modo que pueda dañarla, perjudicarla o impedir que otras personas la usen.',
+      ],
+    },
+    {
+      heading: 'Propiedad intelectual',
+      body: [
+        `La música, las grabaciones, los vídeos, los textos, las fotografías, el logotipo y el diseño de esta web pertenecen a ${owner.name} o se usan con permiso de sus titulares. No se permite reproducirlos, distribuirlos, comunicarlos públicamente ni transformarlos, en todo o en parte, sin permiso por escrito, salvo en los casos que permita la ley.`,
+        'Reproducir o ver los trabajos que se muestran aquí no concede ninguna licencia para usarlos. Los temas y los packs de sonido se licencian únicamente a través de la plataforma donde se compran, según las condiciones de licencia de esa plataforma o la licencia incluida en cada pack.',
+        'Los nombres y logotipos de clientes, como Netflix, Domino’s, Rip Curl, Cepsa, Nestea, CANADA y ESLAND, son marcas de sus respectivos titulares. Aparecen solo para identificar trabajos anteriores y no implican su respaldo.',
+      ],
+    },
+    {
+      heading: 'Plataformas y enlaces de terceros',
+      body: [
+        'Esta web enlaza a sitios de terceros, entre ellos itch.io, librerías de música como AudioJungle, Envato Elements, Pond5, Motion Array, Fab y la Unity Asset Store, Vimeo, Linktree y redes sociales. Cada uno se rige por sus propias condiciones y su propia política de privacidad. Joel Loopez no controla esos sitios y no responde de su contenido, de su disponibilidad ni de las compras que se hagan en ellos.',
+      ],
+    },
+    {
+      heading: 'Contenido para adultos',
+      body: [
+        'La sección de efectos de sonido enlaza a una librería de sonidos pensada para juegos y contenidos para adultos. Está dirigida solo a mayores de 18 años.',
+      ],
+    },
+    {
+      heading: 'Responsabilidad',
+      body: [
+        'Se procura que la información de esta web sea correcta y esté actualizada, pero puede contener errores o quedar desfasada. Joel Loopez no responde de los daños derivados del uso de esta web ni de las interrupciones en su disponibilidad, salvo que la ley disponga lo contrario.',
+      ],
+    },
+    {
+      heading: 'Ley aplicable',
+      body: [
+        'Este aviso legal se rige por la ley española. Cualquier conflicto se someterá a los juzgados y tribunales de Barcelona, salvo que la ley te permita, como consumidor, acudir a los de tu lugar de residencia.',
+      ],
+    },
+  ],
+}
+
+const privacyPolicyEs = {
+  label: 'Privacidad',
+  title: 'Política de privacidad.',
+  updated: updated.es,
+  sections: [
+    {
+      heading: 'Quién es responsable de tus datos',
+      body: [
+        `El responsable del tratamiento es ${owner.name} (${owner.trade}), NIF ${owner.taxId}, ${owner.address.es}. Para cualquier cuestión sobre tus datos personales, escribe a ${contact.email}.`,
+      ],
+    },
+    {
+      heading: 'Qué datos se recogen y para qué',
+      body: [
+        'Esta web no tiene formularios, cuentas de usuario ni analítica. Solo se tratan datos personales en estos casos:',
+        {
+          list: [
+            'Cuando te pones en contacto por correo o teléfono: tu nombre, tus datos de contacto y lo que decidas contarme, para responderte y, si lo pides, preparar un presupuesto o un proyecto. Base jurídica: la aplicación de medidas precontractuales a petición tuya y mi interés legítimo en atender consultas (RGPD, artículo 6.1.b y 6.1.f).',
+            'Si te conviertes en cliente: los datos necesarios para realizar el proyecto y facturarlo. Base jurídica: la ejecución del contrato y el cumplimiento de las obligaciones fiscales y contables (RGPD, artículo 6.1.b y 6.1.c).',
+            'Cuando visitas la web: el proveedor de alojamiento registra datos técnicos como tu dirección IP, tu navegador y las páginas solicitadas, para servir la web y mantenerla segura. Base jurídica: interés legítimo (RGPD, artículo 6.1.f).',
+          ],
+        },
+        'Las inscripciones a las sesiones de ecstatic dance se gestionan a través de Linktree y de los servicios a los que enlaza, según sus propias políticas de privacidad.',
+      ],
+    },
+    {
+      heading: 'Cuánto tiempo se conservan',
+      body: [
+        'Las consultas que no terminan en un proyecto se borran en el plazo de un año. Los datos de clientes se conservan mientras dure la relación y, después, durante los plazos que exige la ley: cuatro años según la normativa tributaria española y seis años según el Código de Comercio para las facturas y los registros contables. El proveedor de alojamiento conserva los registros técnicos durante su propio plazo, que es breve.',
+      ],
+    },
+    {
+      heading: 'Quién más los recibe',
+      body: [
+        'Tus datos nunca se venden ni se ceden a terceros para sus propios fines. Solo los tratan los proveedores necesarios para mantener esta web y responderte, que actúan en mi nombre:',
+        {
+          list: [
+            'Vercel Inc.: aloja la web.',
+            'Google: presta el servicio de correo y la tipografía Poppins, que tu navegador descarga de los servidores de Google al cargar la página.',
+            'Vimeo: reproduce un vídeo solo cuando decides verlo, con la opción de no rastreo activada.',
+          ],
+        },
+        'Algunos de estos proveedores están en Estados Unidos. Las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea.',
+      ],
+    },
+    {
+      heading: 'Cookies',
+      body: [
+        'Esta web no usa cookies de analítica, publicidad ni seguimiento, y por eso no te pide consentimiento. El reproductor de Vimeo se carga con la opción de no rastreo, así que no instala cookies de seguimiento cuando reproduces un vídeo.',
+        'Tu navegador puede guardar localmente pequeñas preferencias técnicas, como las opciones de visualización que elijas. Se quedan en tu dispositivo y nunca se envían a ningún sitio.',
+        'Los sitios de terceros a los que llegas a través de enlaces instalan sus propias cookies, según sus propias políticas.',
+      ],
+    },
+    {
+      heading: 'Tus derechos',
+      body: [
+        `Puedes pedir el acceso a tus datos, su rectificación o su supresión, oponerte a su tratamiento o limitarlo, y recibirlos en un formato portable. Escribe a ${contact.email} indicando qué derecho quieres ejercer. Recibirás respuesta en el plazo de un mes.`,
+        'Si crees que tus datos no se han tratado correctamente, puedes reclamar ante la Agencia Española de Protección de Datos en www.aepd.es.',
+      ],
+    },
+    {
+      heading: 'Menores',
+      body: [
+        'Esta web no se dirige a menores de 14 años y no recoge sus datos a sabiendas. Algunos productos enlazados son solo para personas adultas.',
+      ],
+    },
+    {
+      heading: 'Cambios en esta política',
+      body: [
+        'Esta política puede actualizarse cuando cambien la web o la ley. La fecha del principio indica cuándo se revisó por última vez.',
+      ],
+    },
+  ],
+}
+
+export const legalNotice = { en: legalNoticeEn, es: legalNoticeEs }
+export const privacyPolicy = { en: privacyPolicyEn, es: privacyPolicyEs }

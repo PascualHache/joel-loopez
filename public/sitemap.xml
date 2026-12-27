@@ -1,9 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.joelloopez.com/</loc></url>
-  <url><loc>https://www.joelloopez.com/music</loc></url>
-  <url><loc>https://www.joelloopez.com/the-studio</loc></url>
-  <url><loc>https://www.joelloopez.com/ecstatic-dance</loc></url>
-  <url><loc>https://www.joelloopez.com/privacy</loc></url>
-  <url><loc>https://www.joelloopez.com/legal</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.joelloopez.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/music</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/music"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/music"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es/music</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/music"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/music"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/the-studio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/the-studio"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/the-studio"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es/the-studio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/the-studio"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/the-studio"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/ecstatic-dance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/ecstatic-dance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/ecstatic-dance"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es/ecstatic-dance</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/ecstatic-dance"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/ecstatic-dance"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/legal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/legal"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/legal"/>
+  </url>
+  <url>
+    <loc>https://www.joelloopez.com/es/legal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.joelloopez.com/legal"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.joelloopez.com/es/legal"/>
+  </url>
 </urlset>

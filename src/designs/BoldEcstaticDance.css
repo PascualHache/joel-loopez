@@ -89,7 +89,6 @@
   margin: 2px 2px var(--space-8);
   padding: var(--space-3) var(--space-3) var(--space-3) 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
   background: var(--bg-elevated);
 }
 
@@ -180,10 +179,22 @@
   color: var(--text-muted);
 }
 
+/* Hairline cells, like the service index: 1px gaps over a lighter ground. */
 .ec__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--border);
+  background: var(--border);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+/* While the cards fly off, their hairlines fade with them. */
+.ec__cards[data-collapsing] {
+  border-color: transparent;
+  background: transparent;
 }
 
 .ec__card {
@@ -192,15 +203,12 @@
   align-items: flex-start;
   gap: var(--space-3);
   min-height: 232px;
-  padding: var(--space-5);
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--surface);
+  padding: var(--space-6) var(--space-5);
+  background: var(--bg);
   text-align: left;
   transition:
     transform 480ms cubic-bezier(0.6, 0, 0.4, 1) var(--ec-delay, 0ms),
     opacity 380ms ease var(--ec-delay, 0ms),
-    border-color 250ms ease,
     background-color 250ms ease;
 }
 
@@ -209,7 +217,6 @@
 }
 
 .ec__card[aria-pressed='true'] {
-  border-color: var(--brand-red);
   background: var(--brand-red);
 }
 
@@ -238,7 +245,8 @@
 }
 
 .ec__cardTitle {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -290,34 +298,18 @@
   position: relative;
   height: 680px;
   border: 1px solid var(--border);
-  border-radius: 10px;
   background: var(--bg-elevated);
   overflow: hidden;
 }
 
-.ec__crowd {
+.ec__canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.ec__dancer {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: 50% 100%;
-  transition: opacity 700ms ease;
-}
-
-.ec__dancerPart {
-  border-radius: var(--radius-full);
-  transition:
-    background-color 700ms ease,
-    box-shadow 700ms ease;
-}
-
-.ec__mood,
-.ec__meterText {
+.ec__mood {
   font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.22em;
@@ -331,30 +323,6 @@
   left: 1.25rem;
 }
 
-.ec__meter {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ec__meterBar {
-  width: 96px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--border);
-  overflow: hidden;
-}
-
-.ec__meterFill {
-  height: 100%;
-  transition:
-    width 500ms ease,
-    background-color 500ms ease;
-}
-
 .ec__figure {
   position: absolute;
   bottom: var(--space-5);
@@ -362,19 +330,6 @@
   width: 300px;
   height: 600px;
   transform: translateX(-50%);
-}
-
-.ec__figure svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.ec__part {
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 .ec__zone {
@@ -393,7 +348,15 @@
   transform: translate(-50%, -50%);
 }
 
+/* Awake: the pill lights up like the chosen tempo; its dot keeps the body part's colour. */
+.ec__zone[aria-pressed='true'] {
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+}
+
 .ec__zoneDot {
+  border: 1px solid color-mix(in srgb, var(--noche) 40%, transparent);
   width: 10px;
   height: 10px;
   border-radius: var(--radius-full);
@@ -459,69 +422,18 @@
   color: var(--text-muted);
 }
 
-/* Too narrow for mood and meter on one line: the meter drops below the mood. */
+@media (max-width: 1000px) {
+  .ec__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
-  .ec__meter {
-    top: 2.75rem;
-    right: auto;
-    left: 1.25rem;
+  .ec__cards {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
 
-/* --- Motion: the dancer pulses on the beat; the crowd sways harder with energy --- */
-@keyframes ecPulse {
-  0% {
-    transform: scale(1);
-  }
-  12% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes ecIdle {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(1.03);
-  }
-}
-
-@keyframes ecDance1 {
-  from {
-    transform: rotate(-3deg);
-  }
-  to {
-    transform: rotate(3deg) translateY(-3px);
-  }
-}
-
-@keyframes ecDance2 {
-  from {
-    transform: rotate(-7deg);
-  }
-  to {
-    transform: rotate(7deg) translateY(-9px);
-  }
-}
-
-@keyframes ecDance3 {
-  from {
-    transform: rotate(-12deg) translateY(0);
-  }
-  to {
-    transform: rotate(11deg) translateY(-16px);
-  }
-}
-
-@keyframes ecDance4 {
-  from {
-    transform: rotate(-17deg) translateY(0) scaleY(0.96);
-  }
-  to {
-    transform: rotate(15deg) translateY(-26px) scaleY(1.06);
+  .ec__card {
+    min-height: 0;
   }
 }

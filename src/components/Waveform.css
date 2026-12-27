@@ -1,0 +1,35 @@
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: clamp(28px, 34%, 150px);
+  color: var(--text-subtle);
+}
+
+.wave > span {
+  width: 2px;
+  height: calc(var(--h) * 100%);
+  border-radius: 2px;
+  background: currentColor;
+  transition: background var(--transition);
+}
+
+.wave-host:hover .wave,
+.wave-host:focus-visible .wave {
+  color: var(--brand-red);
+}
+
+.wave-host:hover .wave > span,
+.wave-host:focus-visible .wave > span {
+  animation: wave-play 620ms ease-in-out calc(var(--i) * -83ms) infinite alternate;
+}
+
+@keyframes wave-play {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.25);
+  }
+}

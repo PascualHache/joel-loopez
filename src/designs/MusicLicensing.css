@@ -17,7 +17,6 @@
   flex-direction: column;
   gap: 1.25rem;
   padding: clamp(var(--space-5), 3vw, var(--space-6));
-  border-radius: 10px;
   background: var(--surface-strong);
   color: var(--on-surface-strong);
 }
@@ -58,6 +57,7 @@
 }
 
 .lc__bundleNow {
+  font-family: var(--font-display);
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1;
@@ -153,7 +153,6 @@
   justify-content: space-between;
   aspect-ratio: 1;
   padding: 1.125rem;
-  border-radius: 10px;
   background: var(--surface);
   transition: background var(--transition);
 }
@@ -183,6 +182,7 @@
 }
 
 .lc__short {
+  font-family: var(--font-display);
   font-size: clamp(1.875rem, 3.4vw, 2.625rem);
   font-weight: 700;
   line-height: 1;
