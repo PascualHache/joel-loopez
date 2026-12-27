@@ -3,13 +3,13 @@
  * the floor opens and each body part they wake adds a layer to the music.
  */
 
-/** `id` is what the sound engine listens to; the button sits over its part of the figure (% of the figure box). */
+/** `id` is what the sound engine listens to; the button sits beside its part of the figure (% of the figure box). */
 export const zones = [
-  { id: 'cabeza', color: 'var(--papel)', x: 77, y: 9 },
-  { id: 'brazos', color: 'var(--ocre)', x: 20, y: 21 },
-  { id: 'pecho', color: 'var(--rojo-loopez)', x: 50, y: 30 },
-  { id: 'caderas', color: 'color-mix(in srgb, var(--rojo-loopez) 45%, var(--ocre))', x: 48, y: 48 },
-  { id: 'pies', color: 'color-mix(in srgb, var(--musgo) 70%, var(--papel))', x: 57, y: 78 },
+  { id: 'cabeza', color: 'var(--papel)', x: 82, y: 9 },
+  { id: 'brazos', color: 'var(--ocre)', x: 12, y: 27 },
+  { id: 'pecho', color: 'var(--rojo-loopez)', x: 84, y: 40 },
+  { id: 'caderas', color: 'color-mix(in srgb, var(--rojo-loopez) 45%, var(--ocre))', x: 14, y: 50 },
+  { id: 'pies', color: 'color-mix(in srgb, var(--musgo) 70%, var(--papel))', x: 86, y: 80 },
 ]
 
 /** Beats per minute; the labels are in each language's `tempos`. */
@@ -53,7 +53,6 @@ export const dance = {
     floor: 'The floor.',
     headphones: 'Best with headphones.',
     floorLabel: 'The floor',
-    dancing: (n, total) => `${n} of ${total} dancing`,
     zones: { cabeza: 'Head', brazos: 'Arms', pecho: 'Chest', caderas: 'Hips', pies: 'Feet' },
     tempo: 'Tempo',
     tempos: ['Slow', 'Medium', 'Intense'],
@@ -102,7 +101,6 @@ export const dance = {
     floor: 'La pista.',
     headphones: 'Mejor con auriculares.',
     floorLabel: 'La pista',
-    dancing: (n, total) => `${n} de ${total} bailando`,
     zones: { cabeza: 'Cabeza', brazos: 'Brazos', pecho: 'Pecho', caderas: 'Caderas', pies: 'Pies' },
     tempo: 'Tempo',
     tempos: ['Lento', 'Medio', 'Intenso'],

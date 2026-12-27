@@ -49,6 +49,11 @@ and in between each idea has its glyph, drawn as you reach it. Motion uses GSAP
 `data-reveal` (`lines`, `group`) and `data-parallax`; `<Glyph draw boil>` draws
 a glyph and keeps its line alive. With reduced motion, everything is simply there.
 
+The Ecstatic Dance floor (`src/designs/DanceFloor.jsx`) is a canvas in the same
+line: a dancer made of strings, one stroke per body part, among ferns that
+unroll as they join in. It reads the clock of `src/lib/danceAudio.js` to stay on
+the beat, and never writes to it.
+
 `Plate` drawings stand in for the photos still to shoot (briefs in
 `src/data/studio.js`).
 

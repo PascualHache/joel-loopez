@@ -4,6 +4,7 @@ import { DanceAudio } from '../lib/danceAudio'
 import { useCopy } from '../lib/i18n'
 import { useMode } from '../lib/useMode'
 import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
+import { DanceFloor } from './DanceFloor'
 import './BoldEcstaticDance.css'
 
 const AGREEMENT_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51]
@@ -11,9 +12,9 @@ const OPEN_CHORD = [440, 523.25, 659.25, 783.99, 1046.5]
 const ALL_ASLEEP = Object.fromEntries(zones.map((z) => [z.id, false]))
 
 /**
- * The crowd: three rows, back to front, each figure bigger and brighter as it
+ * The crowd: three rows, back to front, each fern bigger and brighter as it
  * nears the viewer. Fixed jitter keeps the layout stable between renders.
- * `rank` orders figures by closeness to the dancer, who join first.
+ * `rank` orders them by closeness to the dancer, who join first.
  */
 const CROWD = (() => {
   const rows = [
@@ -38,12 +39,10 @@ const CROWD = (() => {
         left,
         bottom: r.bottom + Math.round(j * 10),
         head: Math.round(12 * r.s),
-        w: Math.round(14 * r.s),
         h: Math.round((40 + j * 8) * r.s),
-        gap: Math.max(2, Math.round(4 * r.s)),
         op: r.op,
         phase: (k * 0.37) % 1,
-        hue: j * 0.08,
+        tone: (j + 1) / 2,
         dist: Math.abs(left - 48) / 50 + r.near,
       })
       k++
@@ -56,13 +55,6 @@ const CROWD = (() => {
     })
   return crowd
 })()
-
-/** Energy 0–1 warms the crowd from moss through ochre to terracotta, short of a full red. */
-function colorAt(x) {
-  const v = Math.max(0, Math.min(1, x))
-  const [from, to, mix] = v < 0.5 ? ['--musgo', '--ocre', v * 2] : ['--ocre', '--rojo-loopez', (v * 2 - 1) * 0.6]
-  return `color-mix(in srgb, var(${to}) ${Math.round(mix * 100)}%, var(${from}))`
-}
 
 function Check() {
   return (
@@ -124,7 +116,6 @@ export function BoldEcstaticDance() {
   const total = agreements.length
   const collapsing = open && !showCards
 
-  const beat = (60 / tempos[tempo]).toFixed(3)
   const awakeCount = zones.filter((z) => awake[z.id]).length
   const energy = (awakeCount / zones.length) * (0.7 + 0.15 * tempo)
   const dancing = Math.round(energy * CROWD.length)
@@ -281,57 +272,17 @@ export function BoldEcstaticDance() {
               </div>
 
               <div className="ec__floor">
-                <div className="ec__crowd" aria-hidden="true">
-                  {CROWD.map((d, i) => {
-                    const active = d.rank < dancing
-                    const late = bucket > 1 && d.rank >= dancing * 0.65
-                    const color = active ? colorAt(energy + d.hue) : 'var(--border)'
-                    return (
-                      <div
-                        className="ec__dancer"
-                        key={i}
-                        style={{
-                          left: `${d.left.toFixed(2)}%`,
-                          bottom: d.bottom,
-                          gap: d.gap,
-                          opacity: active ? d.op : (d.op * 0.7).toFixed(2),
-                          animation: active
-                            ? `ecDance${late ? bucket - 1 : bucket} ${beat}s ease-in-out ${(-d.phase * beat).toFixed(3)}s infinite alternate`
-                            : `ecIdle 3.2s ease-in-out ${(-d.phase * 3.2).toFixed(2)}s infinite alternate`,
-                        }}
-                      >
-                        <div
-                          className="ec__dancerPart"
-                          style={{ width: d.head, height: d.head, background: color }}
-                        />
-                        <div
-                          className="ec__dancerPart"
-                          style={{
-                            width: d.w,
-                            height: d.h,
-                            background: color,
-                            boxShadow: `0 0 ${active ? Math.round(energy * energy * 18) : 0}px ${color}`,
-                          }}
-                        />
-                      </div>
-                    )
-                  })}
-                </div>
+                <DanceFloor
+                  crowd={CROWD}
+                  awake={awake}
+                  bpm={tempos[tempo]}
+                  energy={energy}
+                  dancing={dancing}
+                  audio={audio}
+                />
 
                 <span className="ec__mood">{t.floorLabel} · {t.moods[bucket]}</span>
-                <div className="ec__meter">
-                  <span className="ec__meterText">
-                    {t.dancing(dancing, CROWD.length)}
-                  </span>
-                  <div className="ec__meterBar">
-                    <div
-                      className="ec__meterFill"
-                      style={{ width: `${Math.round(energy * 100)}%`, background: colorAt(energy) }}
-                    />
-                  </div>
-                </div>
-
-                <Figure awake={awake} beat={beat} labels={t.zones} onToggle={toggleZone} />
+                <Zones awake={awake} labels={t.zones} onToggle={toggleZone} />
               </div>
 
               <div className="ec__controls">
@@ -369,47 +320,10 @@ export function BoldEcstaticDance() {
   )
 }
 
-/** The dancer: each body part pulses on the beat and lights up in its colour once awake. */
-function Figure({ awake, beat, labels, onToggle }) {
-  const look = (id) => {
-    const { color } = zones.find((z) => z.id === id)
-    const on = awake[id]
-    return {
-      color: on ? color : 'var(--border)',
-      style: {
-        animation: on ? `ecPulse ${beat}s ease-out infinite` : 'none',
-        filter: on ? `drop-shadow(0 0 10px color-mix(in srgb, ${color} 55%, transparent))` : 'none',
-      },
-    }
-  }
-  const arms = look('brazos')
-  const feet = look('pies')
-  const hips = look('caderas')
-  const chest = look('pecho')
-  const head = look('cabeza')
-
+/** The dancer's switches, one beside each part of the body. */
+function Zones({ awake, labels, onToggle }) {
   return (
     <div className="ec__figure">
-      <svg viewBox="0 0 300 600" aria-hidden="true">
-        <g className="ec__part" style={arms.style}>
-          <polyline points="122,150 78,100 92,34" fill="none" stroke={arms.color} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points="182,152 236,200 274,158" fill="none" stroke={arms.color} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        <g className="ec__part" style={feet.style}>
-          <polyline points="128,312 104,428 118,544 90,560" fill="none" stroke={feet.color} strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
-          <polyline points="160,312 196,420 236,520 264,540" fill="none" stroke={feet.color} strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        <g className="ec__part" style={hips.style}>
-          <line x1="146" y1="262" x2="142" y2="300" stroke={hips.color} strokeWidth="76" strokeLinecap="round" />
-        </g>
-        <g className="ec__part" style={chest.style}>
-          <line x1="152" y1="146" x2="148" y2="214" stroke={chest.color} strokeWidth="66" strokeLinecap="round" />
-        </g>
-        <g className="ec__part" style={head.style}>
-          <circle cx="160" cy="70" r="38" fill={head.color} />
-        </g>
-      </svg>
-
       {zones.map((z) => {
         const on = awake[z.id]
         return (
