@@ -1,11 +1,14 @@
 /* The red band owns the top of the page and the type shouts. */
 .bo__top {
+  --head-pad: var(--space-4);
+  --focus-ring: var(--papel); /* red on red would not show */
   background: var(--brand-red);
   color: var(--on-accent);
 }
 
 /* The loop hangs off the right edge, behind the headline. */
 .bo__top--home {
+  --head-pad: var(--space-5);
   position: relative;
   overflow: hidden;
 }
@@ -23,7 +26,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding-top: var(--space-5);
+  padding-top: var(--head-pad);
 }
 
 /* The logo's rings are the same red as this band: flatten the mark to white. */
@@ -33,16 +36,14 @@
 
 .bo__header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .bo__nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  margin-left: auto;
   gap: var(--space-5);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -63,13 +64,134 @@
   gap: var(--space-3);
 }
 
-.bo__nav .bo__lang a:not([aria-current]) {
+.bo__lang a:not([aria-current]) {
   font-weight: 400;
 }
 
-.bo__nav .bo__lang a[aria-current] {
+.bo__lang a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 6px;
+}
+
+/* --- The menu, where the links do not fit in the bar --- */
+.bo__menuBtn {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.bo__menu .bo__menuBtn {
+  display: inline-flex;
+}
+
+.bo__menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--brand-red);
+  color: var(--on-accent);
+  overscroll-behavior: contain;
+}
+
+.bo__menu[open] {
+  animation: bo-menu 240ms ease-out;
+}
+
+@keyframes bo-menu {
+  from {
+    opacity: 0;
+  }
+}
+
+html:has(.bo__menu[open]) {
+  overflow: hidden;
+}
+
+/* Same padding as the band, so logo and button stay put as it opens. */
+.bo__menuInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 100%;
+  padding-block: var(--head-pad) var(--space-6);
+}
+
+.bo__menuHead {
+  display: flex;
+  align-items: center;
+}
+
+.bo__menuLinks {
+  display: flex;
+  flex-direction: column;
+}
+
+.bo__menuLinks a {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--on-accent) 30%, transparent);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 9vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.bo__menuLinks a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.bo__menuFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.bo__menuFoot .bo__btnLight {
+  min-height: 48px;
+}
+
+.bo__menuFoot .bo__lang a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* The tap areas overhang, so the letters line up with the page. */
+.bo__menuFoot .bo__lang {
+  gap: 0;
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+/* A phone held sideways: two columns, and the whole menu fits. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .bo__menuInner {
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .bo__menuLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .bo__menuLinks a {
+    font-size: 1.75rem;
+  }
 }
 
 .bo__btnLight {
@@ -152,7 +274,7 @@
 
 /* --- Subviews --- */
 .bo__subHead {
-  padding-block: var(--space-4);
+  padding-block: var(--head-pad);
 }
 
 .bo__subTop {
@@ -502,6 +624,7 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
 }
 
 .bo__contact {
+  --focus-ring: var(--papel);
   position: relative;
   overflow: hidden;
   background: var(--brand-red);
@@ -588,10 +711,36 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
 @media (max-width: 1000px) {
   .bo__quotes {
     grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  /* Stacked, each mark belongs to the quote under it. */
+  .bo__quoteCard {
+    gap: var(--space-4);
+  }
+
+  .bo__quoteMark {
+    margin-bottom: calc(-1 * var(--space-4));
   }
 }
 
 @media (max-width: 860px) {
+  .bo__nav {
+    display: none;
+  }
+
+  .bo__menuBtn {
+    display: inline-flex;
+  }
+
+  .bo__header > .bo__btnLight {
+    margin-left: auto;
+  }
+
+  .bo__header > .bo__btnLight + .bo__menuBtn {
+    margin-left: 0;
+  }
+
   .bo__studio,
   .bo__contactGrid {
     grid-template-columns: 1fr;
@@ -604,16 +753,71 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
     text-align: left;
   }
 
+  /* The label on its own line, and the logos sized to share the next one. */
   .bo__clients {
     justify-content: flex-start;
+    gap: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6));
+  }
+
+  .bo__clientsLabel {
+    flex-basis: 100%;
+  }
+
+  .bo__clientLogo {
+    height: calc(clamp(14px, 4.5vw, 26px) * var(--logo-scale, 1));
+  }
+
+  .bo__how {
+    gap: var(--space-7);
   }
 
   .bo__values {
     grid-template-columns: 1fr;
   }
 
+  /* Stacked, the glyph lies beside its text, as in the service box. */
+  .bo__value {
+    display: grid;
+    grid-template-columns: clamp(72px, 20vw, 132px) minmax(0, 1fr);
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+
+  .bo__value .glyph {
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .bo__studioText {
+    padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+  }
+
   .bo__studioPhoto {
-    min-height: 460px;
+    min-height: min(460px, 110vw);
+  }
+
+  .bo__contactInner {
+    gap: var(--space-7);
+    padding-block: var(--space-8) var(--space-5);
+  }
+
+  /* Links a thumb can hit: the height comes from the link, not from the gap. */
+  .bo__contactDetails {
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .bo__contactDetails > *,
+  .bo__contactLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .bo__contactLinks {
+    gap: 0 var(--space-5);
   }
 
   /* Behind small text the loop steps back. */
@@ -652,5 +856,16 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
     width: 56px;
     height: auto;
     margin: 0;
+  }
+}
+
+/* Phones: the bar is the logo and the menu, which carries the button too. */
+@media (max-width: 540px) {
+  .bo__header > .bo__btnLight {
+    display: none;
+  }
+
+  .bo__header > .bo__btnLight + .bo__menuBtn {
+    margin-left: auto;
   }
 }

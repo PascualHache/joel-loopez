@@ -227,6 +227,12 @@
   font-weight: 600;
 }
 
+@media (max-width: 860px) {
+  .cf__topic span {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 480px) {
   .cf {
     grid-template-columns: minmax(0, 1fr);

@@ -104,3 +104,19 @@ export function PauseIcon({ size = 16 }) {
     </svg>
   )
 }
+
+export function MenuIcon() {
+  return (
+    <svg {...base} width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M3 8h18M3 16h18" />
+    </svg>
+  )
+}
+
+export function CloseIcon() {
+  return (
+    <svg {...base} width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </svg>
+  )
+}
