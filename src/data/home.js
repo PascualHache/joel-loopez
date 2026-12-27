@@ -99,6 +99,7 @@ export const home = {
       cta: 'Book a DJ set',
       enter: 'Step onto the dance floor',
     },
+    quotesTitle: 'What clients say.',
     quotes: [
       {
         text: 'Working with Joel means the music is in good hands. He composed the ESLAND soundtrack — professional, sensitive and efficient. He turns any idea into sound.',
@@ -117,8 +118,8 @@ export const home = {
       },
     ],
     about: {
-      label: 'About Joel',
-      title: ['Composer, producer,', 'DJ. Barcelona.'],
+      title: 'About Joel.',
+      tagline: 'Composer, producer, DJ. Barcelona.',
       body: "From my studio in La Floresta, surrounded by nature, I write for brands, games and artists. What matters most to me is the human connection — you're warmly invited to visit, no pressure, no commitment.",
       cta: 'See the studio',
       imageAlt: 'Joel Loopez in his studio',
@@ -155,6 +156,7 @@ export const home = {
       cta: 'Reserva una sesión',
       enter: 'Entra en la pista',
     },
+    quotesTitle: 'Lo que dicen mis clientes.',
     quotes: [
       {
         text: 'Trabajar con Joel es saber que la música está en buenas manos. Compuso la banda sonora de ESLAND: profesional, sensible y eficiente. Convierte cualquier idea en sonido.',
@@ -173,8 +175,8 @@ export const home = {
       },
     ],
     about: {
-      label: 'Sobre Joel',
-      title: ['Compositor, productor,', 'DJ. Barcelona.'],
+      title: 'Sobre Joel.',
+      tagline: 'Compositor, productor, DJ. Barcelona.',
       body: 'Desde mi estudio en La Floresta, en plena naturaleza, compongo para marcas, videojuegos y artistas. Lo que más me importa es la conexión humana: ven a conocerlo cuando quieras, sin presión y sin compromiso.',
       cta: 'Conoce el estudio',
       imageAlt: 'Joel Loopez en su estudio',

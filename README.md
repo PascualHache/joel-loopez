@@ -124,12 +124,19 @@ own, as the home's Ecstatic Dance band and the video viewer do.
 ### Colour rhythm on long pages
 
 Red (`--brand-red`) opens and closes a page: the header band and the contact
-block. Papel carries the content in between. When a page needs a further
-full-width band, it goes **noche** (`data-mode="noche"`), never a third red
-band; the home's *Dance freely* band is the reference. Inside a band, keep red
+block. In between, every section is cut from the next with the shared classes
+in `src/styles/global.css`: `.sec` alone is papel, `.sec[data-band]` is tinted
+with `--surface`, and `data-band="musgo"` is the strong one (the home's
+testimonials). Alternate them; two plain sections in a row get a rule. A
+**noche** band (`data-mode="noche"`) is the home's *Dance freely*; there is
+never a third red band. Each section opens with a direct title (`.bo__h2`),
+with no rule or label above it. Inside a band, keep red
 to a single touch — the primary button (`.bo__btn`) or a lead cell — and set
 kickers in `--accent-text`. Secondary labels (roles, captions) use
 `--text-subtle`, not red.
+
+Every subview ends with the same three-service box (`ServicesSection`): the
+service you are on is filled in red and marked "You are here".
 
 ## Design system
 

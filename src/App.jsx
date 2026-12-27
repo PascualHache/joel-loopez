@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Bold } from './designs/Bold'
 import { BoldEcstaticDance } from './designs/BoldEcstaticDance'
@@ -12,14 +12,18 @@ import { LANGS, basePath, langOf, localize } from './lib/i18n'
 
 /**
  * Subview links can carry a hash (`/#contact`), which the router does not
- * scroll to on its own; a plain page change starts at the top.
+ * scroll to on its own; a plain page change starts at the top. Arriving on a
+ * page jumps: a smooth scroll is cut short when ScrollTrigger measures it.
  */
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation()
+  const seen = useRef(null)
 
   useEffect(() => {
+    const arriving = seen.current !== pathname
+    seen.current = pathname
     const target = hash && document.getElementById(hash.slice(1))
-    if (target) target.scrollIntoView()
+    if (target) target.scrollIntoView({ behavior: arriving ? 'instant' : 'auto' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
 }

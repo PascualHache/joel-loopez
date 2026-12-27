@@ -1,39 +1,39 @@
-/** The /music subview: custom music for brands, games, film and events, and the licensing catalog. */
+/** The /music subview: the three ways to get ready-made music, then the custom work. */
 export const brands = ['Netflix', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
 export const vimeoProfile = 'https://vimeo.com/joelloopez'
 
 export const music = {
   en: {
-    label: 'Music',
-    title: 'Scored from scratch.',
-    body: 'Original scores and music supervision for ads, games, film and events, composed in my studio in Barcelona — or 300+ ready-made tracks and packs to license today.',
+    title: 'Music.',
+    tagline: 'Made for you, or ready to use.',
+    body: 'I compose original scores for ads, games, film and events. And if you need music today, there are 300+ tracks and packs ready to license.',
     start: 'Start a project',
-    license: 'License music',
-    brandsLabel: 'Music for',
+    listen: 'Listen to my work',
+    work: 'Custom music.',
+    brandsLabel: 'Composed for',
     and: '&',
     facts: [
-      ['The ', 'ESLAND', ' soundtrack won the SAE Alumni Award for Audio in 2022.'],
-      ['Trained at Berklee College of Music and SAE Institute.'],
+      'The ESLAND soundtrack won the SAE Alumni Award for Audio in 2022.',
+      'Trained at Berklee College of Music and SAE Institute.',
     ],
-    watch: 'Watch.',
     more: 'More on Vimeo',
     play: 'Play',
     close: 'Close video',
     open: 'Open on Vimeo',
   },
   es: {
-    label: 'Música',
-    title: 'Compuesta desde cero.',
-    body: 'Bandas sonoras originales y supervisión musical para publicidad, videojuegos, cine y eventos, compuestas en mi estudio de Barcelona, o más de 300 temas y packs para licenciar hoy mismo.',
+    title: 'Música.',
+    tagline: 'Hecha para ti, o lista para usar.',
+    body: 'Compongo bandas sonoras originales para publicidad, videojuegos, cine y eventos. Y si necesitas música hoy, tienes más de 300 temas y packs listos para licenciar.',
     start: 'Empieza un proyecto',
-    license: 'Licencia música',
-    brandsLabel: 'Música para',
+    listen: 'Escucha mi trabajo',
+    work: 'Música a medida.',
+    brandsLabel: 'Compuesta para',
     and: 'y',
     facts: [
-      ['La banda sonora de ', 'ESLAND', ' ganó el SAE Alumni Award de Audio en 2022.'],
-      ['Formación en Berklee College of Music y SAE Institute.'],
+      'La banda sonora de ESLAND ganó el SAE Alumni Award de Audio en 2022.',
+      'Formación en Berklee College of Music y SAE Institute.',
     ],
-    watch: 'Mira y escucha.',
     more: 'Más en Vimeo',
     play: 'Reproducir',
     close: 'Cerrar el vídeo',
@@ -42,7 +42,7 @@ export const music = {
 }
 
 /**
- * The first one is featured. `hash` is Vimeo's privacy hash, needed by the
+ * `hash` is Vimeo's privacy hash, needed by the
  * player. `meta` is a title or `{ en, es }`; Cepsa's project name is pending.
  */
 export const works = [

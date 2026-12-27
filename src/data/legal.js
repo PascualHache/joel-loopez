@@ -15,7 +15,6 @@ const owner = {
 const updated = { en: '2 November 2026', es: '2 de noviembre de 2026' }
 
 const legalNoticeEn = {
-  label: 'Legal',
   title: 'Legal notice.',
   updated: updated.en,
   sections: [
@@ -83,7 +82,6 @@ const legalNoticeEn = {
 }
 
 const privacyPolicyEn = {
-  label: 'Privacy',
   title: 'Privacy policy.',
   updated: updated.en,
   sections: [
@@ -158,7 +156,6 @@ const privacyPolicyEn = {
 }
 
 const legalNoticeEs = {
-  label: 'Aviso legal',
   title: 'Aviso legal.',
   updated: updated.es,
   sections: [
@@ -226,7 +223,6 @@ const legalNoticeEs = {
 }
 
 const privacyPolicyEs = {
-  label: 'Privacidad',
   title: 'Política de privacidad.',
   updated: updated.es,
   sections: [

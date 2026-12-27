@@ -9,11 +9,11 @@
  */
 export const studio = {
   en: {
-    label: 'The Studio, La Floresta',
-    title: 'A studio in the forest.',
+    title: 'The Studio.',
+    tagline: 'A studio in the forest.',
     body: 'Produce your song or grow your career surrounded by trees, with every instrument within reach. In person in La Floresta, or remotely.',
     space: {
-      label: 'The space',
+      title: 'The space.',
       lead: 'A calm room, deep listening, and time to get it right.',
       body: [
         'My studio sits in La Floresta, surrounded by nature. Professional microphones, acoustic and electronic instruments and a wide arsenal of plugins are ready to adapt to your sound.',
@@ -61,11 +61,11 @@ export const studio = {
     ],
   },
   es: {
-    label: 'El estudio, La Floresta',
-    title: 'Un estudio en el bosque.',
+    title: 'El estudio.',
+    tagline: 'Un estudio en el bosque.',
     body: 'Produce tu canción o haz crecer tu carrera entre árboles, con todos los instrumentos a mano. En persona en La Floresta, o a distancia.',
     space: {
-      label: 'El espacio',
+      title: 'El espacio.',
       lead: 'Una sala tranquila, escucha profunda y tiempo para hacerlo bien.',
       body: [
         'Mi estudio está en La Floresta, en plena naturaleza. Micrófonos profesionales, instrumentos acústicos y electrónicos y un amplio arsenal de plugins, listos para adaptarse a tu sonido.',

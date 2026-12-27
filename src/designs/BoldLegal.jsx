@@ -8,7 +8,6 @@ export function BoldLegal({ doc }) {
   const t = useCopy(site)
   const hero = (
     <SubHero
-      label={doc.label}
       title={doc.title}
       aside={
         <p className="bo__subLede">

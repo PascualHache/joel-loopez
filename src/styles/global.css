@@ -84,6 +84,36 @@ p {
   padding-inline: var(--space-5);
 }
 
+/*
+ * --- Sections ---
+ * Every section is cut from the next: `data-band` gives it its own ground
+ * (a tint of the page, or musgo), and two plain ones in a row get a rule.
+ */
+.sec {
+  padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+}
+
+.sec__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-6), 4vw, var(--space-7));
+}
+
+.sec[data-band] {
+  background: var(--surface);
+}
+
+.sec[data-band='musgo'] {
+  --text-subtle: var(--on-surface-strong);
+  --accent-text: var(--on-surface-strong);
+  background: var(--surface-strong);
+  color: var(--on-surface-strong);
+}
+
+.sec:not([data-band]) + .sec:not([data-band]) {
+  border-top: 1px solid var(--border-strong);
+}
+
 /* A hand-split headline line: it rises from behind its own edge (see lib/motion.js).
    The padding keeps accents and descenders inside the mask; the offset and the
    bottom margin cancel it (adjoining negative margins would not add up). */

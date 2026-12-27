@@ -17,11 +17,14 @@ export const tempos = [84, 104, 122]
 
 export const signupHref = 'https://linktr.ee/JoelLoopez'
 
+/** Pending from Joel. While it is empty the button shows as "coming soon"; paste the link and it works. */
+export const newsletterHref = ''
+
 export const dance = {
   en: {
-    label: 'Ecstatic Dance',
-    titleClosed: 'Before you step onto the floor.',
-    titleOpen: 'The floor is open.',
+    title: 'Ecstatic Dance.',
+    taglineClosed: 'Before you step onto the floor.',
+    taglineOpen: 'The floor is open.',
     leadClosed:
       'Ecstatic Dance is a free-movement gathering of about three hours, centred on what the body feels. What lets everyone let go is a handful of shared agreements. Tap them one by one to accept them and open the floor.',
     leadOpen:
@@ -29,8 +32,14 @@ export const dance = {
     bringLabel: 'Bring',
     bring: ['Comfy clothes', 'Water', 'A change'],
     signup: 'Sign up',
-    book: 'Book a DJ set',
+    hearNext: 'Hear about the next one',
     next: 'Ecstatic Dance with DJ Joel Loopez · next date to be announced',
+    newsletter: {
+      title: 'Want to hear about the next Ecstatic Dance?',
+      body: 'Subscribe to the newsletter and I’ll let you know the date and place of the next one.',
+      cta: 'Subscribe to the newsletter',
+      soon: 'Coming very soon.',
+    },
     agreementsTitle: 'The agreements.',
     agreements: [
       { title: 'No talking on the floor', desc: 'Words stay outside the dance space. If you need to talk, step out for a moment.' },
@@ -67,9 +76,9 @@ export const dance = {
     },
   },
   es: {
-    label: 'Ecstatic Dance',
-    titleClosed: 'Antes de entrar a la pista.',
-    titleOpen: 'La pista está abierta.',
+    title: 'Ecstatic Dance.',
+    taglineClosed: 'Antes de entrar a la pista.',
+    taglineOpen: 'La pista está abierta.',
     leadClosed:
       'El Ecstatic Dance es un encuentro de baile libre de unas tres horas, centrado en lo que siente el cuerpo. Lo que permite soltarse son unos pocos acuerdos que todo el mundo comparte. Tócalos uno a uno para aceptarlos y abrir la pista.',
     leadOpen:
@@ -77,8 +86,14 @@ export const dance = {
     bringLabel: 'Qué traer',
     bring: ['Ropa cómoda', 'Agua', 'Ropa de recambio'],
     signup: 'Inscripciones',
-    book: 'Reserva una sesión',
+    hearNext: 'Entérate de la próxima',
     next: 'Ecstatic Dance con DJ Joel Loopez · próxima fecha por anunciar',
+    newsletter: {
+      title: '¿Quieres enterarte del próximo Ecstatic Dance?',
+      body: 'Suscríbete a la newsletter y te aviso de la fecha y el lugar de la próxima sesión.',
+      cta: 'Suscríbete a la newsletter',
+      soon: 'Disponible muy pronto.',
+    },
     agreementsTitle: 'Los acuerdos.',
     agreements: [
       { title: 'Sin hablar en la pista', desc: 'Las palabras se quedan fuera del espacio de baile. Si necesitas hablar, sal un momento.' },
