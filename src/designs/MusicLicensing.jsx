@@ -26,14 +26,17 @@ function LicensingPanel() {
           </li>
         ))}
       </ol>
-      <div className="bo__subCtas">
-        <a className="bo__btnLight" href="#platforms">
-          {t.seePlatforms}
-        </a>
-        <a className="bo__textLink" href="#contact">
-          {t.custom}
-        </a>
-      </div>
+      <nav className="lc__platforms" aria-label={t.platformsLabel}>
+        {libraries.map((lib) => (
+          <a className="lc__platform" href={lib.href} key={lib.name} target="_blank" rel="noreferrer">
+            {lib.name}
+            <External size={12} />
+          </a>
+        ))}
+      </nav>
+      <a className="bo__textLink lc__custom" href="#contact" data-topic="project">
+        {t.custom}
+      </a>
     </>
   )
 }
@@ -124,7 +127,7 @@ export function MusicOptions() {
   }, [hash, key])
 
   return (
-    <section className="sec" data-band id="options" aria-labelledby="lc-options">
+    <section className="sec" id="options" aria-labelledby="lc-options">
       <div className="sec__inner container">
         <h2 className="bo__h2" id="lc-options">
           {t.title}
@@ -163,48 +166,6 @@ export function MusicOptions() {
             ]
           })}
         </div>
-      </div>
-    </section>
-  )
-}
-
-export function PackIncludes() {
-  const t = useCopy(licensing)
-  return (
-    <section className="sec" aria-labelledby="lc-includes">
-      <div className="sec__inner container">
-        <h2 className="bo__h2" id="lc-includes" data-reveal>
-          {t.includes}
-        </h2>
-        <div className="lc__features" data-reveal="group">
-          {t.features.map((f) => (
-            <div className="lc__feature" key={f.title}>
-              <h3 className="lc__featureTitle">{f.title}</h3>
-              <p className="lc__small">{f.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function Platforms() {
-  const t = useCopy(licensing)
-  return (
-    <section className="sec" data-band id="platforms" aria-labelledby="lc-platforms">
-      <div className="sec__inner container">
-        <h2 className="bo__h2" id="lc-platforms" data-reveal>
-          {t.platforms}
-        </h2>
-        <nav className="lc__platforms" aria-label={t.platformsLabel}>
-          {libraries.map((lib) => (
-            <a className="lc__platform" href={lib.href} key={lib.name} target="_blank" rel="noreferrer">
-              {lib.name}
-              <External />
-            </a>
-          ))}
-        </nav>
       </div>
     </section>
   )

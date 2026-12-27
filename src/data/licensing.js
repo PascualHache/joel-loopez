@@ -46,7 +46,7 @@ const cheapestSfx = Math.min(...sfxPacks.map((p) => p.price))
  */
 export const licensing = {
   en: {
-    title: 'Ready-made music, three ways.',
+    title: 'Music ready to use, three ways.',
     options: [
       {
         id: 'licensing',
@@ -80,7 +80,6 @@ export const licensing = {
       { title: 'License it there', body: 'You buy it on the platform, under its own licence terms.' },
       { title: 'Can’t find it?', body: 'Tell me what you need and I’ll compose it for you.' },
     ],
-    seePlatforms: 'See the platforms',
     custom: 'Ask for custom music',
     bundle: {
       title: 'All 12 music packs',
@@ -89,14 +88,6 @@ export const licensing = {
       cta: 'Get the bundle',
     },
     buy: 'Buy on itch.io',
-    includes: 'What every music pack includes.',
-    features: [
-      { title: 'Seamless loops', body: 'For game levels and long scenes.' },
-      { title: 'Short edits', body: '60, 30 and 15-second versions in most packs.' },
-      { title: 'WAV, MP3 and OGG', body: '44.1 kHz, 16-bit stereo, for any engine or editor.' },
-      { title: 'Commercial license', body: 'Free or paid projects. Credit is optional.' },
-    ],
-    platforms: 'Platforms where you’ll find my work.',
     platformsLabel: 'Music libraries',
   },
   es: {
@@ -134,7 +125,6 @@ export const licensing = {
       { title: 'Consigue la licencia', body: 'Lo compras en la plataforma, con sus condiciones de licencia.' },
       { title: '¿No lo encuentras?', body: 'Cuéntame qué necesitas y lo compongo para ti.' },
     ],
-    seePlatforms: 'Ver las plataformas',
     custom: 'Pide música a medida',
     bundle: {
       title: 'Los 12 packs de música',
@@ -143,14 +133,6 @@ export const licensing = {
       cta: 'Consigue la colección',
     },
     buy: 'Comprar en itch.io',
-    includes: 'Qué incluye cada pack de música.',
-    features: [
-      { title: 'Loops sin cortes', body: 'Para niveles de juego y escenas largas.' },
-      { title: 'Versiones cortas', body: 'De 60, 30 y 15 segundos en la mayoría de los packs.' },
-      { title: 'WAV, MP3 y OGG', body: 'Estéreo a 44,1 kHz y 16 bits, para cualquier motor o editor.' },
-      { title: 'Licencia comercial', body: 'En proyectos gratuitos o de pago. El crédito es opcional.' },
-    ],
-    platforms: 'Plataformas donde encuentras mi contenido.',
     platformsLabel: 'Librerías de música',
   },
 }

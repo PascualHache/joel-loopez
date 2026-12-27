@@ -392,39 +392,19 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
   color: var(--text-muted);
 }
 
-/* --- Ecstatic Dance: a night band (data-mode="noche") in the middle of the day --- */
-.bo__dance {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  background: var(--bg);
-  color: var(--text);
+/* --- Work to listen to --- */
+.bo__workHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
-.bo__danceText {
+.bo__workLead {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  justify-content: center;
-  padding: var(--space-9) clamp(var(--space-5), 5vw, var(--space-8));
-}
-
-.bo__dancePlate {
-  min-height: 460px;
-}
-
-.bo__danceKicker {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
-.bo__danceBody {
-  max-width: 44ch;
-  font-size: var(--text-lg);
-  line-height: 1.6;
-  color: var(--text-muted);
+  gap: var(--space-4);
 }
 
 /* --- Testimonials --- */
@@ -484,6 +464,8 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
   gap: var(--space-5);
   justify-content: center;
   padding: var(--space-9) clamp(var(--space-5), 5vw, var(--space-8));
+  /* Full-bleed section, but its text hangs from the same margin as the rest. */
+  padding-left: max(var(--space-5), (100vw - var(--container)) / 2 + var(--space-5));
 }
 
 .bo__studioBody {
@@ -536,9 +518,9 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
 
 .bo__contactGrid {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-7);
-  align-items: end;
+  align-items: center;
 }
 
 .bo__h4 {
@@ -563,6 +545,7 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
 }
 
 .bo__contactDetails {
+  margin-top: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -610,7 +593,6 @@ a.bo__path[data-lead]:hover .bo__pathTitle {
 
 @media (max-width: 860px) {
   .bo__studio,
-  .bo__dance,
   .bo__contactGrid {
     grid-template-columns: 1fr;
   }

@@ -103,6 +103,11 @@ p {
   background: var(--surface);
 }
 
+.sec[data-band='noche'] {
+  background: var(--bg);
+  color: var(--text);
+}
+
 .sec[data-band='musgo'] {
   --text-subtle: var(--on-surface-strong);
   --accent-text: var(--on-surface-strong);

@@ -112,7 +112,7 @@ noche by night.
 The `/ecstatic-dance` page switches the whole document to `noche` with
 `useMode('noche')` ([`src/lib/useMode.js`](src/lib/useMode.js)), which returns
 it to `dia` on leaving. A section can also carry `data-mode="noche"` on its
-own, as the home's Ecstatic Dance band and the video viewer do.
+own, as the home's *Listen to my work* band and the video viewer do.
 
 ### Contrast rules
 
@@ -128,12 +128,12 @@ block. In between, every section is cut from the next with the shared classes
 in `src/styles/global.css`: `.sec` alone is papel, `.sec[data-band]` is tinted
 with `--surface`, and `data-band="musgo"` is the strong one (the home's
 testimonials). Alternate them; two plain sections in a row get a rule. A
-**noche** band (`data-mode="noche"`) is the home's *Dance freely*; there is
-never a third red band. Each section opens with a direct title (`.bo__h2`),
-with no rule or label above it. Inside a band, keep red
-to a single touch — the primary button (`.bo__btn`) or a lead cell — and set
-kickers in `--accent-text`. Secondary labels (roles, captions) use
-`--text-subtle`, not red.
+**noche** band (`data-band="noche" data-mode="noche"`) is where the work to
+listen to lives, on the home and on `/music`; there is never a third red band.
+Each section opens with a direct title (`.bo__h2`), with no rule or label above
+it. Inside a band, keep red to a single touch — the primary button (`.bo__btn`)
+or a lead cell — and set kickers in `--accent-text`. Secondary labels (roles,
+captions) use `--text-subtle`, not red.
 
 Every subview ends with the same three-service box (`ServicesSection`): the
 service you are on is filled in red and marked "You are here".
@@ -152,8 +152,14 @@ made in Claude match the site.
 
 Copy lives in [`src/data/`](src/data/): the home in `designs.js`, each subview
 in its own file (`music.js`, `studio.js`, `dance.js`, `licensing.js`), contact
-and social links in `site.js`. Drop real assets in `public/assets/` and
-reference them as `/assets/…`. Missing photos are covered by `Plate` drawings.
+and social links in `site.js`, along with the contact form
+(`src/components/ContactForm.jsx`): a link to it picks its topic with
+`data-topic`, and `contactFormKey` is the Web3Forms key that emails Joel each
+message. Without a key it opens the visitor's mail app instead. Drop real
+assets in `public/assets/` and reference them as `/assets/…`. Missing photos
+are covered by `Plate` drawings. Client logos on the work tiles are one-colour
+SVGs cropped to their ink (`public/assets/brands/*.svg`): the tile paints them in
+its own text colour and evens out their size from `ratio` in `music.js`.
 
 ## Deploying to Vercel
 

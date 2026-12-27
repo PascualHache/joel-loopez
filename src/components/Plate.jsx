@@ -47,30 +47,23 @@ const DRAWINGS = {
       </>
     ),
   },
-  /** The body letting go: the dance spiral, larger than its frame. */
-  dance: {
-    viewBox: '-32 -32 64 64',
-    shapes: <GlyphShape name="dance" transform="scale(1.12)" />,
-    turns: true,
-  },
 }
 
 /**
  * A full-size drawing made of brand glyphs, standing where a photo will go.
- * `tone` is the ground: `musgo`, or `noche` inside a night band.
  */
-export function Plate({ drawing, tone = 'musgo', className = '' }) {
+export function Plate({ drawing, className = '' }) {
   const id = `plate-${useId().replace(/:/g, '')}`
   const svg = useRef(null)
-  const { viewBox, shapes, turns } = DRAWINGS[drawing]
-  useDrawn(svg, { boil: !turns })
+  const { viewBox, shapes } = DRAWINGS[drawing]
+  useDrawn(svg, { boil: true })
   const unit = Number(viewBox.split(' ')[2])
 
   return (
-    <div className={`plate ${className}`.trim()} data-tone={tone} data-turns={turns || undefined} aria-hidden="true">
+    <div className={`plate ${className}`.trim()} aria-hidden="true">
       <svg ref={svg} viewBox={viewBox} preserveAspectRatio="xMidYMid slice" focusable="false">
-        {!turns && <HandFilter id={id} scale={unit / 220} frequency={14 / unit} x="-5%" y="-5%" width="110%" height="110%" />}
-        <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" filter={turns ? undefined : `url(#${id})`}>
+        <HandFilter id={id} scale={unit / 220} frequency={14 / unit} x="-5%" y="-5%" width="110%" height="110%" />
+        <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${id})`}>
           {shapes}
         </g>
       </svg>

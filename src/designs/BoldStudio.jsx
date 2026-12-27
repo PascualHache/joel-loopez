@@ -101,7 +101,7 @@ export function BoldStudio() {
                   ))}
                 </ul>
                 <div className="st__offerFoot">
-                  <a className={i === 0 ? 'bo__btnLight ms__cta' : 'ms__ctaGhost'} href="#contact">
+                  <a className={i === 0 ? 'bo__btnLight ms__cta' : 'ms__ctaGhost'} href="#contact" data-topic={offer.id}>
                     {offer.cta}
                   </a>
                   {offer.note && <span className="st__note">{offer.note}</span>}

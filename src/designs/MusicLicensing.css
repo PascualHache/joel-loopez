@@ -1,4 +1,4 @@
-/* Ready-made music on /music: three options that open on a click, what a pack includes, the libraries. */
+/* Ready-made music on /music: three options that open on a click. */
 
 .lc__ext {
   display: inline-block;
@@ -140,11 +140,39 @@ a:hover .lc__ext {
   list-style: none;
 }
 
-.lc__stepTitle,
-.lc__featureTitle {
+.lc__stepTitle {
   margin-bottom: 6px;
   font-size: var(--text-lg);
   font-weight: 600;
+}
+
+.lc__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lc__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding-inline: var(--space-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.lc__platform:hover {
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+}
+
+.lc__custom {
+  align-self: flex-start;
 }
 
 /* --- Music packs --- */
@@ -283,44 +311,6 @@ a:hover .lc__ext {
   color: var(--accent-text);
 }
 
-/* --- What every pack includes --- */
-.lc__features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-5);
-}
-
-.lc__feature {
-  padding-top: var(--space-4);
-  border-top: 3px solid var(--text);
-}
-
-/* --- Platforms: 1px gaps over a lighter ground give the hairlines --- */
-.lc__platforms {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--border);
-  background: var(--border);
-}
-
-.lc__platform {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 64px;
-  padding-inline: var(--space-5);
-  background: var(--bg);
-  font-size: 15px;
-  font-weight: 500;
-  transition: background var(--transition);
-}
-
-.lc__platform:hover {
-  background: var(--surface-hover);
-}
-
 @media (max-width: 1000px) {
   .lc__packs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -342,21 +332,8 @@ a:hover .lc__ext {
     scroll-margin-top: var(--space-5);
   }
 
-  .lc__features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lc__platforms {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .lc__steps {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lc__platform {
-    padding-inline: var(--space-4);
-    font-size: var(--text-sm);
   }
 
   .lc__sound {

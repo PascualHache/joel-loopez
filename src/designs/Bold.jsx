@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { clients, home, services, studioImage } from '../data/home'
+import { featuredWorks } from '../data/music'
 import { contact, site, social } from '../data/site'
+import { ContactForm } from '../components/ContactForm'
 import { Glyph } from '../components/Glyph'
 import { Logo } from '../components/Logo'
-import { Plate } from '../components/Plate'
 import { SoundLoop } from '../components/SoundLoop'
+import { Works } from '../components/Works'
 import { LANGS, basePath, localize, useCopy, useLang } from '../lib/i18n'
 import { useReveals } from '../lib/motion'
 import './Bold.css'
@@ -125,12 +127,13 @@ export function BoldContact() {
               <Lines of={t.contactTitle} />
             </h2>
             <p className="bo__contactNote">{t.contactNote}</p>
+            <div className="bo__contactDetails">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.phoneHref}>{contact.phone}</a>
+              <span className="bo__muted">{t.location}</span>
+            </div>
           </div>
-          <div className="bo__contactDetails">
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            <a href={contact.phoneHref}>{contact.phone}</a>
-            <span className="bo__muted">{t.location}</span>
-          </div>
+          <ContactForm />
         </div>
 
         <div className="bo__contactFoot">
@@ -231,40 +234,21 @@ export function Bold() {
         </div>
       </div>
 
-      <section className="sec" data-band aria-labelledby="how-title">
-        <div className="bo__how container">
-          <h2 className="bo__h2" id="how-title" data-reveal>
-            {t.values.title}
-          </h2>
-          <ul className="bo__values">
-            {t.values.items.map((value, i) => (
-              <li className="bo__value" key={value.title}>
-                <Glyph name={value.glyph} size={168} strokeWidth={2} flush draw boil delay={i * 0.25} />
-                <h3 className="bo__valueTitle">{value.title}</h3>
-                <p className="bo__valueBody">{value.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bo__dance" id="ecstatic-dance" data-mode="noche">
-        <div className="bo__danceText">
-          <span className="bo__danceKicker">{t.dance.kicker}</span>
-          <h2 className="bo__h4" data-reveal="lines">
-            <Lines of={t.dance.title} />
-          </h2>
-          <p className="bo__danceBody">{t.dance.body}</p>
-          <div className="bo__subCtas">
-            <a className="bo__btn" href="#contact">
-              {t.dance.cta}
-            </a>
-            <Link className="bo__textLink" to={localize('/ecstatic-dance', lang)}>
-              {t.dance.enter}
+      <section className="sec" data-band="noche" data-mode="noche" id="work" aria-labelledby="work-title">
+        <div className="sec__inner container">
+          <div className="bo__workHead">
+            <div className="bo__workLead">
+              <h2 className="bo__h2" id="work-title" data-reveal>
+                {t.work.title}
+              </h2>
+              <p className="bo__tagline">{t.work.tagline}</p>
+            </div>
+            <Link className="bo__textLink" to={localize('/music#work', lang)}>
+              {t.work.cta}
             </Link>
           </div>
+          <Works items={featuredWorks} />
         </div>
-        <Plate drawing="dance" tone="noche" className="bo__dancePlate" />
       </section>
 
       <section className="sec" data-band="musgo" aria-labelledby="quotes-title">
@@ -302,6 +286,23 @@ export function Bold() {
         </div>
         <div className="bo__studioPhoto">
           <img src={studioImage} alt={t.about.imageAlt} loading="lazy" data-parallax />
+        </div>
+      </section>
+
+      <section className="sec" data-band aria-labelledby="how-title">
+        <div className="bo__how container">
+          <h2 className="bo__h2" id="how-title" data-reveal>
+            {t.values.title}
+          </h2>
+          <ul className="bo__values">
+            {t.values.items.map((value, i) => (
+              <li className="bo__value" key={value.title}>
+                <Glyph name={value.glyph} size={168} strokeWidth={2} flush draw boil delay={i * 0.25} />
+                <h3 className="bo__valueTitle">{value.title}</h3>
+                <p className="bo__valueBody">{value.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

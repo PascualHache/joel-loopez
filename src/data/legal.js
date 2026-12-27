@@ -3,7 +3,7 @@
  * the site, in English and Spanish. Keep both in step: a change in one goes in
  * the other. Bracketed values are still to be filled in by the owner.
  */
-import { contact } from './site'
+import { contact, contactFormKey } from './site'
 
 const owner = {
   name: 'Joel López Esteves',
@@ -13,6 +13,7 @@ const owner = {
 }
 
 const updated = { en: '2 November 2026', es: '2 de noviembre de 2026' }
+const privacyUpdated = { en: '27 December 2026', es: '27 de diciembre de 2026' }
 
 const legalNoticeEn = {
   title: 'Legal notice.',
@@ -83,7 +84,7 @@ const legalNoticeEn = {
 
 const privacyPolicyEn = {
   title: 'Privacy policy.',
-  updated: updated.en,
+  updated: privacyUpdated.en,
   sections: [
     {
       heading: 'Who is responsible for your data',
@@ -94,10 +95,10 @@ const privacyPolicyEn = {
     {
       heading: 'What data is collected, and why',
       body: [
-        'This website has no forms, no user accounts and no analytics. Personal data is only processed in these cases:',
+        'This website has no user accounts and no analytics. Personal data is only processed in these cases:',
         {
           list: [
-            'When you get in touch by email or phone: your name, contact details and whatever you choose to tell me, to answer you and, if you ask for it, to prepare a quote or project. Legal basis: taking steps at your request before a contract, and my legitimate interest in answering enquiries (GDPR, article 6.1.b and 6.1.f).',
+            'When you get in touch through the contact form, by email or by phone: your name, contact details and whatever you choose to tell me, to answer you and, if you ask for it, to prepare a quote or project. Legal basis: taking steps at your request before a contract, and my legitimate interest in answering enquiries (GDPR, article 6.1.b and 6.1.f).',
             'If you become a client: the data needed to carry out the project and to invoice it. Legal basis: performing the contract and meeting tax and accounting obligations (GDPR, article 6.1.b and 6.1.c).',
             'When you visit the website: the hosting provider records technical data such as your IP address, browser and the pages requested, to deliver the website and keep it secure. Legal basis: legitimate interest (GDPR, article 6.1.f).',
           ],
@@ -118,6 +119,7 @@ const privacyPolicyEn = {
         {
           list: [
             'Vercel Inc. — hosts the website.',
+            ...(contactFormKey ? ['Web3Forms — delivers to my email the messages you send through the contact form.'] : []),
             'Google — provides the email service and the Poppins typeface, which your browser downloads from Google’s servers when the page loads.',
             'Vimeo — streams a video only when you choose to play one, with its do-not-track setting enabled.',
           ],
@@ -224,7 +226,7 @@ const legalNoticeEs = {
 
 const privacyPolicyEs = {
   title: 'Política de privacidad.',
-  updated: updated.es,
+  updated: privacyUpdated.es,
   sections: [
     {
       heading: 'Quién es responsable de tus datos',
@@ -235,10 +237,10 @@ const privacyPolicyEs = {
     {
       heading: 'Qué datos se recogen y para qué',
       body: [
-        'Esta web no tiene formularios, cuentas de usuario ni analítica. Solo se tratan datos personales en estos casos:',
+        'Esta web no tiene cuentas de usuario ni analítica. Solo se tratan datos personales en estos casos:',
         {
           list: [
-            'Cuando te pones en contacto por correo o teléfono: tu nombre, tus datos de contacto y lo que decidas contarme, para responderte y, si lo pides, preparar un presupuesto o un proyecto. Base jurídica: la aplicación de medidas precontractuales a petición tuya y mi interés legítimo en atender consultas (RGPD, artículo 6.1.b y 6.1.f).',
+            'Cuando te pones en contacto por el formulario, por correo o por teléfono: tu nombre, tus datos de contacto y lo que decidas contarme, para responderte y, si lo pides, preparar un presupuesto o un proyecto. Base jurídica: la aplicación de medidas precontractuales a petición tuya y mi interés legítimo en atender consultas (RGPD, artículo 6.1.b y 6.1.f).',
             'Si te conviertes en cliente: los datos necesarios para realizar el proyecto y facturarlo. Base jurídica: la ejecución del contrato y el cumplimiento de las obligaciones fiscales y contables (RGPD, artículo 6.1.b y 6.1.c).',
             'Cuando visitas la web: el proveedor de alojamiento registra datos técnicos como tu dirección IP, tu navegador y las páginas solicitadas, para servir la web y mantenerla segura. Base jurídica: interés legítimo (RGPD, artículo 6.1.f).',
           ],
@@ -259,6 +261,7 @@ const privacyPolicyEs = {
         {
           list: [
             'Vercel Inc.: aloja la web.',
+            ...(contactFormKey ? ['Web3Forms: me hace llegar por correo los mensajes que envías con el formulario de contacto.'] : []),
             'Google: presta el servicio de correo y la tipografía Poppins, que tu navegador descarga de los servidores de Google al cargar la página.',
             'Vimeo: reproduce un vídeo solo cuando decides verlo, con la opción de no rastreo activada.',
           ],
