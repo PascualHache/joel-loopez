@@ -2,17 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { music } from '../data/music'
 import { useLang } from '../lib/i18n'
 import { PlayIcon } from './Icons'
-import { Photo } from './Photo'
+import './Photo.css'
 import './Works.css'
 
 const playerSrc = (work) =>
-  `https://player.vimeo.com/video/${work.id}?h=${work.hash}&autoplay=1&title=0&byline=0&portrait=0&dnt=1`
+  `https://player.vimeo.com/video/${work.id}?${work.hash ? `h=${work.hash}&` : ''}autoplay=1&title=0&byline=0&portrait=0&dnt=1`
+const pageHref = (work) => ['https://vimeo.com', work.id, work.hash].filter(Boolean).join('/')
 
-/** Works to watch: a cover each, playing in a dialog. The covers are our own files: nothing loads from Vimeo until one is opened. */
+/** Works to watch: a cover each, playing in a dialog. The covers come from Sanity: nothing loads from Vimeo until one is opened. */
 export function Works({ items }) {
   const lang = useLang()
   const t = music[lang]
-  const metaOf = (work) => work.meta?.[lang] ?? work.meta
+  const metaOf = (work) => work.meta?.[lang]
   const [active, setActive] = useState(null)
   const dialog = useRef(null)
 
@@ -35,7 +36,16 @@ export function Works({ items }) {
             aria-label={[`${t.play} ${work.title}`, metaOf(work)].filter(Boolean).join(', ')}
           >
             <span className="wk__poster">
-              <Photo name={work.poster} widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 400px" alt="" loading="lazy" />
+              <img
+                className="photo"
+                src={work.poster.src}
+                srcSet={work.poster.srcSet}
+                sizes="(max-width: 760px) 100vw, 400px"
+                width="1280"
+                height="720"
+                alt=""
+                loading="lazy"
+              />
               <span className="wk__videoPlay" aria-hidden="true">
                 <PlayIcon size={18} />
               </span>
@@ -90,7 +100,7 @@ export function Works({ items }) {
             </div>
             <a
               className="wk__vimeoLink"
-              href={`https://vimeo.com/${active.id}`}
+              href={pageHref(active)}
               target="_blank"
               rel="noreferrer"
             >

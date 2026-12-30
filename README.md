@@ -38,8 +38,10 @@ module in `src/data/` exports `{ en, es }`; components read theirs with
 `src/data/meta.js`. A new page needs its route in `App.jsx`, both rewrites in
 `vercel.json` and both URLs in `public/sitemap.xml`.
 
-The music packs come from Sanity in English; their Spanish descriptions are in
-`packDescEs` (`src/data/licensing.js`), and a text missing there shows in English.
+What comes from Sanity has a field per language, and Spanish left empty shows in
+English. The music packs are the exception: they are in English only, their
+Spanish descriptions are in `packDescEs` (`src/data/licensing.js`), and a text
+missing there shows in English.
 
 ## Glyphs and motion
 
@@ -64,7 +66,15 @@ the beat, and never writes to it.
 
 Some content is edited by the client in Sanity Studio
 ([`studio-joel-loopez/`](studio-joel-loopez/), `npm run dev` there, on
-http://localhost:3333). So far: the music packs on /music.
+http://localhost:3333). So far, all on /music:
+
+- **Música hecha para ti** (`work`): the videos, and which three the home shows
+- **Licencias** (`library`): the music libraries
+- **Music packs** (`musicPack`)
+- **Packs de sonidos** (`soundPack`)
+
+Headings, the brands line, the licensing steps and the bundle are still in
+`src/data/`.
 
 `npm run dev` and `npm run build` first run
 [`scripts/sync-sanity.js`](scripts/sync-sanity.js), which copies that content
@@ -163,9 +173,8 @@ assets in `public/assets/` and reference them as `/assets/…`. The
 photos of the studio and of Ecstatic Dance are cropped, two-width WebP files in
 `public/assets/studio/` and `public/assets/ecstatic/`, shown with
 `src/components/Photo.jsx`. The covers
-of the work videos (`public/assets/work/`, 640 and 1280px wide) are each video's
-cover on Vimeo, saved here so that nothing loads from Vimeo until someone
-presses play.
+of the work videos are uploaded to Sanity and served from its CDN, so nothing
+loads from Vimeo until someone presses play.
 
 ## Deploying to Vercel
 

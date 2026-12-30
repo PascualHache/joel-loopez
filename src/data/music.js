@@ -1,4 +1,6 @@
 /** The /music subview, in the order of its tagline: music made for you, then the three ways to get it ready to use. */
+import worksJson from './sanity/works.json'
+
 export const brands = ['Netflix', 'PokerStars', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
 export const vimeoProfile = 'https://vimeo.com/joelloopez'
 
@@ -42,18 +44,12 @@ export const music = {
 }
 
 /**
- * `hash` is Vimeo's privacy hash, needed by the
- * player. `meta` is a title or `{ en, es }`.
- * `poster` is the video's cover on Vimeo, saved in public/assets/work/, and `length` its running time.
+ * Edited by the client in Sanity Studio; see scripts/sync-sanity.js. `hash` is
+ * Vimeo's privacy key, needed by the player when the video has one, and `meta`
+ * an optional line under the title.
  */
-export const works = [
-  { title: 'Netflix', poster: 'work/netflix', length: '3:13', meta: 'Grayskull', id: '262947557', hash: '9c8ac14fb1' },
-  { title: 'Rip Curl', poster: 'work/rip-curl', length: '0:48', meta: { en: 'Men’s Anti-Series, Autumn 2017', es: 'Men’s Anti-Series, otoño de 2017' }, id: '253794767', hash: '40c2b8dc47' },
-  { title: 'Domino’s', poster: 'work/dominos', length: '0:20', meta: { en: 'Original soundtrack', es: 'Banda sonora original' }, id: '447069300', hash: 'f324758a32' },
-  { title: 'Cepsa', poster: 'work/cepsa', length: '0:51', meta: 'Todo en casa', id: '403373432', hash: '41f85f7858' },
-  { title: 'Nestea', poster: 'work/nestea', length: '0:20', meta: 'Refresca cuerpo y mente', id: '869078352', hash: '07bb27dc30' },
-  { title: 'ESLAND', poster: 'work/esland', length: '3:12', meta: 'Light Balance Show, 2024', id: '929479509', hash: 'af6e4b86fe' },
-]
+export const works = worksJson
 
-/** The three the home shows. */
-export const featuredWorks = works.filter((work) => ['Netflix', 'Rip Curl', 'ESLAND'].includes(work.title))
+/** The home shows three: the ones marked in Sanity, or the first ones if none is. */
+const featured = works.filter((work) => work.featured)
+export const featuredWorks = (featured.length ? featured : works).slice(0, 3)
