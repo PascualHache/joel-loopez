@@ -1,6 +1,43 @@
 /* /the-studio — shares the music page's buttons and services block. */
 
 /* --- Photos --- */
+/*
+ * The room and the forest side by side. A 3:2 photo twice as wide as a 3:4 one
+ * is just as tall; the narrow one stretches to take up the gap between them.
+ */
+.st__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+}
+
+/* Frames: the photo moves inside them as they open (see lib/motion.js). */
+.st__pair > * {
+  position: relative;
+  overflow: hidden;
+}
+
+.st__pair .photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.st__pairForest {
+  aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 760px) {
+  .st__pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .st__pairRoom {
+    aspect-ratio: 4 / 5;
+  }
+}
+
 .st__roomPhoto {
   flex: 7 1 420px;
   min-width: 0;

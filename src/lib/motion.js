@@ -24,6 +24,7 @@ new ResizeObserver(() => {
  *   data-reveal            the block rises in
  *   data-reveal="lines"    each `.line` inside rises from behind its own edge
  *   data-reveal="group"    the children rise one after another
+ *   data-reveal="photos"   each child, a frame with one photo, opens from its foot as the photo settles
  *   data-delay             seconds a `lines` block waits before it moves
  *   data-parallax          the block drifts slowly inside its cropped parent
  */
@@ -42,6 +43,19 @@ export function useReveals(scope, key) {
               delay: Number(el.dataset.delay) || 0,
               clearProps: 'transform',
               scrollTrigger,
+            })
+            return
+          }
+          if (el.dataset.reveal === 'photos') {
+            ;[...el.children].forEach((frame, i) => {
+              const img = frame.querySelector('img')
+              const open = gsap
+                .timeline({ paused: true, delay: i * 0.18 })
+                .from(frame, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }, 0)
+                .from(img, { scale: 1.25, duration: 1.8, ease: 'expo.out', clearProps: 'transform' }, 0)
+              // It waits for the photo, or it would open on an empty frame.
+              const play = () => img.decode().catch(() => {}).then(() => open.play())
+              ScrollTrigger.create({ trigger: frame, start: 'top 88%', once: true, onEnter: play })
             })
             return
           }
