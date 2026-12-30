@@ -770,12 +770,33 @@ a.bo__path:hover {
   font-size: var(--text-xs);
 }
 
+.bo__contactSigned,
 .bo__contactLinks {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-5);
 }
 
+.bo__contactSigned {
+  row-gap: var(--space-3);
+}
+
+.bo__madeBy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+/* The maker's logo, cut out of the text colour so it follows the footer. */
+.bo__madeByMark {
+  width: 28px;
+  aspect-ratio: 1866 / 1210;
+  background: currentColor;
+  -webkit-mask: url('/assets/brands/object-object.svg') center / contain no-repeat;
+  mask: url('/assets/brands/object-object.svg') center / contain no-repeat;
+}
+
+.bo__madeBy:hover,
 .bo__contactLinks a:hover {
   color: var(--on-accent);
   opacity: 0.75;
