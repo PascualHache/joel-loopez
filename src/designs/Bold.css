@@ -38,9 +38,10 @@
 }
 
 /*
- * The logo's rings are the same red as this band, so on it they go white. With
- * the pointer or the keyboard anywhere in the bar it turns noche, opening from
- * the lower right O, and the rings get their red back.
+ * The logo's rings are the same red as this band, so on it they go white. On
+ * the home, with the pointer or the keyboard anywhere in the bar it turns
+ * noche, opening from the lower right O, and the rings get their red back. On
+ * the subviews the bar stays red.
  */
 .bo__logo {
   flex: none;
@@ -52,7 +53,7 @@
 }
 
 /* As wide as the band, which clips it. The circle's centre is that O's: the logo is 120px wide. */
-.bo__header::before {
+.bo__top--home .bo__header::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -62,31 +63,31 @@
   transition: clip-path 700ms cubic-bezier(0.6, 0, 0.3, 1);
 }
 
-.bo__header:has(> :focus-visible, > .bo__nav :focus-visible)::before {
+.bo__top--home .bo__header:has(> :focus-visible, > .bo__nav :focus-visible)::before {
   clip-path: circle(100vw at calc(100vw + 52px) calc(50% + 13px));
 }
 
-.bo__header:has(> :focus-visible, > .bo__nav :focus-visible) > .bo__logo .logo__ring,
+.bo__top--home .bo__header:has(> :focus-visible, > .bo__nav :focus-visible) > .bo__logo .logo__ring,
 .bo__menu .logo__ring {
   stroke: var(--rojo-loopez);
 }
 
 @media (hover: hover) {
-  .bo__header:hover::before {
+  .bo__top--home .bo__header:hover::before {
     clip-path: circle(100vw at calc(100vw + 52px) calc(50% + 13px));
   }
 
-  .bo__header:hover > .bo__logo .logo__ring {
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring {
     stroke: var(--rojo-loopez);
     animation: bo-ring 420ms ease-in-out;
   }
 
   /* The three O's sound one after another. */
-  .bo__header:hover > .bo__logo .logo__ring:nth-of-type(2) {
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring:nth-of-type(2) {
     animation-delay: 110ms;
   }
 
-  .bo__header:hover > .bo__logo .logo__ring:nth-of-type(3) {
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring:nth-of-type(3) {
     animation-delay: 220ms;
   }
 }

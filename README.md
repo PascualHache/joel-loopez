@@ -52,7 +52,8 @@ and in between each idea has its glyph, drawn as you reach it. Motion uses GSAP
 a glyph and keeps its line alive. With reduced motion, everything is simply there.
 
 The logo's O's are the same red as the bands, so on them they go white, and get
-their red back where there is noche: the bar on hover, and the phone menu. The
+their red back where there is noche: the home's bar on hover (on the subviews it
+stays red), and the phone menu. The
 first time someone lands on the home, it opens in noche and the red is born from
 one of the O's (`useIntro`); to see it again, delete `introSeen` from
 sessionStorage and reload.
