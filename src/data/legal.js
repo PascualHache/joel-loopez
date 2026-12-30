@@ -54,7 +54,7 @@ const legalNoticeEn = {
       body: [
         `The music, recordings, videos, texts, photographs, logo and design of this website belong to ${owner.name} or are used with the permission of their owners. Reproducing, distributing, publicly communicating or transforming them, in whole or in part, without written permission is not allowed, except where the law allows it.`,
         'Playing or watching the work shown here does not grant any licence to use it. Tracks and sound packs are licensed only through the platform where they are bought, under that platform’s licence terms or the licence included with each pack.',
-        'Client names and logos — such as Netflix, Domino’s, Rip Curl, Cepsa, Nestea, CANADA and ESLAND — are trademarks of their respective owners. They appear only to identify past work and do not imply endorsement.',
+        'Client names and logos — such as Netflix, PokerStars, Domino’s, Rip Curl, Cepsa, Nestea, CANADA and ESLAND — are trademarks of their respective owners. They appear only to identify past work and do not imply endorsement.',
       ],
     },
     {
@@ -198,7 +198,7 @@ const legalNoticeEs = {
       body: [
         `La música, las grabaciones, los vídeos, los textos, las fotografías, el logotipo y el diseño de esta web pertenecen a ${owner.name} o se usan con permiso de sus titulares. No se permite reproducirlos, distribuirlos, comunicarlos públicamente ni transformarlos, en todo o en parte, sin permiso por escrito, salvo en los casos que permita la ley.`,
         'Reproducir o ver los trabajos que se muestran aquí no concede ninguna licencia para usarlos. Los temas y los packs de sonido se licencian únicamente a través de la plataforma donde se compran, según las condiciones de licencia de esa plataforma o la licencia incluida en cada pack.',
-        'Los nombres y logotipos de clientes, como Netflix, Domino’s, Rip Curl, Cepsa, Nestea, CANADA y ESLAND, son marcas de sus respectivos titulares. Aparecen solo para identificar trabajos anteriores y no implican su respaldo.',
+        'Los nombres y logotipos de clientes, como Netflix, PokerStars, Domino’s, Rip Curl, Cepsa, Nestea, CANADA y ESLAND, son marcas de sus respectivos titulares. Aparecen solo para identificar trabajos anteriores y no implican su respaldo.',
       ],
     },
     {

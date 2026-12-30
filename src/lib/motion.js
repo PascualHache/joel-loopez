@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
@@ -23,6 +24,7 @@ new ResizeObserver(() => {
  *   data-reveal            the block rises in
  *   data-reveal="lines"    each `.line` inside rises from behind its own edge
  *   data-reveal="group"    the children rise one after another
+ *   data-delay             seconds a `lines` block waits before it moves
  *   data-parallax          the block drifts slowly inside its cropped parent
  */
 export function useReveals(scope, key) {
@@ -33,10 +35,11 @@ export function useReveals(scope, key) {
           const scrollTrigger = { trigger: el, start: 'top 88%', once: true }
           if (el.dataset.reveal === 'lines') {
             gsap.from(el.querySelectorAll('.line > span'), {
-              yPercent: 112,
+              yPercent: 135, // past the line's padding, or the tallest letters peek out while it waits
               duration: 1.1,
               ease: 'expo.out',
               stagger: 0.1,
+              delay: Number(el.dataset.delay) || 0,
               clearProps: 'transform',
               scrollTrigger,
             })
@@ -69,6 +72,61 @@ export function useReveals(scope, key) {
     },
     { scope, dependencies: [key], revertOnUpdate: true },
   )
+}
+
+const INTRO_SEEN = 'introSeen'
+
+/** Once per visit, and only for someone who lands on the top of the page. */
+function wantsIntro() {
+  if (window.location.hash || !window.matchMedia(MOTION_OK).matches) return false
+  try {
+    return !sessionStorage.getItem(INTRO_SEEN)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The home's entrance: the top starts in noche with only the logo lit, its O's
+ * sound one after another, and the red opens from behind the logo's label
+ * until it fills the hero. `[data-intro="flood"]` is the red, and
+ * `[data-intro="after"]` what appears on it. Returns whether it plays.
+ */
+export function useIntro(scope) {
+  const [plays] = useState(wantsIntro)
+
+  useGSAP(
+    () => {
+      if (!plays) return
+      sessionStorage.setItem(INTRO_SEEN, 'true')
+
+      const top = scope.current
+      const flood = top.querySelector('[data-intro="flood"]')
+      const rings = [...top.querySelector('.logo').querySelectorAll('.logo__ring')]
+      const box = flood.getBoundingClientRect()
+      const ring = rings.at(-1).getBoundingClientRect()
+      const x = ring.x + ring.width / 2 - box.x
+      const y = ring.y + ring.height / 2 - box.y
+      const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y))
+      const circle = (r) => `circle(${r}px at ${x}px ${y}px)`
+
+      gsap
+        .timeline()
+        .set(top, { backgroundColor: 'var(--noche)' })
+        .to(rings, { attr: { r: 74 }, duration: 0.21, ease: 'sine.inOut', stagger: 0.13, repeat: 1, yoyo: true }, 0.15)
+        .fromTo(
+          flood,
+          { clipPath: circle(0) },
+          { clipPath: circle(Math.ceil(reach)), duration: 1.3, ease: 'power2.inOut', clearProps: 'clipPath' },
+          0.6,
+        )
+        .set(top, { clearProps: 'backgroundColor' })
+        .from('[data-intro="after"]', { opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' }, 1.4)
+    },
+    { scope, dependencies: [] },
+  )
+
+  return plays
 }
 
 /**

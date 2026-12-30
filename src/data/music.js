@@ -1,5 +1,5 @@
 /** The /music subview, in the order of its tagline: music made for you, then the three ways to get it ready to use. */
-export const brands = ['Netflix', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
+export const brands = ['Netflix', 'PokerStars', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
 export const vimeoProfile = 'https://vimeo.com/joelloopez'
 
 export const music = {

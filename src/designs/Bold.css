@@ -13,6 +13,13 @@
   overflow: hidden;
 }
 
+/* The home's red with its loop. On the first visit it opens from the logo (`useIntro`). */
+.bo__topFlood {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-red);
+}
+
 .bo__topLoop {
   position: absolute;
   top: 50%;
@@ -29,9 +36,44 @@
   padding-top: var(--head-pad);
 }
 
-/* The logo's rings are the same red as this band: flatten the mark to white. */
-.bo__header .logo {
-  filter: brightness(0) invert(1);
+/*
+ * The logo's rings are the same red as this band, so the mark sits on a noche
+ * label that hangs from the top edge. The label is a pseudo-element: it bleeds
+ * into the paddings and the logo stays on the page's left line.
+ */
+.bo__logo {
+  position: relative;
+  z-index: 0;
+  flex: none;
+}
+
+.bo__logo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--head-pad)) calc(-1 * var(--space-5));
+  background: var(--noche);
+}
+
+/* The three O's sound one after another. */
+@media (hover: hover) {
+  .bo__logo:hover .logo__ring {
+    animation: bo-ring 420ms ease-in-out;
+  }
+
+  .bo__logo:hover .logo__ring:nth-of-type(2) {
+    animation-delay: 110ms;
+  }
+
+  .bo__logo:hover .logo__ring:nth-of-type(3) {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes bo-ring {
+  45% {
+    r: 74px;
+  }
 }
 
 .bo__header {
