@@ -49,9 +49,10 @@ and in between each idea has its glyph, drawn as you reach it. Motion uses GSAP
 `data-reveal` (`lines`, `group`) and `data-parallax`; `<Glyph draw boil>` draws
 a glyph and keeps its line alive. With reduced motion, everything is simply there.
 
-The logo's O's are the same red as the bands, so in the header it sits on a noche
-label (`.bo__logo`). The first time someone lands on the home, the red opens from
-behind that label (`useIntro`); to see it again, delete `introSeen` from
+The logo's O's are the same red as the bands, so on them they go white, and get
+their red back where there is noche: the bar on hover, and the phone menu. The
+first time someone lands on the home, it opens in noche and the red is born from
+one of the O's (`useIntro`); to see it again, delete `introSeen` from
 sessionStorage and reload.
 
 The Ecstatic Dance floor (`src/designs/DanceFloor.jsx`) is a canvas in the same

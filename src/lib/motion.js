@@ -88,8 +88,8 @@ function wantsIntro() {
 
 /**
  * The home's entrance: the top starts in noche with only the logo lit, its O's
- * sound one after another, and the red opens from behind the logo's label
- * until it fills the hero. `[data-intro="flood"]` is the red, and
+ * sound one after another, and the red is born from one of them and fills the
+ * hero, the rings turning white as it passes. `[data-intro="flood"]` is the red, and
  * `[data-intro="after"]` what appears on it. Returns whether it plays.
  */
 export function useIntro(scope) {
@@ -113,6 +113,7 @@ export function useIntro(scope) {
       gsap
         .timeline()
         .set(top, { backgroundColor: 'var(--noche)' })
+        .set(rings, { stroke: 'var(--rojo-loopez)', transition: 'none' })
         .to(rings, { attr: { r: 74 }, duration: 0.21, ease: 'sine.inOut', stagger: 0.13, repeat: 1, yoyo: true }, 0.15)
         .fromTo(
           flood,
@@ -121,6 +122,7 @@ export function useIntro(scope) {
           0.6,
         )
         .set(top, { clearProps: 'backgroundColor' })
+        .to(rings, { stroke: '#fff', duration: 0.25, stagger: { each: 0.05, from: 'end' }, clearProps: 'stroke,transition' }, 0.72)
         .from('[data-intro="after"]', { opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' }, 1.4)
     },
     { scope, dependencies: [] },
