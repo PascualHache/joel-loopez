@@ -1,10 +1,24 @@
 import { studio } from '../data/studio'
 import { Glyph } from '../components/Glyph'
-import { Plate } from '../components/Plate'
 import { useCopy } from '../lib/i18n'
 import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import './BoldMusic.css'
 import './BoldStudio.css'
+
+/** A photo from public/assets/studio/, saved at two widths. */
+function Photo({ name, widths: [small, large], sizes, alt, className, ...props }) {
+  const src = (width) => `/assets/studio/${name}-${width}.webp`
+  return (
+    <img
+      className={`st__img ${className}`}
+      src={src(large)}
+      srcSet={`${src(small)} ${small}w, ${src(large)} ${large}w`}
+      sizes={sizes}
+      alt={alt}
+      {...props}
+    />
+  )
+}
 
 /** Subview: the studio in La Floresta, home to production for artists and mentorship. */
 export function BoldStudio() {
@@ -35,7 +49,7 @@ export function BoldStudio() {
   return (
     <BoldSubpage hero={hero}>
       <div className="st__wideWrap">
-        <Plate drawing="forest" className="st__wide" />
+        <Photo name="exterior" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.exterior} className="st__wide" />
       </div>
 
       <section className="sec" aria-labelledby="st-space">
@@ -60,7 +74,7 @@ export function BoldStudio() {
             {t.room.title}
           </h2>
           <div className="st__roomGrid">
-            <Plate drawing="wall" className="st__tall" />
+            <Photo name="instruments" widths={[640, 1280]} sizes="(max-width: 860px) 100vw, 720px" alt={t.photos.instruments} className="st__tall" loading="lazy" />
             <div className="st__roomText">
               <p className="st__roomLead">{t.room.lead}</p>
               <ul className="st__gear" data-reveal="group">
@@ -77,7 +91,7 @@ export function BoldStudio() {
       </section>
 
       <div className="st__photo container">
-        <Plate drawing="listen" className="st__wide" />
+        <Photo name="window" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.window} className="st__wide st__window" loading="lazy" />
       </div>
 
       <section className="sec" aria-labelledby="st-offers">

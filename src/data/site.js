@@ -6,10 +6,10 @@ export const contact = {
 
 /**
  * Web3Forms access key: where the contact form's messages are emailed. It is
- * public by design, so it can live here. Pending from Joel (web3forms.com,
- * with the address above). While it is empty the form opens the visitor's mail app.
+ * public by design, so it can live here. If it is ever emptied, the form opens
+ * the visitor's mail app instead.
  */
-export const contactFormKey = ''
+export const contactFormKey = '813c6b87-6f8a-4203-8069-0e26fcbcedf8'
 
 /** `topics` in the order they are listed; links pick one with `data-topic`. */
 export const contactForm = {

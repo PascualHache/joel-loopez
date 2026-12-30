@@ -1,19 +1,21 @@
 /**
  * Legal Notice (LSSI-CE, art. 10) and Privacy Policy (GDPR and LOPDGDD) for
  * the site, in English and Spanish. Keep both in step: a change in one goes in
- * the other. Bracketed values are still to be filled in by the owner.
+ * the other.
  */
 import { contact, contactFormKey } from './site'
 
 const owner = {
   name: 'Joel López Esteves',
   trade: 'Joel Loopez',
-  taxId: '[NIF]',
-  address: { en: '[Postal address], Barcelona, Spain', es: '[Dirección postal], Barcelona, España' },
+  taxId: '43203837Q',
+  address: {
+    en: 'Carrer Tossa, 8, 08750 Molins de Rei, Barcelona, Spain',
+    es: 'Carrer Tossa, 8, 08750 Molins de Rei, Barcelona, España',
+  },
 }
 
-const updated = { en: '2 November 2026', es: '2 de noviembre de 2026' }
-const privacyUpdated = { en: '27 December 2026', es: '27 de diciembre de 2026' }
+const updated = { en: '30 December 2026', es: '30 de diciembre de 2026' }
 
 const legalNoticeEn = {
   title: 'Legal notice.',
@@ -58,7 +60,7 @@ const legalNoticeEn = {
     {
       heading: 'Third-party platforms and links',
       body: [
-        'This website links to third-party sites, including itch.io, music libraries such as AudioJungle, Envato Elements, Pond5, Motion Array, Fab and the Unity Asset Store, Vimeo, Linktree and social networks. Each one is governed by its own terms and privacy policy. Joel Loopez does not control those sites and is not responsible for their content, availability or the purchases made on them.',
+        'This website links to third-party sites, including itch.io, music libraries such as AudioJungle, Envato Elements, Pond5, Motion Array, Fab and the Unity Asset Store, Vimeo, Linktree, MailerLite and social networks. Each one is governed by its own terms and privacy policy. Joel Loopez does not control those sites and is not responsible for their content, availability or the purchases made on them.',
       ],
     },
     {
@@ -84,7 +86,7 @@ const legalNoticeEn = {
 
 const privacyPolicyEn = {
   title: 'Privacy policy.',
-  updated: privacyUpdated.en,
+  updated: updated.en,
   sections: [
     {
       heading: 'Who is responsible for your data',
@@ -99,6 +101,7 @@ const privacyPolicyEn = {
         {
           list: [
             'When you get in touch through the contact form, by email or by phone: your name, contact details and whatever you choose to tell me, to answer you and, if you ask for it, to prepare a quote or project. Legal basis: taking steps at your request before a contract, and my legitimate interest in answering enquiries (GDPR, article 6.1.b and 6.1.f).',
+            'When you subscribe to the newsletter: your email address and anything else you enter in its form, to send you the dates and details of upcoming ecstatic dance sessions. Legal basis: your consent (GDPR, article 6.1.a), which you can withdraw at any time by unsubscribing or by writing to me.',
             'If you become a client: the data needed to carry out the project and to invoice it. Legal basis: performing the contract and meeting tax and accounting obligations (GDPR, article 6.1.b and 6.1.c).',
             'When you visit the website: the hosting provider records technical data such as your IP address, browser and the pages requested, to deliver the website and keep it secure. Legal basis: legitimate interest (GDPR, article 6.1.f).',
           ],
@@ -109,7 +112,7 @@ const privacyPolicyEn = {
     {
       heading: 'How long it is kept',
       body: [
-        'Enquiries that do not lead to a project are deleted within one year. Client data is kept for as long as the working relationship lasts and afterwards for the periods required by law — four years under Spanish tax law and six years under the Commercial Code for invoices and accounting records. Technical logs are kept by the hosting provider for its own short retention period.',
+        'Enquiries that do not lead to a project are deleted within one year. Newsletter data is kept until you unsubscribe. Client data is kept for as long as the working relationship lasts and afterwards for the periods required by law — four years under Spanish tax law and six years under the Commercial Code for invoices and accounting records. Technical logs are kept by the hosting provider for its own short retention period.',
       ],
     },
     {
@@ -121,6 +124,7 @@ const privacyPolicyEn = {
             'Vercel Inc. — hosts the website.',
             ...(contactFormKey ? ['Web3Forms — delivers to my email the messages you send through the contact form.'] : []),
             'Google — provides the email service and the Poppins typeface, which your browser downloads from Google’s servers when the page loads.',
+            'MailerLite — hosts the newsletter sign-up form, keeps the list of subscribers and sends the emails.',
             'Vimeo — streams a video only when you choose to play one, with its do-not-track setting enabled.',
           ],
         },
@@ -200,7 +204,7 @@ const legalNoticeEs = {
     {
       heading: 'Plataformas y enlaces de terceros',
       body: [
-        'Esta web enlaza a sitios de terceros, entre ellos itch.io, librerías de música como AudioJungle, Envato Elements, Pond5, Motion Array, Fab y la Unity Asset Store, Vimeo, Linktree y redes sociales. Cada uno se rige por sus propias condiciones y su propia política de privacidad. Joel Loopez no controla esos sitios y no responde de su contenido, de su disponibilidad ni de las compras que se hagan en ellos.',
+        'Esta web enlaza a sitios de terceros, entre ellos itch.io, librerías de música como AudioJungle, Envato Elements, Pond5, Motion Array, Fab y la Unity Asset Store, Vimeo, Linktree, MailerLite y redes sociales. Cada uno se rige por sus propias condiciones y su propia política de privacidad. Joel Loopez no controla esos sitios y no responde de su contenido, de su disponibilidad ni de las compras que se hagan en ellos.',
       ],
     },
     {
@@ -226,7 +230,7 @@ const legalNoticeEs = {
 
 const privacyPolicyEs = {
   title: 'Política de privacidad.',
-  updated: privacyUpdated.es,
+  updated: updated.es,
   sections: [
     {
       heading: 'Quién es responsable de tus datos',
@@ -241,6 +245,7 @@ const privacyPolicyEs = {
         {
           list: [
             'Cuando te pones en contacto por el formulario, por correo o por teléfono: tu nombre, tus datos de contacto y lo que decidas contarme, para responderte y, si lo pides, preparar un presupuesto o un proyecto. Base jurídica: la aplicación de medidas precontractuales a petición tuya y mi interés legítimo en atender consultas (RGPD, artículo 6.1.b y 6.1.f).',
+            'Cuando te suscribes a la newsletter: tu correo electrónico y los demás datos que pongas en su formulario, para enviarte las fechas y la información de las próximas sesiones de ecstatic dance. Base jurídica: tu consentimiento (RGPD, artículo 6.1.a), que puedes retirar en cualquier momento dándote de baja o escribiéndome.',
             'Si te conviertes en cliente: los datos necesarios para realizar el proyecto y facturarlo. Base jurídica: la ejecución del contrato y el cumplimiento de las obligaciones fiscales y contables (RGPD, artículo 6.1.b y 6.1.c).',
             'Cuando visitas la web: el proveedor de alojamiento registra datos técnicos como tu dirección IP, tu navegador y las páginas solicitadas, para servir la web y mantenerla segura. Base jurídica: interés legítimo (RGPD, artículo 6.1.f).',
           ],
@@ -251,7 +256,7 @@ const privacyPolicyEs = {
     {
       heading: 'Cuánto tiempo se conservan',
       body: [
-        'Las consultas que no terminan en un proyecto se borran en el plazo de un año. Los datos de clientes se conservan mientras dure la relación y, después, durante los plazos que exige la ley: cuatro años según la normativa tributaria española y seis años según el Código de Comercio para las facturas y los registros contables. El proveedor de alojamiento conserva los registros técnicos durante su propio plazo, que es breve.',
+        'Las consultas que no terminan en un proyecto se borran en el plazo de un año. Los datos de la newsletter se conservan hasta que te des de baja. Los datos de clientes se conservan mientras dure la relación y, después, durante los plazos que exige la ley: cuatro años según la normativa tributaria española y seis años según el Código de Comercio para las facturas y los registros contables. El proveedor de alojamiento conserva los registros técnicos durante su propio plazo, que es breve.',
       ],
     },
     {
@@ -263,6 +268,7 @@ const privacyPolicyEs = {
             'Vercel Inc.: aloja la web.',
             ...(contactFormKey ? ['Web3Forms: me hace llegar por correo los mensajes que envías con el formulario de contacto.'] : []),
             'Google: presta el servicio de correo y la tipografía Poppins, que tu navegador descarga de los servidores de Google al cargar la página.',
+            'MailerLite: aloja el formulario de la newsletter, guarda la lista de suscriptores y envía los correos.',
             'Vimeo: reproduce un vídeo solo cuando decides verlo, con la opción de no rastreo activada.',
           ],
         },

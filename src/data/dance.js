@@ -15,10 +15,10 @@ export const zones = [
 /** Beats per minute; the labels are in each language's `tempos`. */
 export const tempos = [84, 104, 122]
 
-export const signupHref = 'https://linktr.ee/JoelLoopez'
+/** Joel lists each date here, with its sign-up form. */
+export const eventsHref = 'https://linktr.ee/JoelLoopez'
 
-/** Pending from Joel. While it is empty the button shows as "coming soon"; paste the link and it works. */
-export const newsletterHref = ''
+export const newsletterHref = 'https://preview.mailerlite.io/forms/1834242/208188087829792426/share'
 
 export const dance = {
   en: {
@@ -31,14 +31,13 @@ export const dance = {
       'There are no steps to learn here: the music comes in through the body. Touch a part and listen. The more energy you bring, the more people join you.',
     bringLabel: 'Bring',
     bring: ['Comfy clothes', 'Water', 'A change'],
-    signup: 'Sign up',
+    events: 'Upcoming events',
     hearNext: 'Hear about the next one',
     next: 'Ecstatic Dance with DJ Joel Loopez · next date to be announced',
     newsletter: {
       title: 'Want to hear about the next Ecstatic Dance?',
       body: 'Subscribe to the newsletter and I’ll let you know the date and place of the next one.',
       cta: 'Subscribe to the newsletter',
-      soon: 'Coming very soon.',
     },
     agreementsTitle: 'The agreements.',
     agreements: [
@@ -85,14 +84,13 @@ export const dance = {
       'Aquí no hay pasos que aprender: la música entra por el cuerpo. Toca una parte y escucha. Cuanta más energía pongas, más gente se une a bailar contigo.',
     bringLabel: 'Qué traer',
     bring: ['Ropa cómoda', 'Agua', 'Ropa de recambio'],
-    signup: 'Inscripciones',
+    events: 'Próximos eventos',
     hearNext: 'Entérate de la próxima',
     next: 'Ecstatic Dance con DJ Joel Loopez · próxima fecha por anunciar',
     newsletter: {
       title: '¿Quieres enterarte del próximo Ecstatic Dance?',
       body: 'Suscríbete a la newsletter y te aviso de la fecha y el lugar de la próxima sesión.',
       cta: 'Suscríbete a la newsletter',
-      soon: 'Disponible muy pronto.',
     },
     agreementsTitle: 'Los acuerdos.',
     agreements: [
