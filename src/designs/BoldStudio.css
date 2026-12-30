@@ -1,32 +1,9 @@
 /* /the-studio — shares the music page's buttons and services block. */
 
 /* --- Photos --- */
-.st__img {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-  background: var(--surface);
-}
-
-/* Keeps the guitar whole in the wide crop. */
-.st__window {
-  object-position: 60% 90%;
-}
-
-.st__wide {
-  aspect-ratio: 21 / 9;
-}
-
-.st__tall {
+.st__roomPhoto {
   flex: 7 1 420px;
   min-width: 0;
-  aspect-ratio: 4 / 5;
-}
-
-.st__wideWrap {
-  max-width: 1360px;
-  margin-inline: auto;
-  padding-inline: clamp(var(--space-5), 4vw, 2.5rem);
 }
 
 .st__photo {
@@ -161,11 +138,5 @@
 @media (max-width: 860px) {
   .st__offerGrid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .st__wide {
-    aspect-ratio: 4 / 3;
   }
 }

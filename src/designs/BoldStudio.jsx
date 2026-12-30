@@ -1,24 +1,10 @@
 import { studio } from '../data/studio'
 import { Glyph } from '../components/Glyph'
+import { Photo, WidePhoto } from '../components/Photo'
 import { useCopy } from '../lib/i18n'
 import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import './BoldMusic.css'
 import './BoldStudio.css'
-
-/** A photo from public/assets/studio/, saved at two widths. */
-function Photo({ name, widths: [small, large], sizes, alt, className, ...props }) {
-  const src = (width) => `/assets/studio/${name}-${width}.webp`
-  return (
-    <img
-      className={`st__img ${className}`}
-      src={src(large)}
-      srcSet={`${src(small)} ${small}w, ${src(large)} ${large}w`}
-      sizes={sizes}
-      alt={alt}
-      {...props}
-    />
-  )
-}
 
 /** Subview: the studio in La Floresta, home to production for artists and mentorship. */
 export function BoldStudio() {
@@ -48,9 +34,7 @@ export function BoldStudio() {
 
   return (
     <BoldSubpage hero={hero}>
-      <div className="st__wideWrap">
-        <Photo name="exterior" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.exterior} className="st__wide" />
-      </div>
+      <WidePhoto name="studio/exterior" widths={[1000, 2000]} alt={t.photos.exterior} />
 
       <section className="sec" aria-labelledby="st-space">
         <div className="st__space container">
@@ -74,7 +58,7 @@ export function BoldStudio() {
             {t.room.title}
           </h2>
           <div className="st__roomGrid">
-            <Photo name="instruments" widths={[640, 1280]} sizes="(max-width: 860px) 100vw, 720px" alt={t.photos.instruments} className="st__tall" loading="lazy" />
+            <Photo name="studio/instruments" widths={[640, 1280]} sizes="(max-width: 860px) 100vw, 720px" alt={t.photos.instruments} className="photo--tall st__roomPhoto" loading="lazy" />
             <div className="st__roomText">
               <p className="st__roomLead">{t.room.lead}</p>
               <ul className="st__gear" data-reveal="group">
@@ -91,7 +75,7 @@ export function BoldStudio() {
       </section>
 
       <div className="st__photo container">
-        <Photo name="window" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.window} className="st__wide st__window" loading="lazy" />
+        <Photo name="studio/window" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.window} className="photo--wide" loading="lazy" />
       </div>
 
       <section className="sec" aria-labelledby="st-offers">

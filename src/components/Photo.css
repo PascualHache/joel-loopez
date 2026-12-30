@@ -1,0 +1,21 @@
+/* The files are already cropped to these ratios: change both together. */
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.photo--wide {
+  aspect-ratio: 16 / 9;
+}
+
+.photo--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.photo__wideWrap {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-5), 4vw, 2.5rem);
+}

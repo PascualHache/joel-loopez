@@ -154,7 +154,9 @@ and social links in `site.js`, along with the contact form
 `data-topic`, and `contactFormKey` is the Web3Forms key that emails Joel each
 message. Without a key it opens the visitor's mail app instead. Drop real
 assets in `public/assets/` and reference them as `/assets/…`. The
-studio's photos are cropped, two-width WebP files in `public/assets/studio/`. Client logos on the work tiles are one-colour
+photos of the studio and of Ecstatic Dance are cropped, two-width WebP files in
+`public/assets/studio/` and `public/assets/ecstatic/`, shown with
+`src/components/Photo.jsx`. Client logos on the work tiles are one-colour
 SVGs cropped to their ink (`public/assets/brands/*.svg`): the tile paints them in
 its own text colour and evens out their size from `ratio` in `music.js`.
 
