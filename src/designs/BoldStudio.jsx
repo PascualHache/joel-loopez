@@ -35,10 +35,10 @@ export function BoldStudio() {
   return (
     <BoldSubpage hero={hero}>
       <div className="st__pair container" data-reveal="photos">
-        <div className="st__pairRoom">
+        <div className="st__pairTall">
           <Photo name="studio/estudio1" widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 380px" alt={t.photos.mic} />
         </div>
-        <div className="st__pairForest">
+        <div className="st__pairWide">
           <Photo name="studio/ext1" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 760px" alt={t.photos.chair} />
         </div>
       </div>
@@ -81,8 +81,15 @@ export function BoldStudio() {
         </div>
       </section>
 
-      <div className="st__photo container">
-        <Photo name="studio/window" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.window} className="photo--wide" loading="lazy" />
+      <div className="st__photo">
+        <div className="st__pair st__pair--even container" data-reveal="photos">
+          <div className="st__pairWide">
+            <Photo name="studio/window" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.window} loading="lazy" />
+          </div>
+          <div className="st__pairWide">
+            <Photo name="studio/back" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.back} loading="lazy" />
+          </div>
+        </div>
       </div>
 
       <section className="sec" aria-labelledby="st-offers">

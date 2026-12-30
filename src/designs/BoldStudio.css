@@ -2,13 +2,18 @@
 
 /* --- Photos --- */
 /*
- * The room and the forest side by side. A 3:2 photo twice as wide as a 3:4 one
+ * Two photos side by side, narrow and wide. A 3:2 photo twice as wide as a 3:4 one
  * is just as tall; the narrow one stretches to take up the gap between them.
  */
 .st__pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--space-4);
+}
+
+/* Two wide ones: the room, looking each way. */
+.st__pair--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Frames: the photo moves inside them as they open (see lib/motion.js). */
@@ -23,17 +28,18 @@
   height: 100%;
 }
 
-.st__pairForest {
+.st__pairWide {
   aspect-ratio: 3 / 2;
 }
 
 @media (max-width: 760px) {
-  .st__pair {
+  .st__pair,
+  .st__pair--even {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
   }
 
-  .st__pairRoom {
+  .st__pairTall {
     aspect-ratio: 4 / 5;
   }
 }

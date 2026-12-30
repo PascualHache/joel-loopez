@@ -55,6 +55,8 @@ export function useReveals(scope, key) {
                 .from(img, { scale: 1.25, duration: 1.8, ease: 'expo.out', clearProps: 'transform' }, 0)
               // It waits for the photo, or it would open on an empty frame.
               const play = () => img.decode().catch(() => {}).then(() => open.play())
+              // A closed frame may keep a lazy photo from loading: ask for it a screen or so ahead.
+              ScrollTrigger.create({ trigger: frame, start: 'top 250%', once: true, onEnter: () => (img.loading = 'eager') })
               ScrollTrigger.create({ trigger: frame, start: 'top 88%', once: true, onEnter: play })
             })
             return
