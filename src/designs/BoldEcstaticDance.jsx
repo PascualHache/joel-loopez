@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { dance, newsletterHref, signupHref, tempos, zones } from '../data/dance'
+import { dance, eventsHref, newsletterHref, tempos, zones } from '../data/dance'
 import { Glyph } from '../components/Glyph'
 import { DanceAudio } from '../lib/danceAudio'
 import { useCopy } from '../lib/i18n'
@@ -147,8 +147,8 @@ export function BoldEcstaticDance() {
             </span>
           </div>
           <div className="bo__subCtas">
-            <a className="bo__btnLight" href={signupHref} target="_blank" rel="noreferrer">
-              {t.signup}
+            <a className="bo__btnLight" href={eventsHref} target="_blank" rel="noreferrer">
+              {t.events}
             </a>
             <a className="bo__textLink" href="#newsletter">
               {t.hearNext}
@@ -323,7 +323,7 @@ export function BoldEcstaticDance() {
   )
 }
 
-/** The way to hear about the next date; without a link yet, the button says so and does nothing. */
+/** The way to hear about the next date. */
 function Newsletter({ t }) {
   return (
     <section className="sec" data-band="musgo" id="newsletter" aria-labelledby="ec-newsletter">
@@ -336,18 +336,9 @@ function Newsletter({ t }) {
           <p className="ec__newsBody">{t.body}</p>
         </div>
         <div className="ec__newsCta">
-          {newsletterHref ? (
-            <a className="bo__btnLight" href={newsletterHref} target="_blank" rel="noreferrer">
-              {t.cta}
-            </a>
-          ) : (
-            <>
-              <button type="button" className="bo__btnLight" disabled aria-describedby="ec-newsletter-soon">
-                {t.cta}
-              </button>
-              <span id="ec-newsletter-soon">{t.soon}</span>
-            </>
-          )}
+          <a className="bo__btnLight" href={newsletterHref} target="_blank" rel="noreferrer">
+            {t.cta}
+          </a>
         </div>
       </div>
     </section>

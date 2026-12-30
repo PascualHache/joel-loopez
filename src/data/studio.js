@@ -1,14 +1,15 @@
 /**
  * The /the-studio subview: production for artists and mentorship, both from
  * La Floresta. Each offer's `id` is the anchor the hero links to.
- *
- * Three photos are still to shoot; a drawn Plate stands in for each:
- *   1. Exterior, wide: morning light through the canopy, the building small inside the forest.
- *   2. The instrument wall: guitars on the rack, keys and synths, mics on stands. Wide, so the room reads as full.
- *   3. By the window: an instrument or mic in the foreground, trees filling the window behind.
+ * `photos` are the alt texts of public/assets/studio/.
  */
 export const studio = {
   en: {
+    photos: {
+      exterior: 'Pine trees and forested hills under a blue sky, outside the studio',
+      instruments: 'Guitars on a rack, a shelf of records, and hand drums and flutes along the studio wall',
+      window: 'An acoustic guitar by the studio’s glass doors, with trees outside, next to the desk, a microphone and two congas',
+    },
     title: 'The Studio.',
     tagline: 'A studio in the forest.',
     body: 'Produce your song or grow your career surrounded by trees, with every instrument within reach. In person in La Floresta, or remotely.',
@@ -55,12 +56,18 @@ export const studio = {
         points: [
           'Guidance from a composer who scores for brands, games and film',
           'Licensing know-how from a catalog of 300+ tracks',
+          'Online or in person in La Floresta',
         ],
         cta: 'Ask about mentorship',
       },
     ],
   },
   es: {
+    photos: {
+      exterior: 'Pinos y colinas de bosque bajo un cielo azul, junto al estudio',
+      instruments: 'Guitarras en su soporte, una balda de vinilos, y tambores y flautas en la pared del estudio',
+      window: 'Una guitarra acústica junto a la puerta acristalada del estudio, con árboles fuera, al lado de la mesa, un micrófono y dos congas',
+    },
     title: 'El estudio.',
     tagline: 'Un estudio en el bosque.',
     body: 'Produce tu canción o haz crecer tu carrera entre árboles, con todos los instrumentos a mano. En persona en La Floresta, o a distancia.',
@@ -107,6 +114,7 @@ export const studio = {
         points: [
           'La guía de un compositor que trabaja para marcas, videojuegos y cine',
           'Experiencia en licencias con un catálogo de más de 300 temas',
+          'Online o en persona en La Floresta',
         ],
         cta: 'Pregunta por la mentoría',
       },

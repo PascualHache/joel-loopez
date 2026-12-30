@@ -76,23 +76,11 @@
 
 .ec__newsCta {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: var(--text-sm);
-}
-
-.ec__newsCta button {
-  pointer-events: none;
 }
 
 @media (max-width: 1000px) {
   .ec__news {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ec__newsCta {
-    align-items: flex-start;
   }
 }
 

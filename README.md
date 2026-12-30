@@ -21,7 +21,7 @@ src/
   main.jsx            React entry
   App.jsx             routes: home and subviews
   designs/            one page per .jsx + matching .css (home, Music, Studio, …)
-  components/         shared pieces: logo, glyphs, drawn plates, sound loop, icons
+  components/         shared pieces: logo, glyphs, sound loop, icons
   data/               page copy in English and Spanish, contact details, legal texts
   lib/                languages, motion, dance-floor audio, useMode (day / night)
   styles/
@@ -53,9 +53,6 @@ The Ecstatic Dance floor (`src/designs/DanceFloor.jsx`) is a canvas in the same
 line: a dancer made of strings, one stroke per body part, among ferns that
 unroll as they join in. It reads the clock of `src/lib/danceAudio.js` to stay on
 the beat, and never writes to it.
-
-`Plate` drawings stand in for the photos still to shoot (briefs in
-`src/data/studio.js`).
 
 ## Content edited in Sanity
 
@@ -156,8 +153,8 @@ and social links in `site.js`, along with the contact form
 (`src/components/ContactForm.jsx`): a link to it picks its topic with
 `data-topic`, and `contactFormKey` is the Web3Forms key that emails Joel each
 message. Without a key it opens the visitor's mail app instead. Drop real
-assets in `public/assets/` and reference them as `/assets/…`. Missing photos
-are covered by `Plate` drawings. Client logos on the work tiles are one-colour
+assets in `public/assets/` and reference them as `/assets/…`. The
+studio's photos are cropped, two-width WebP files in `public/assets/studio/`. Client logos on the work tiles are one-colour
 SVGs cropped to their ink (`public/assets/brands/*.svg`): the tile paints them in
 its own text colour and evens out their size from `ratio` in `music.js`.
 

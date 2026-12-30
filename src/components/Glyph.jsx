@@ -122,18 +122,15 @@ const LEFT = {
 
 export const GLYPH_NAMES = Object.keys(GLYPHS)
 
-/** The wobble of a hand-drawn line, shared by the glyphs and the plates. */
-export function HandFilter({ id, scale = 1.6, frequency = 0.06, ...region }) {
+/** The wobble of a hand-drawn line. */
+function HandFilter({ id }) {
   return (
-    <filter id={id} x="-15%" y="-15%" width="130%" height="130%" {...region}>
-      <feTurbulence type="fractalNoise" baseFrequency={frequency} numOctaves="2" seed="7" />
-      <feDisplacementMap in="SourceGraphic" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+    <filter id={id} x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   )
 }
-
-/** A glyph's bare strokes, to place several in one drawing (see Plate). */
-export const GlyphShape = ({ name, ...props }) => <g {...props}>{GLYPHS[name]}</g>
 
 /**
  * `<Glyph name="dance" size={20} />` — decorative by default; pass `title`
