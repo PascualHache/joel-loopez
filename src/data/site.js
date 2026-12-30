@@ -87,6 +87,9 @@ export const social = [
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@joelloopez1550' },
 ]
 
+/** Who made the website: the signature at the foot of every page. */
+export const author = { name: 'object Object', href: 'https://www.objectobject.net' }
+
 /** The frame every page shares: header, service index and contact block. */
 export const site = {
   en: {
@@ -110,6 +113,7 @@ export const site = {
     location: 'Barcelona, Spain',
     privacy: 'Privacy',
     legal: 'Legal',
+    madeBy: 'Website by',
     updated: 'Last updated:',
   },
   es: {
@@ -133,6 +137,7 @@ export const site = {
     location: 'Barcelona, España',
     privacy: 'Privacidad',
     legal: 'Aviso legal',
+    madeBy: 'Web hecha por',
     updated: 'Última actualización:',
   },
 }

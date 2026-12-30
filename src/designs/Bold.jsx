@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { clients, home, services, studioImage } from '../data/home'
 import { featuredWorks } from '../data/music'
-import { contact, site, social } from '../data/site'
+import { author, contact, site, social } from '../data/site'
 import { ContactForm } from '../components/ContactForm'
 import { Glyph } from '../components/Glyph'
 import { CloseIcon, MenuIcon } from '../components/Icons'
@@ -193,7 +193,12 @@ export function BoldContact() {
         </div>
 
         <div className="bo__contactFoot">
-          <span>Joel Loopez © {new Date().getFullYear()}</span>
+          <span className="bo__contactSigned">
+            <span>Joel Loopez © {new Date().getFullYear()}</span>
+            <a className="bo__madeBy" href={author.href} target="_blank" rel="noopener">
+              {t.madeBy} <span className="bo__madeByMark" aria-hidden="true" /> {author.name}
+            </a>
+          </span>
           <span className="bo__contactLinks">
             {social.map((item) => (
               <a key={item.id} href={item.href} target="_blank" rel="noreferrer">
