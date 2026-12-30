@@ -6,16 +6,58 @@
   background: var(--surface);
 }
 
-.photo--wide {
-  aspect-ratio: 16 / 9;
-}
-
 .photo--tall {
   aspect-ratio: 4 / 5;
 }
 
-.photo__wideWrap {
-  max-width: 1360px;
-  margin-inline: auto;
-  padding-inline: clamp(var(--space-5), 4vw, 2.5rem);
+/*
+ * Two photos side by side, narrow and wide. A 3:2 photo twice as wide as a 3:4 one
+ * is just as tall; the narrow one stretches to take up the gap between them.
+ */
+.photo__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+}
+
+/* Two wide ones, the same size. */
+.photo__pair--even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Frames: the photo moves inside them as they open (see lib/motion.js). */
+.photo__pair > * {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo__pair .photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+/* On noche a dark photo melts into the page and looks shorter than its pair: this marks its edge. */
+[data-mode='noche'] .photo__pair > *::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.photo__wide {
+  aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 760px) {
+  .photo__pair,
+  .photo__pair--even {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .photo__tall {
+    aspect-ratio: 4 / 5;
+  }
 }

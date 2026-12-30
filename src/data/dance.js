@@ -25,6 +25,7 @@ export const dance = {
   en: {
     photos: {
       dance: 'People dancing barefoot in a hall hung with coloured fabric, with disco-ball lights across the floor',
+      energy: 'Joel Loopez dancing behind the decks, arms raised, in a warmly lit room with woven hangings and plants',
       dj: 'Joel Loopez at a DJ controller and laptop, headphones around the neck, in front of a woven wall hanging',
     },
     title: 'Ecstatic Dance.',
@@ -88,6 +89,7 @@ export const dance = {
   es: {
     photos: {
       dance: 'Gente bailando descalza en una sala con telas de colores, con luces de bola de espejos por el suelo',
+      energy: 'Joel Loopez bailando tras la mesa de mezclas, con los brazos en alto, en una sala de luz cálida con tapices y plantas',
       dj: 'Joel Loopez con una controladora de DJ y un portátil, auriculares al cuello, delante de un tapiz',
     },
     title: 'Ecstatic Dance.',

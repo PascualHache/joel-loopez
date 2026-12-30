@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { dance, eventsHref, newsletterHref, tempos, zones } from '../data/dance'
 import { Glyph } from '../components/Glyph'
-import { Photo, WidePhoto } from '../components/Photo'
+import { Photo } from '../components/Photo'
 import { DanceAudio } from '../lib/danceAudio'
 import { useCopy } from '../lib/i18n'
 import { useMode } from '../lib/useMode'
@@ -163,7 +163,14 @@ export function BoldEcstaticDance() {
 
   return (
     <BoldSubpage hero={hero}>
-      <WidePhoto name="ecstatic/dance" widths={[800, 1536]} alt={t.photos.dance} />
+      <div className="photo__pair photo__pair--even container" data-reveal="photos">
+        <div className="photo__wide">
+          <Photo name="ecstatic/energy" widths={[800, 1371]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.energy} />
+        </div>
+        <div className="photo__wide">
+          <Photo name="ecstatic/dance" widths={[800, 1536]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.dance} />
+        </div>
+      </div>
 
       <main className="ec sec container">
       <div className="ec__stage">

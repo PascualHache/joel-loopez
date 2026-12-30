@@ -14,12 +14,3 @@ export function Photo({ name, widths: [small, large], sizes, alt, className = ''
     />
   )
 }
-
-/** The wide photo that opens a subview, right under its hero. */
-export function WidePhoto(props) {
-  return (
-    <div className="photo__wideWrap">
-      <Photo sizes="(max-width: 1360px) 100vw, 1360px" {...props} className="photo--wide" />
-    </div>
-  )
-}

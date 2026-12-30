@@ -498,7 +498,7 @@
 
 @media (max-width: 860px) {
   .ec {
-    padding-top: var(--space-5);
+    padding-top: 3.25rem;
   }
 }
 
