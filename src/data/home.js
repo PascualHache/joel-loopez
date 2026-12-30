@@ -11,6 +11,8 @@
  * `scale` evens out logos whose mark fills less of the image height.
  */
 export const clients = [
+  { name: 'Netflix', logo: '/assets/brands/netflix.svg' },
+  { name: 'PokerStars', logo: '/assets/brands/pokerstars.svg' },
   { name: "Domino's", logo: '/assets/brands/dominos_logo.png' },
   { name: 'CANADA', logo: '/assets/brands/canada_logo.png' },
   { name: 'ESLAND', logo: '/assets/brands/esland_logo.png', scale: 1.35 },

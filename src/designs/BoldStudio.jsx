@@ -1,6 +1,6 @@
 import { studio } from '../data/studio'
 import { Glyph } from '../components/Glyph'
-import { Photo, WidePhoto } from '../components/Photo'
+import { Photo } from '../components/Photo'
 import { useCopy } from '../lib/i18n'
 import { BoldContact, BoldSubpage, ServicesSection, SubHero } from './Bold'
 import './BoldMusic.css'
@@ -34,7 +34,14 @@ export function BoldStudio() {
 
   return (
     <BoldSubpage hero={hero}>
-      <WidePhoto name="studio/exterior" widths={[1000, 2000]} alt={t.photos.exterior} />
+      <div className="photo__pair container" data-reveal="photos">
+        <div className="photo__tall">
+          <Photo name="studio/estudio1" widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 380px" alt={t.photos.mic} />
+        </div>
+        <div className="photo__wide">
+          <Photo name="studio/ext1" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 760px" alt={t.photos.chair} />
+        </div>
+      </div>
 
       <section className="sec" aria-labelledby="st-space">
         <div className="st__space container">
@@ -74,8 +81,15 @@ export function BoldStudio() {
         </div>
       </section>
 
-      <div className="st__photo container">
-        <Photo name="studio/window" widths={[1000, 2000]} sizes="(max-width: 1360px) 100vw, 1360px" alt={t.photos.window} className="photo--wide" loading="lazy" />
+      <div className="st__photo">
+        <div className="photo__pair photo__pair--even container" data-reveal="photos">
+          <div className="photo__wide">
+            <Photo name="studio/window" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.window} loading="lazy" />
+          </div>
+          <div className="photo__wide">
+            <Photo name="studio/back" widths={[800, 1600]} sizes="(max-width: 760px) 100vw, 570px" alt={t.photos.back} loading="lazy" />
+          </div>
+        </div>
       </div>
 
       <section className="sec" aria-labelledby="st-offers">

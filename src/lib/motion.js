@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
@@ -23,6 +24,8 @@ new ResizeObserver(() => {
  *   data-reveal            the block rises in
  *   data-reveal="lines"    each `.line` inside rises from behind its own edge
  *   data-reveal="group"    the children rise one after another
+ *   data-reveal="photos"   each child, a frame with one photo, opens from its foot as the photo settles
+ *   data-delay             seconds a `lines` block waits before it moves
  *   data-parallax          the block drifts slowly inside its cropped parent
  */
 export function useReveals(scope, key) {
@@ -33,12 +36,28 @@ export function useReveals(scope, key) {
           const scrollTrigger = { trigger: el, start: 'top 88%', once: true }
           if (el.dataset.reveal === 'lines') {
             gsap.from(el.querySelectorAll('.line > span'), {
-              yPercent: 112,
+              yPercent: 135, // past the line's padding, or the tallest letters peek out while it waits
               duration: 1.1,
               ease: 'expo.out',
               stagger: 0.1,
+              delay: Number(el.dataset.delay) || 0,
               clearProps: 'transform',
               scrollTrigger,
+            })
+            return
+          }
+          if (el.dataset.reveal === 'photos') {
+            ;[...el.children].forEach((frame, i) => {
+              const img = frame.querySelector('img')
+              const open = gsap
+                .timeline({ paused: true, delay: i * 0.18 })
+                .from(frame, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }, 0)
+                .from(img, { scale: 1.25, duration: 1.8, ease: 'expo.out', clearProps: 'transform' }, 0)
+              // It waits for the photo, or it would open on an empty frame.
+              const play = () => img.decode().catch(() => {}).then(() => open.play())
+              // A closed frame may keep a lazy photo from loading: ask for it a screen or so ahead.
+              ScrollTrigger.create({ trigger: frame, start: 'top 250%', once: true, onEnter: () => (img.loading = 'eager') })
+              ScrollTrigger.create({ trigger: frame, start: 'top 88%', once: true, onEnter: play })
             })
             return
           }
@@ -69,6 +88,63 @@ export function useReveals(scope, key) {
     },
     { scope, dependencies: [key], revertOnUpdate: true },
   )
+}
+
+const INTRO_SEEN = 'introSeen'
+
+/** Once per visit, and only for someone who lands on the top of the page. */
+function wantsIntro() {
+  if (window.location.hash || !window.matchMedia(MOTION_OK).matches) return false
+  try {
+    return !sessionStorage.getItem(INTRO_SEEN)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The home's entrance: the top starts in noche with only the logo lit, its O's
+ * sound one after another, and the red is born from one of them and fills the
+ * hero, the rings turning white as it passes. `[data-intro="flood"]` is the red, and
+ * `[data-intro="after"]` what appears on it. Returns whether it plays.
+ */
+export function useIntro(scope) {
+  const [plays] = useState(wantsIntro)
+
+  useGSAP(
+    () => {
+      if (!plays) return
+      sessionStorage.setItem(INTRO_SEEN, 'true')
+
+      const top = scope.current
+      const flood = top.querySelector('[data-intro="flood"]')
+      const rings = [...top.querySelector('.logo').querySelectorAll('.logo__ring')]
+      const box = flood.getBoundingClientRect()
+      const ring = rings.at(-1).getBoundingClientRect()
+      const x = ring.x + ring.width / 2 - box.x
+      const y = ring.y + ring.height / 2 - box.y
+      const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y))
+      const circle = (r) => `circle(${r}px at ${x}px ${y}px)`
+
+      gsap
+        .timeline()
+        .set(top, { backgroundColor: 'var(--noche)' })
+        .set(rings, { stroke: 'var(--rojo-loopez)', transition: 'none' })
+        .to(rings, { attr: { r: 74 }, duration: 0.21, ease: 'sine.inOut', stagger: 0.13, repeat: 1, yoyo: true }, 0.15)
+        .fromTo(
+          flood,
+          { clipPath: circle(0) },
+          { clipPath: circle(Math.ceil(reach)), duration: 1.3, ease: 'power2.inOut', clearProps: 'clipPath' },
+          0.6,
+        )
+        .set(top, { clearProps: 'backgroundColor' })
+        .to(rings, { stroke: '#fff', duration: 0.25, stagger: { each: 0.05, from: 'end' }, clearProps: 'stroke,transition' }, 0.72)
+        .from('[data-intro="after"]', { opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' }, 1.4)
+    },
+    { scope, dependencies: [] },
+  )
+
+  return plays
 }
 
 /**

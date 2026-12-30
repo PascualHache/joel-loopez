@@ -10,7 +10,7 @@ import { Logo } from '../components/Logo'
 import { SoundLoop } from '../components/SoundLoop'
 import { Works } from '../components/Works'
 import { LANGS, basePath, localize, useCopy, useLang } from '../lib/i18n'
-import { useReveals } from '../lib/motion'
+import { useIntro, useReveals } from '../lib/motion'
 import './Bold.css'
 
 /** A headline split by hand: each line rises from behind its own edge (`data-reveal="lines"`). */
@@ -62,7 +62,7 @@ export function BoldHeader() {
   }, [])
 
   const logo = (
-    <Link to={localize('/', lang)} aria-label={t.home}>
+    <Link className="bo__logo" to={localize('/', lang)} aria-label={t.home}>
       <Logo width={120} />
     </Link>
   )
@@ -72,7 +72,7 @@ export function BoldHeader() {
     </NavLink>
   ))
   const start = (
-    <a className="bo__btnLight" href="#contact">
+    <a className="bo__btnLight" href="#contact" data-intro="after">
       {t.start}
     </a>
   )
@@ -80,12 +80,12 @@ export function BoldHeader() {
   return (
     <header className="bo__header">
       {logo}
-      <nav className="bo__nav" aria-label={t.navLabel}>
+      <nav className="bo__nav" data-intro="after" aria-label={t.navLabel}>
         {links}
         <LangSwitch />
       </nav>
       {start}
-      <button type="button" className="bo__menuBtn" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>
+      <button type="button" className="bo__menuBtn" data-intro="after" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>
         {t.menu}
         <MenuIcon />
       </button>
@@ -196,7 +196,7 @@ export function BoldContact() {
           <span>Joel Loopez © {new Date().getFullYear()}</span>
           <span className="bo__contactLinks">
             {social.map((item) => (
-              <a key={item.id} href={item.href}>
+              <a key={item.id} href={item.href} target="_blank" rel="noreferrer">
                 {item.label}
               </a>
             ))}
@@ -253,20 +253,24 @@ export function Bold() {
   const lang = useLang()
   const t = home[lang]
   const page = useRef(null)
+  const top = useRef(null)
+  const intro = useIntro(top)
   useReveals(page)
 
   return (
     <div className="bo" ref={page}>
-      <div className="bo__top bo__top--home" id="top">
-        <SoundLoop className="bo__topLoop" />
+      <div className="bo__top bo__top--home" id="top" ref={top}>
+        <div className="bo__topFlood" data-intro="flood">
+          <SoundLoop className="bo__topLoop" />
+        </div>
         <div className="bo__topInner container">
           <BoldHeader />
 
-          <h1 className="bo__h1" data-reveal="lines">
+          <h1 className="bo__h1" data-reveal="lines" data-delay={intro ? 1.3 : undefined}>
             <Lines of={t.title} />
           </h1>
 
-          <div className="bo__topText">
+          <div className="bo__topText" data-intro="after">
             <p className="bo__lede">{t.lede}</p>
             <div className="bo__clients">
               <span className="bo__clientsLabel">{t.clientsLabel}</span>

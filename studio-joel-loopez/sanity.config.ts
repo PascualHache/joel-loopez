@@ -14,7 +14,12 @@ export default defineConfig({
       structure: (S, context) =>
         S.list()
           .title('Contenido')
-          .items([orderableDocumentListDeskItem({type: 'musicPack', title: 'Music packs', S, context})]),
+          .items([
+            orderableDocumentListDeskItem({type: 'work', title: 'Música hecha para ti', S, context}),
+            orderableDocumentListDeskItem({type: 'library', title: 'Licencias', S, context}),
+            orderableDocumentListDeskItem({type: 'musicPack', title: 'Music packs', S, context}),
+            orderableDocumentListDeskItem({type: 'soundPack', title: 'Packs de sonidos', S, context}),
+          ]),
     }),
     esESLocale(),
   ],

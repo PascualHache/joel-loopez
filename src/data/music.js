@@ -1,5 +1,7 @@
 /** The /music subview, in the order of its tagline: music made for you, then the three ways to get it ready to use. */
-export const brands = ['Netflix', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
+import worksJson from './sanity/works.json'
+
+export const brands = ['Netflix', 'PokerStars', 'Domino’s', 'Rip Curl', 'Cepsa', 'Nestea', 'CANADA', 'ESLAND']
 export const vimeoProfile = 'https://vimeo.com/joelloopez'
 
 export const music = {
@@ -42,18 +44,12 @@ export const music = {
 }
 
 /**
- * `hash` is Vimeo's privacy hash, needed by the
- * player. `meta` is a title or `{ en, es }`.
- * `logo` is a one-colour SVG cropped to its ink, and `ratio` its width over height.
+ * Edited by the client in Sanity Studio; see scripts/sync-sanity.js. `hash` is
+ * Vimeo's privacy key, needed by the player when the video has one, and `meta`
+ * an optional line under the title.
  */
-export const works = [
-  { title: 'Netflix', logo: { src: '/assets/brands/netflix.svg', ratio: 3.7 }, meta: 'Grayskull', id: '262947557', hash: '9c8ac14fb1' },
-  { title: 'Rip Curl', logo: { src: '/assets/brands/rip-curl.svg', ratio: 2.02 }, meta: { en: 'Men’s Anti-Series, Autumn 2017', es: 'Men’s Anti-Series, otoño de 2017' }, id: '253794767', hash: '40c2b8dc47' },
-  { title: 'Domino’s', logo: { src: '/assets/brands/dominos.svg', ratio: 5.34 }, meta: { en: 'Original soundtrack', es: 'Banda sonora original' }, id: '447069300', hash: 'f324758a32' },
-  { title: 'Cepsa', logo: { src: '/assets/brands/cepsa.svg', ratio: 3.74 }, meta: 'Todo en casa', id: '403373432', hash: '41f85f7858' },
-  { title: 'Nestea', logo: { src: '/assets/brands/nestea.svg', ratio: 1.26 }, meta: 'Refresca cuerpo y mente', id: '869078352', hash: '07bb27dc30' },
-  { title: 'ESLAND', logo: { src: '/assets/brands/esland.svg', ratio: 7.95 }, meta: 'Light Balance Show, 2024', id: '929479509', hash: 'af6e4b86fe' },
-]
+export const works = worksJson
 
-/** The three the home shows. */
-export const featuredWorks = works.filter((work) => ['Netflix', 'Rip Curl', 'ESLAND'].includes(work.title))
+/** The home shows three: the ones marked in Sanity, or the first ones if none is. */
+const featured = works.filter((work) => work.featured)
+export const featuredWorks = (featured.length ? featured : works).slice(0, 3)

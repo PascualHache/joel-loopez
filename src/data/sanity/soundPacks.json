@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "soundPack-sex-sounds-bundle",
+    "href": "https://zoidberg-es.itch.io/sex-sounds-bundle",
+    "name": "Sex Sounds Bundle",
+    "price": 49,
+    "desc": {
+      "en": "The full SFX library",
+      "es": "La librería completa"
+    }
+  },
+  {
+    "_id": "soundPack-sex-sounds-voices",
+    "href": "https://zoidberg-es.itch.io/sex-sounds-voices",
+    "name": "Sex Sounds: Voices",
+    "price": 39,
+    "desc": {
+      "en": "Voice sound effects",
+      "es": "Efectos de voz"
+    }
+  },
+  {
+    "_id": "soundPack-sex-sounds-actions",
+    "href": "https://zoidberg-es.itch.io/sex-sounds-actions",
+    "name": "Sex Sounds: Actions",
+    "price": 35,
+    "desc": {
+      "en": "Action sound effects",
+      "es": "Efectos de acciones"
+    }
+  }
+]

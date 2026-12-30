@@ -6,9 +6,11 @@
 export const studio = {
   en: {
     photos: {
-      exterior: 'Pine trees and forested hills under a blue sky, outside the studio',
+      chair: 'A director’s chair among pine trees, facing the forested hills with the sun behind',
+      mic: 'A studio microphone, a plant and an acoustic guitar by the glass doors, with the forest outside',
       instruments: 'Guitars on a rack, an amp above a shelf of records, and hand drums and flutes along the studio wall',
-      window: 'An acoustic guitar by the studio’s glass doors, with trees outside, next to the desk, a microphone and two congas',
+      back: 'The back of the studio: a light grey sofa and plants, a wooden desk with records under it, and shelves of instruments',
+      window: 'The studio towards its glass doors, with trees outside: a rack of guitars, the desk, a microphone, an acoustic guitar and two congas',
     },
     title: 'The Studio.',
     tagline: 'A studio in the forest.',
@@ -64,9 +66,11 @@ export const studio = {
   },
   es: {
     photos: {
-      exterior: 'Pinos y colinas de bosque bajo un cielo azul, junto al estudio',
+      chair: 'Una silla de director entre pinos, frente a las colinas de bosque y a contraluz',
+      mic: 'Un micrófono de estudio, una planta y una guitarra acústica junto a la puerta acristalada, con el bosque fuera',
       instruments: 'Guitarras en su soporte, un amplificador sobre una balda de vinilos, y tambores y flautas en la pared del estudio',
-      window: 'Una guitarra acústica junto a la puerta acristalada del estudio, con árboles fuera, al lado de la mesa, un micrófono y dos congas',
+      back: 'El fondo del estudio: un sofá gris claro y plantas, una mesa de madera con vinilos debajo y baldas con instrumentos',
+      window: 'El estudio hacia la puerta acristalada, con árboles fuera: un soporte con guitarras, la mesa, un micrófono, una guitarra acústica y dos congas',
     },
     title: 'El estudio.',
     tagline: 'Un estudio en el bosque.',

@@ -83,6 +83,7 @@ export const social = [
   { id: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/artist/3l7zH3g5Z7QnHAiIYKZu6u' },
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/joel__loopez/' },
   { id: 'soundcloud', label: 'SoundCloud', href: 'https://soundcloud.com/joelloopez' },
+  { id: 'mixcloud', label: 'Mixcloud', href: 'https://www.mixcloud.com/Joel_Loopez/' },
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@joelloopez1550' },
 ]
 
@@ -110,11 +111,6 @@ export const site = {
     privacy: 'Privacy',
     legal: 'Legal',
     updated: 'Last updated:',
-    cover: {
-      kicker: 'New website',
-      title: ['Work in', 'progress'],
-      lede: 'Original music, sound design and studio sessions from Barcelona. The new site is on its way — in the meantime, get in touch.',
-    },
   },
   es: {
     home: 'Joel Loopez — inicio',
@@ -138,10 +134,5 @@ export const site = {
     privacy: 'Privacidad',
     legal: 'Aviso legal',
     updated: 'Última actualización:',
-    cover: {
-      kicker: 'Nueva web',
-      title: ['Web en', 'camino'],
-      lede: 'Música original, diseño sonoro y sesiones de estudio desde Barcelona. La nueva web está en camino; mientras tanto, escríbeme.',
-    },
   },
 }

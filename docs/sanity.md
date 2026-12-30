@@ -46,15 +46,18 @@ curl -s -H "Authorization: Bearer $TOKEN" https://api.sanity.io/v2021-10-04/hook
 
 ## Adding a new content type
 
-Example: making the Vimeo works on /music (`works` in `src/data/music.js`) editable.
+The other sections of /music followed the same steps: `work` (videos, with
+images and bilingual text), `library` (plain links) and `soundPack`.
 
 ### 1. Schema
 
 - Create `studio-joel-loopez/schemaTypes/<type>.ts`, modelled on
   [`musicPack.ts`](../studio-joel-loopez/schemaTypes/musicPack.ts).
 - Field **titles and descriptions in Spanish** (the client edits in Spanish).
-  Content stays **in English**, like the site; say so in the description when
-  it is not obvious.
+  Text that reads differently in each language uses `bilingualField`
+  ([`bilingual.ts`](../studio-joel-loopez/schemaTypes/bilingual.ts)) and
+  `bilingual()` in the sync, which falls back to English. `musicPack` is older
+  and in English only: do not copy that part.
 - Field names mirror the keys the page already uses (`name`, `desc`, `href`…),
   so the data module needs no renaming.
 - Lists the client orders: add `orderRankField` + `orderRankOrdering`.
@@ -107,7 +110,9 @@ Add an entry to `sources` in [`scripts/sync-sanity.js`](../scripts/sync-sanity.j
   (`builder.image(…).width().height().fit('crop').auto('format')`, plus a
   `srcSet`), so the browser never needs the Sanity client.
 
-Then `npm run sync:sanity` writes `src/data/sanity/<name>.json`.
+Then `npm run sync:sanity` writes `src/data/sanity/<name>.json`. A type with no
+published documents keeps the committed copy, so code merged before seeding
+does not empty a section (and deleting every document does not either).
 
 ### 4. Point the data module at the JSON
 

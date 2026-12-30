@@ -7,7 +7,6 @@ import { BoldStudio } from './designs/BoldStudio'
 import { BoldLegal } from './designs/BoldLegal'
 import { legalNotice, privacyPolicy } from './data/legal'
 import { meta } from './data/meta'
-import { ComingSoon, isDev } from './components/ComingSoon'
 import { LANGS, basePath, langOf, localize } from './lib/i18n'
 
 /**
@@ -44,9 +43,6 @@ function usePageMeta() {
 export default function App() {
   useScrollOnNavigate()
   usePageMeta()
-
-  // Until launch, visitors see the cover; set `isDev: true` in localStorage to see the site.
-  if (!isDev()) return <ComingSoon />
 
   return (
     <Routes>

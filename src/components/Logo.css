@@ -1,9 +1,17 @@
 /*
- * No `width` here on purpose: the width/height attributes on the <img> carry
+ * No `width` here on purpose: the width/height attributes on the <svg> carry
  * the intended size (and reserve the box, so the logo does not shift on load).
- * A CSS `width` would override them -- the global `img { max-width: 100% }`
- * is what keeps it inside narrow containers.
+ * `overflow` lets the rings swell past the artwork's edge.
  */
 .logo {
+  display: block;
+  max-width: 100%;
   height: auto;
+  overflow: visible;
+}
+
+.logo__ring {
+  fill: none;
+  stroke: var(--rojo-loopez);
+  stroke-width: 28;
 }

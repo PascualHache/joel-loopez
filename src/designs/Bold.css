@@ -4,6 +4,7 @@
   --focus-ring: var(--papel); /* red on red would not show */
   background: var(--brand-red);
   color: var(--on-accent);
+  overflow-x: clip;
 }
 
 /* The loop hangs off the right edge, behind the headline. */
@@ -11,6 +12,13 @@
   --head-pad: var(--space-5);
   position: relative;
   overflow: hidden;
+}
+
+/* The home's red with its loop. On the first visit it opens from the logo (`useIntro`). */
+.bo__topFlood {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-red);
 }
 
 .bo__topLoop {
@@ -29,12 +37,70 @@
   padding-top: var(--head-pad);
 }
 
-/* The logo's rings are the same red as this band: flatten the mark to white. */
-.bo__header .logo {
-  filter: brightness(0) invert(1);
+/*
+ * The logo's rings are the same red as this band, so on it they go white. On
+ * the home, with the pointer or the keyboard anywhere in the bar it turns
+ * noche, opening from the lower right O, and the rings get their red back. On
+ * the subviews the bar stays red.
+ */
+.bo__logo {
+  flex: none;
+}
+
+.bo__logo .logo__ring {
+  stroke: #fff;
+  transition: stroke 300ms;
+}
+
+/* As wide as the band, which clips it. The circle's centre is that O's: the logo is 120px wide. */
+.bo__top--home .bo__header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--head-pad)) -100vw;
+  background: var(--noche);
+  clip-path: circle(0 at calc(100vw + 52px) calc(50% + 13px));
+  transition: clip-path 700ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.bo__top--home .bo__header:has(> :focus-visible, > .bo__nav :focus-visible)::before {
+  clip-path: circle(100vw at calc(100vw + 52px) calc(50% + 13px));
+}
+
+.bo__top--home .bo__header:has(> :focus-visible, > .bo__nav :focus-visible) > .bo__logo .logo__ring,
+.bo__menu .logo__ring {
+  stroke: var(--rojo-loopez);
+}
+
+@media (hover: hover) {
+  .bo__top--home .bo__header:hover::before {
+    clip-path: circle(100vw at calc(100vw + 52px) calc(50% + 13px));
+  }
+
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring {
+    stroke: var(--rojo-loopez);
+    animation: bo-ring 420ms ease-in-out;
+  }
+
+  /* The three O's sound one after another. */
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring:nth-of-type(2) {
+    animation-delay: 110ms;
+  }
+
+  .bo__top--home .bo__header:hover > .bo__logo .logo__ring:nth-of-type(3) {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes bo-ring {
+  45% {
+    r: 74px;
+  }
 }
 
 .bo__header {
+  position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
   gap: var(--space-5);
@@ -96,19 +162,37 @@
   max-height: none;
   padding: 0;
   border: 0;
-  background: var(--brand-red);
-  color: var(--on-accent);
+  background: var(--noche);
+  color: var(--papel);
   overscroll-behavior: contain;
 }
 
+/* The logo sits where it does in the bar, so the noche opens from the same O. */
 .bo__menu[open] {
-  animation: bo-menu 240ms ease-out;
+  --o: calc(var(--space-5) + 52px) calc(var(--head-pad) + 36px);
+  animation: bo-menu 520ms cubic-bezier(0.6, 0, 0.3, 1);
 }
 
 @keyframes bo-menu {
   from {
-    opacity: 0;
+    clip-path: circle(0 at var(--o));
   }
+
+  to {
+    clip-path: circle(150vmax at var(--o));
+  }
+}
+
+.bo__menu[open] .logo__ring {
+  animation: bo-ring 420ms 300ms ease-in-out;
+}
+
+.bo__menu[open] .logo__ring:nth-of-type(2) {
+  animation-delay: 410ms;
+}
+
+.bo__menu[open] .logo__ring:nth-of-type(3) {
+  animation-delay: 520ms;
 }
 
 html:has(.bo__menu[open]) {
@@ -742,7 +826,7 @@ a.bo__path:hover {
     text-align: left;
   }
 
-  /* The label on its own line, and the logos sized to share the next one. */
+  /* The label on its own line, and the logos sized to wrap in few rows below it. */
   .bo__clients {
     justify-content: flex-start;
     gap: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6));
