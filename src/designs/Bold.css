@@ -742,7 +742,7 @@ a.bo__path:hover {
     text-align: left;
   }
 
-  /* The label on its own line, and the logos sized to share the next one. */
+  /* The label on its own line, and the logos sized to wrap in few rows below it. */
   .bo__clients {
     justify-content: flex-start;
     gap: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6));

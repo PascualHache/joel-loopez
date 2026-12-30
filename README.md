@@ -156,9 +156,10 @@ message. Without a key it opens the visitor's mail app instead. Drop real
 assets in `public/assets/` and reference them as `/assets/…`. The
 photos of the studio and of Ecstatic Dance are cropped, two-width WebP files in
 `public/assets/studio/` and `public/assets/ecstatic/`, shown with
-`src/components/Photo.jsx`. Client logos on the work tiles are one-colour
-SVGs cropped to their ink (`public/assets/brands/*.svg`): the tile paints them in
-its own text colour and evens out their size from `ratio` in `music.js`.
+`src/components/Photo.jsx`. The covers
+of the work videos (`public/assets/work/`, 640 and 1280px wide) are each video's
+cover on Vimeo, saved here so that nothing loads from Vimeo until someone
+presses play.
 
 ## Deploying to Vercel
 

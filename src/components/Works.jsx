@@ -2,21 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { music } from '../data/music'
 import { useLang } from '../lib/i18n'
 import { PlayIcon } from './Icons'
-import { Waveform } from './Waveform'
+import { Photo } from './Photo'
 import './Works.css'
 
 const playerSrc = (work) =>
   `https://player.vimeo.com/video/${work.id}?h=${work.hash}&autoplay=1&title=0&byline=0&portrait=0&dnt=1`
 
-/**
- * Same visual size for every logo: the same area, whatever its shape. Very
- * long or tall ones stop at the room the tile leaves them.
- */
-const LOGO_SIZE = 62
-const LOGO_MAX = { width: 168, height: 48 }
-const logoWidth = (ratio) => Math.round(Math.min(LOGO_SIZE * Math.sqrt(ratio), LOGO_MAX.width, LOGO_MAX.height * ratio))
-
-/** Works to watch: a tile each, playing in a dialog. Nothing loads from Vimeo until one is opened. */
+/** Works to watch: a cover each, playing in a dialog. The covers are our own files: nothing loads from Vimeo until one is opened. */
 export function Works({ items }) {
   const lang = useLang()
   const t = music[lang]
@@ -37,22 +29,20 @@ export function Works({ items }) {
         {items.map((work) => (
           <button
             type="button"
-            className="wk__video wave-host"
+            className="wk__video"
             key={work.id}
             onClick={() => setActive(work)}
             aria-label={[`${t.play} ${work.title}`, metaOf(work)].filter(Boolean).join(', ')}
           >
-            <span className="wk__videoTop">
-              <span
-                className="wk__logo"
-                aria-hidden="true"
-                style={{ '--logo': `url(${work.logo.src})`, width: logoWidth(work.logo.ratio), aspectRatio: work.logo.ratio }}
-              />
+            <span className="wk__poster">
+              <Photo name={work.poster} widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 400px" alt="" loading="lazy" />
               <span className="wk__videoPlay" aria-hidden="true">
-                <PlayIcon size={14} />
+                <PlayIcon size={18} />
+              </span>
+              <span className="wk__length" aria-hidden="true">
+                {work.length}
               </span>
             </span>
-            <Waveform seed={work.id} />
             <span className="wk__videoMeta">
               <span className="wk__videoTitle">{work.title}</span>
               {work.meta && <span className="wk__videoSub">{metaOf(work)}</span>}
