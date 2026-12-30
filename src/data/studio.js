@@ -7,7 +7,7 @@ export const studio = {
   en: {
     photos: {
       exterior: 'Pine trees and forested hills under a blue sky, outside the studio',
-      instruments: 'Guitars on a rack, a shelf of records, and hand drums and flutes along the studio wall',
+      instruments: 'Guitars on a rack, an amp above a shelf of records, and hand drums and flutes along the studio wall',
       window: 'An acoustic guitar by the studio’s glass doors, with trees outside, next to the desk, a microphone and two congas',
     },
     title: 'The Studio.',
@@ -65,7 +65,7 @@ export const studio = {
   es: {
     photos: {
       exterior: 'Pinos y colinas de bosque bajo un cielo azul, junto al estudio',
-      instruments: 'Guitarras en su soporte, una balda de vinilos, y tambores y flautas en la pared del estudio',
+      instruments: 'Guitarras en su soporte, un amplificador sobre una balda de vinilos, y tambores y flautas en la pared del estudio',
       window: 'Una guitarra acústica junto a la puerta acristalada del estudio, con árboles fuera, al lado de la mesa, un micrófono y dos congas',
     },
     title: 'El estudio.',

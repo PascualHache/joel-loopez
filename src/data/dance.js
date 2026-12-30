@@ -1,6 +1,7 @@
 /**
  * The Ecstatic Dance subview: the visitor accepts the floor's agreements, then
  * the floor opens and each body part they wake adds a layer to the music.
+ * `photos` are the alt texts of public/assets/ecstatic/.
  */
 
 /** `id` is what the sound engine listens to; the button sits beside its part of the figure (% of the figure box). */
@@ -22,6 +23,10 @@ export const newsletterHref = 'https://preview.mailerlite.io/forms/1834242/20818
 
 export const dance = {
   en: {
+    photos: {
+      dance: 'People dancing barefoot in a hall hung with coloured fabric, with disco-ball lights across the floor',
+      dj: 'Joel Loopez at a DJ controller and laptop, headphones around the neck, in front of a woven wall hanging',
+    },
     title: 'Ecstatic Dance.',
     taglineClosed: 'Before you step onto the floor.',
     taglineOpen: 'The floor is open.',
@@ -34,6 +39,12 @@ export const dance = {
     events: 'Upcoming events',
     hearNext: 'Hear about the next one',
     next: 'Ecstatic Dance with DJ Joel Loopez · next date to be announced',
+    decks: {
+      title: 'Behind the decks.',
+      lead: 'Live DJ journeys for conscious dance gatherings, retreats and festivals.',
+      body: 'Tell me the date, the place and the kind of event you have in mind.',
+      cta: 'Book a DJ set',
+    },
     newsletter: {
       title: 'Want to hear about the next Ecstatic Dance?',
       body: 'Subscribe to the newsletter and I’ll let you know the date and place of the next one.',
@@ -75,6 +86,10 @@ export const dance = {
     },
   },
   es: {
+    photos: {
+      dance: 'Gente bailando descalza en una sala con telas de colores, con luces de bola de espejos por el suelo',
+      dj: 'Joel Loopez con una controladora de DJ y un portátil, auriculares al cuello, delante de un tapiz',
+    },
     title: 'Ecstatic Dance.',
     taglineClosed: 'Antes de entrar a la pista.',
     taglineOpen: 'La pista está abierta.',
@@ -87,6 +102,12 @@ export const dance = {
     events: 'Próximos eventos',
     hearNext: 'Entérate de la próxima',
     next: 'Ecstatic Dance con DJ Joel Loopez · próxima fecha por anunciar',
+    decks: {
+      title: 'En la cabina.',
+      lead: 'Viajes musicales en directo para encuentros de danza consciente, retiros y festivales.',
+      body: 'Cuéntame la fecha, el lugar y el tipo de evento que tienes en mente.',
+      cta: 'Reserva una sesión de DJ',
+    },
     newsletter: {
       title: '¿Quieres enterarte del próximo Ecstatic Dance?',
       body: 'Suscríbete a la newsletter y te aviso de la fecha y el lugar de la próxima sesión.',

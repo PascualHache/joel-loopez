@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { dance, eventsHref, newsletterHref, tempos, zones } from '../data/dance'
 import { Glyph } from '../components/Glyph'
+import { Photo, WidePhoto } from '../components/Photo'
 import { DanceAudio } from '../lib/danceAudio'
 import { useCopy } from '../lib/i18n'
 import { useMode } from '../lib/useMode'
@@ -162,6 +163,8 @@ export function BoldEcstaticDance() {
 
   return (
     <BoldSubpage hero={hero}>
+      <WidePhoto name="ecstatic/dance" widths={[800, 1536]} alt={t.photos.dance} />
+
       <main className="ec sec container">
       <div className="ec__stage">
         {/* Once the floor opens the agreements fold into this summary line. */}
@@ -314,12 +317,37 @@ export function BoldEcstaticDance() {
       </div>
       </main>
 
+      <Decks t={t.decks} alt={t.photos.dj} />
+
       <Newsletter t={t.newsletter} />
 
       <ServicesSection />
 
       <BoldContact />
     </BoldSubpage>
+  )
+}
+
+/** Joel at the decks, for whoever wants to book a set. */
+function Decks({ t, alt }) {
+  return (
+    <section className="sec" aria-labelledby="ec-decks">
+      <div className="ec__decks container">
+        <Photo name="ecstatic/dj" widths={[640, 1086]} sizes="(max-width: 860px) 100vw, 560px" alt={alt} className="photo--tall" loading="lazy" />
+        <div className="ec__decksText">
+          <h2 className="bo__h2" id="ec-decks" data-reveal>
+            {t.title}
+          </h2>
+          <p className="bo__tagline">{t.lead}</p>
+          <p className="ec__decksBody">{t.body}</p>
+          <div className="bo__subCtas">
+            <a className="bo__btnLight" href="#contact" data-topic="dj">
+              {t.cta}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
